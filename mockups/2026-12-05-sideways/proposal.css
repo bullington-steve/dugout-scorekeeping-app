@@ -1,0 +1,78 @@
+/* Mockup only: proposed sideways layouts (iPhone sideways and iPad sideways). */
+:root.layout-phone-wide, :root.layout-wide { --side-gap: 8px; }
+
+/* 1. Compact title bar: small title, the sample line and icons inline. */
+.layout-phone-wide .sk-header, .layout-wide .sk-header { min-height: 44px; gap: 12px; }
+.layout-phone-wide .sk-screen-title, .layout-wide .sk-screen-title { font-size: calc(20 * var(--u)) !important; }
+.mock-sample-inline { margin: 0 !important; padding: 0 !important; border: 0 !important; flex: 1 1 auto; justify-content: flex-start; min-width: 0; }
+.mock-sample-inline .sk-sample-hide { margin-left: auto; }
+
+/* 2. Game: keys fill the height beside the board; Undo / Lineups / Defense close the left column. */
+.layout-phone-wide .gm-screen, .layout-wide .gm-screen { display: flex; flex-direction: column; height: calc(100dvh - var(--safe-top, 0px) - var(--safe-bottom, 0px)); }
+.layout-phone-wide .gm-live, .layout-wide .gm-live { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr) auto !important; align-items: stretch !important; padding-bottom: 8px; }
+.layout-phone-wide .gm-board, .layout-wide .gm-board { align-self: stretch; display: flex; flex-direction: column; }
+.layout-phone-wide .gm-board > :last-child, .layout-wide .gm-board > :last-child { flex: 1 1 auto; }
+.layout-phone-wide .gm-strip, .layout-wide .gm-strip { align-self: end !important; }
+.layout-phone-wide .gm-pad, .layout-wide .gm-pad { grid-row: 1 / span 2 !important; align-self: stretch; display: flex; }
+.layout-phone-wide .gm-scoring { flex: 1; display: grid; grid-template-rows: 1fr 2fr 2fr; gap: 5px; }
+.layout-phone-wide .gm-scoring > .gm-row { height: 100%; grid-auto-rows: 1fr; }
+.layout-phone-wide .gm-scoring > .gm-row > * { height: 100%; min-height: 44px; }
+
+/* 3. Book: the grid is the page. A one-line score strip, the switch small beside the game menu. */
+.mock-book-top { display: flex; align-items: center; gap: 8px; }
+.mock-book-top .bk-picker { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+.mock-book-top .bk-which { flex: 0 0 auto; margin: 0 !important; }
+.mock-book-top .bk-which .sk-segmented { min-height: 44px; }
+.layout-phone-wide .bk-board .bk-bottom, .layout-phone-wide .bk-board .bk-sign { display: none !important; }
+.layout-phone-wide .bk-board .bk-face { padding-block: 4px !important; }
+.layout-phone-wide .bk-board .bk-line { font-size: 80%; }
+.layout-phone-wide .bk-board .bk-line td, .layout-phone-wide .bk-board .bk-line th { padding-block: 0 !important; }
+
+/* 4. Stats: summary and Team Leaders side by side; the band and the sections share one row. */
+.mock-stats-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 12px; }
+.mock-stats-top .st-band { margin: 0 !important; }
+.mock-stats-top .st-sections { margin: 0 !important; }
+.layout-phone-wide .st-cardback.mock-first, .layout-wide .st-cardback.mock-first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr; column-gap: 0; }
+.st-cardback.mock-first > .st-rec { grid-column: 1; }
+.st-cardback.mock-first > .st-rec-rates { grid-column: 1; grid-row: 2; }
+.st-cardback.mock-first > .st-leaders { grid-column: 2; grid-row: 1 / span 3; border-left: 1px solid var(--card-edge); }
+.st-cardback.mock-first > .st-foot { grid-column: 1; grid-row: 3; align-self: end; }
+.st-cardback.mock-first .st-rec { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 4px; }
+.st-cardback.mock-first .st-rec-rates { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 4px; }
+
+/* 5. Scout and Team: the list on the left, the chosen item on the right, like Apple's split views. */
+.mock-split .sk-panel { width: 40% !important; max-width: 40% !important; }
+.mock-split .sh-layer { left: calc(40% + var(--rail-w) + 12px) !important; justify-content: stretch !important; align-items: stretch !important; }
+.mock-split .sh-scrim { display: none !important; }
+.mock-split .sh-sheet { max-width: none !important; width: 100% !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; border-left: 1px solid var(--card-edge); box-shadow: none !important; }
+.mock-split .mock-selected { background-color: var(--paper-rule) !important; box-shadow: inset 4px 0 0 var(--sk-navy-anchor); }
+
+/* Mockup fixes, pass 2 */
+.sk-panel .sk-sample:not(.mock-sample-inline) { display: none !important; }
+.layout-phone-wide .bk-face { padding: 4px 10px 6px !important; }
+.layout-phone-wide .bk-line { border-spacing: 3px 2px !important; }
+.layout-phone-wide .bk-line th { font-size: calc(13 * var(--u)) !important; }
+.layout-phone-wide .bk-line .bk-team { font-size: calc(16 * var(--u)) !important; }
+.layout-phone-wide .bk-plate { height: calc(24 * var(--u)) !important; min-height: 24px !important; font-size: calc(17 * var(--u)) !important; }
+.layout-phone-wide .mock-book-top .bk-picker-box, .layout-phone-wide .mock-book-top .sk-segmented { min-height: 44px !important; }
+.mock-book-top { margin-block: 0 6px; }
+.layout-phone-wide .bk-screen > * + * { margin-top: 6px !important; }
+
+/* Mockup pass 3: on an iPhone sideways the Book's board folds into one small score plate in the top row. */
+.layout-phone-wide .bk-board { display: none !important; }
+.mock-score { display: none; }
+.layout-phone-wide .mock-score { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 3px; background-color: var(--fb-green); box-shadow: inset 0 0 0 3px var(--fb-green), inset 0 0 0 5px var(--sk-board-frame, #f4ecd8); color: var(--fb-cream, #f4ecd8); font-family: var(--font-board); font-weight: 700; font-size: calc(17 * var(--u)); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.mock-score b { color: var(--fb-gold, #ffd36e); font-size: calc(20 * var(--u)); }
+.mock-score i { font-style: normal; font-size: calc(14 * var(--u)); opacity: 0.9; }
+.layout-phone-wide .mock-book-top .bk-picker { flex: 1 1 200px; }
+.layout-phone-wide .mock-book-top .bk-picker { flex: 1 1 260px !important; min-width: 220px !important; }
+
+/* iPad sideways: nothing stretches; the board and keys keep their size and sit together in the middle of the height. */
+.layout-wide .gm-screen { height: auto !important; display: block !important; }
+.layout-wide .gm-live { grid-template-rows: auto auto !important; align-items: start !important; align-content: start; padding-top: 24px; }
+.layout-wide .gm-board { display: block !important; }
+.layout-wide .gm-pad { display: block !important; }
+.layout-wide .gm-strip { align-self: start !important; }
+.layout-wide .gm-key { min-height: 76px !important; }
+.layout-phone-wide .mock-score { gap: 8px; padding: 0 10px; }
+.layout-phone-wide .mock-book-top .bk-picker { flex: 1 1 200px !important; min-width: 180px !important; }

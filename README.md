@@ -4,3 +4,4 @@ Screenshots behind each mockup page, so the Head Architect and specialist chats 
 
 - `2026-11-26-settings-every-tab`: the gear on every tab and Game Settings with All Settings first (approved and shipped in 2026.11.26-2).
 - `2026-11-26-team-menu`: today's Team header (`now`), the proposed header (`new`), and the team menu drawn as the iPhone's text-only pick list (`menu`) (approved and shipped in 2026.11.26-4).
+- `2026-12-05-sideways`: sideways layouts at iPhone 16 sideways (852 × 393, `phone`) and iPad sideways (1180 × 820, `ipad`), light and dark. `before-*` is today; `after-*` is the proposal (Game, Book, Stats, Scout, Team), made by styling the real app (`proposal.css`, mockup only). Waiting on Steve's pick.
