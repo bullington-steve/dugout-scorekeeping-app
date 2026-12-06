@@ -16,6 +16,7 @@ import { patch, pennant } from '../teammark.ts';
 import { findOpponent } from '../../store/model.ts';
 import { openSheet } from '../sheet.ts';
 import { legend, pct, splits, sprayChart, type Splits } from '../stats/spray.ts';
+import { isSideways, markChosen, splitView } from '../split.ts';
 
 /** The fielding hint for where a team or hitter hits it. */
 export function sideHint(sp: Splits): string {
@@ -92,18 +93,35 @@ export class ScoutScreen {
         h('span', { class: 'sc-team-main' }, h('span', { class: 'sk-row-label' }, name), h('span', { class: 'sc-team-sub' }, `${gs.length} ${gs.length === 1 ? 'game' : 'games'} · ${recordText(rec)} against them`)),
         h('span', { class: 'sk-chevron', 'aria-hidden': 'true' }, '›'),
       );
-      b.addEventListener('click', () => this.openTeam(name, gs));
+      b.addEventListener('click', () => {
+        if (!split) return this.openTeam(name, gs);
+        this.chosen = name;
+        markChosen(rows, b);
+        this.openTeam(name, gs, split.pane, true);
+      });
       return b;
     });
-    this.el.replaceChildren(
-      header,
+    const content: Node[] = [
       h('p', { class: 'sk-row-note' }, 'Where every opponent hits the ball. Scout fills in from games kept in Scorekeeper Mode with Hit Location on.'),
       // The clipboard's front sheet (Nov 18): every opponent a ruled row with its patch.
       rows.length ? h('section', { class: 'sc-list sk-ruled', 'aria-label': 'Opponents' }, ...rows) : h('section', { class: 'sk-card sk-soon' }, h('p', {}, 'No opponents yet. Every team you play shows up here.')),
-    );
+    ];
+    // Sideways (Steve, Dec 5): the list on the left and the chosen team's clipboard on the right,
+    // the first team chosen when the screen opens.
+    const split = isSideways() && rows.length ? splitView('Opponent', content) : null;
+    this.el.replaceChildren(header, ...(split ? [split.el] : content));
+    if (split) {
+      const at = Math.max(0, names.indexOf(this.chosen ?? ''));
+      this.chosen = names[at]!;
+      markChosen(rows, rows[at]);
+      this.openTeam(names[at]!, byOpp.get(names[at]!)!, split.pane, false);
+    }
   }
 
-  private openTeam(name: string, games: SavedGame[]): void {
+  /** The opponent shown on the right of the split view (sideways). */
+  private chosen: string | null = null;
+
+  private openTeam(name: string, games: SavedGame[], pane?: HTMLElement, focus = false): void {
     const app = this.app;
     const team = app.team!;
     const sc = scoped(app.data, team, 'career', true);
@@ -162,6 +180,7 @@ export class ScoutScreen {
         ...(per.length ? [h('h2', { class: 'sk-label sc-part-label' }, 'Hitter by Hitter'), ...per] : [h('p', { class: 'sc-summary' }, 'No hitters with a spot on the field yet.')]),
       ),
       cancel: false,
+      ...(pane ? { pane, focus } : {}),
     });
   }
 }

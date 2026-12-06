@@ -11,7 +11,8 @@ import { bookBalance, bookNames, bookPage, completeBook, gameTimes, playByPlay, 
 import { stateOf, resultFor } from '../../stats/games.ts';
 import { defenseFor } from '../../stats/index.ts';
 import { POSITION_ABBR } from '../../engine/words.ts';
-import type { SavedGame } from '../../store/model.ts';
+import { defaultAbbr, type SavedGame } from '../../store/model.ts';
+import { isSideways } from '../split.ts';
 import { segmented } from '../controls.ts';
 import { announce } from '../announce.ts';
 import { h } from '../dom.ts';
@@ -495,7 +496,22 @@ export class BookScreen {
     gridEl.querySelector<HTMLElement>('.bk-grid')!.dataset.played = String(played);
     const float = h('div', { class: 'bk-float', hidden: true, 'aria-hidden': 'true' });
 
-    this.el.replaceChildren(header, picker, this.board.el, h('div', { class: 'bk-which' }, which), h('section', { class: 'bk-page', 'aria-label': 'Book Page' }, gridEl, note), pbp, this.footer(game), float);
+    const bookPageEl = h('section', { class: 'bk-page', 'aria-label': 'Book Page' }, gridEl, note);
+    if (isSideways()) {
+      // Sideways (Steve, Dec 5): the scorebook grid is the page. One row holds the game menu, a small
+      // score plate (iPhone only; the iPad keeps the full line score), and Visitors / Home.
+      const abbrOf = (side: 'away' | 'home') => (game.setup.us === side ? team.abbr || defaultAbbr(team.name) : game.opponentAbbr);
+      const nameOf = (side: 'away' | 'home') => (game.setup.us === side ? team.name : game.opponent);
+      const when = s.final ? 'Final' : `${s.half === 'top' ? 'Top' : 'Bottom'} ${s.inning}`;
+      const plate = h(
+        'div',
+        { class: 'bk-score-plate', role: 'img', 'aria-label': `${nameOf('away')} ${s.score.away}, ${nameOf('home')} ${s.score.home}. ${s.final ? 'Final.' : `${s.half === 'top' ? 'Top' : 'Bottom'} of inning ${s.inning}.`}` },
+        h('span', { class: 'bk-sp-team' }, abbrOf('away'), h('b', {}, String(s.score.away))),
+        h('span', { class: 'bk-sp-team' }, abbrOf('home'), h('b', {}, String(s.score.home))),
+        h('span', { class: 'bk-sp-when' }, when),
+      );
+      this.el.replaceChildren(header, h('div', { class: 'bk-toprow' }, picker, plate, h('div', { class: 'bk-which' }, which)), this.board.el, bookPageEl, pbp, this.footer(game), float);
+    } else this.el.replaceChildren(header, picker, this.board.el, h('div', { class: 'bk-which' }, which), bookPageEl, pbp, this.footer(game), float);
     const wrap = this.el.querySelector<HTMLElement>('.bk-grid-wrap');
     wrap?.addEventListener('scroll', () => this.syncFloat(), { passive: true });
     // A live game shows the inning being played whenever the Book is opened or the inning changes,

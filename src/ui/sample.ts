@@ -9,6 +9,7 @@ import { sampleTeam, type SampleSeason } from '../app/sample.ts';
 import { announce } from './announce.ts';
 import { h } from './dom.ts';
 import { confirm } from './sheet.ts';
+import { isSideways } from './split.ts';
 
 export async function loadSample(app: App): Promise<void> {
   const sample = (await import('../content/sample-season.json')).default as unknown as SampleSeason;
@@ -55,9 +56,18 @@ function sampleStrip(app: App, refresh: () => void): HTMLElement {
 export function watchSampleStrip(app: App, screens: HTMLElement[]): () => void {
   const place = (el: HTMLElement) => {
     const head = el.querySelector<HTMLElement>(':scope > .sk-header');
-    const existing = el.querySelector<HTMLElement>(':scope > .sk-sample');
+    const existing = el.querySelector<HTMLElement>(':scope > .sk-sample, :scope > .sk-header > .sk-sample');
     if (!head || !app.data.sample || hiddenUntilClose) {
       existing?.remove();
+      return;
+    }
+    // Sideways (Steve, Dec 5): the strip rides in the compact title bar, between the title and the
+    // icons, so the screen starts higher; upright, it sits under the title.
+    const title = head.querySelector<HTMLElement>(':scope > .sk-header-title');
+    if (isSideways() && title) {
+      if (existing && existing.previousElementSibling === title) return;
+      existing?.remove();
+      title.after(sampleStrip(app, refreshAll));
       return;
     }
     if (existing && existing.previousElementSibling === head) return;
@@ -66,6 +76,8 @@ export function watchSampleStrip(app: App, screens: HTMLElement[]): () => void {
   };
   const refreshAll = () => screens.forEach(place);
   for (const el of screens) new MutationObserver(() => place(el)).observe(el, { childList: true });
+  // Turning the iPhone moves it between the two places.
+  window.addEventListener('resize', () => requestAnimationFrame(refreshAll));
   refreshAll();
   return refreshAll;
 }

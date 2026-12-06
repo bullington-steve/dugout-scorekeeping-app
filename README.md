@@ -87,7 +87,7 @@ On a new iPhone or iPad, tap **PLAY BALL!**, then **Look Around with Sample Data
 4. Tap a lit base for that runner's menu on the scoreboard. Right after a play: **+1 Advance**, **Score** (with or without the RBI), **Out**, and **−1 Move Back**. Between pitches, what the game's rules allow: in slowpitch, **Out** (or **Left Early**) and a courtesy runner; with stealing on, **SB**, **CS**, and **PO**; with wild-pitch advances on, **WP** and **PB**. **CR** puts in a courtesy runner, and **More** has the full list. A fielder's choice or double play with more than one runner on asks you to tap which runner was out.
 5. When the game ends, tap **Save to Season**, then **Back Up Now**.
 
-> **Tip:** The Game screen sizes itself to whatever it’s on, from the iPhone SE to the biggest iPad, upright or sideways, with nothing to scroll. Upright, the buttons grow to fill the screen; sideways, the scoreboard sits left and the buttons right.
+> **Tip:** The Game screen sizes itself to whatever it’s on, from the iPhone SE to the biggest iPad, upright or sideways, with nothing to scroll. Upright, the buttons grow to fill the screen; sideways, the scoreboard sits left and the buttons right. Turn any tab sideways and it uses the width: a slim title bar, the Book's scorebook as the page, Stats side by side, and Scout and Team as a list with the chosen team or player beside it.
 
 ## Reading the Book, Stats, and Scout
 

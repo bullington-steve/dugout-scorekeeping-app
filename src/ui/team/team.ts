@@ -3,6 +3,7 @@
  * count, Edit Team, Switch Team, Add Team), the roster, reserves with Text,
  * and the season's schedule.
  */
+import { isSideways, markChosen, splitView, type Split } from '../split.ts';
 import { settingsKey } from '../settings.ts';
 import type { App } from '../../app/app.ts';
 import { defaultAbbr } from '../../store/model.ts';
@@ -99,9 +100,20 @@ export class TeamScreen {
         h('span', { class: 'tm-player-main' }, h('span', { class: 'tm-player-name' }, p.name), h('span', { class: 'tm-player-sub' }, [positionsText(p), p.bats ? `Bats ${p.bats}` : ''].filter(Boolean).join(' · '))),
         h('span', { class: 'tm-player-end', 'aria-hidden': 'true' }, p.walkup ? h('span', { class: 'tm-walkup' }, '♪') : null, room ? h('span', { class: 'tm-text-room' }) : null, '›'),
       );
-      b.addEventListener('click', () => openPlayerCard(app, p));
+      b.addEventListener('click', () => {
+        if (!split) return openPlayerCard(app, p);
+        // Sideways: the card swaps on the right, beside the roster (Steve, Dec 5).
+        this.chosen = p.id;
+        markChosen(playerRows, b);
+        openPlayerCard(app, p, { pane: split.pane, focus: true });
+      });
+      playerRows.push(b);
+      byRow.set(b, p);
       return b;
     };
+    const playerRows: HTMLElement[] = [];
+    const byRow = new Map<HTMLElement, Player>();
+    let split: Split | null = null;
     const sheetHead = h('div', { class: 'tm-sheet-head', 'aria-hidden': 'true' }, h('span', {}, 'No.'), h('span', {}, 'Player · Positions · Bats'));
     const addPlayer = h('button', { type: 'button', class: 'sk-key' }, '+ Add Player');
     addPlayer.addEventListener('click', () => void openPlayerEditor(app));
@@ -133,8 +145,7 @@ export class TeamScreen {
     addGame.addEventListener('click', () => openScheduleEntry(app));
     const schedule = team.schedule.filter((x) => x.seasonId === team.currentSeasonId);
 
-    this.el.replaceChildren(
-      header2,
+    const content: Node[] = [
       card,
       h('section', { class: 'tm-sheet', 'aria-labelledby': 'tm-roster' }, h('h2', { id: 'tm-roster', class: 'sk-visually-hidden' }, 'Roster'), sheetHead, ...roster.map((p) => row(p)), h('div', { class: 'tm-sheet-foot' }, addPlayer)),
       h('section', { class: 'tm-sheet', 'aria-labelledby': 'tm-reserves' }, h('h2', { id: 'tm-reserves', class: 'tm-sheet-head tm-sheet-title' }, 'Reserves'), ...reserves.map(reserveRow), h('div', { class: 'tm-sheet-foot' }, addReserve)),
@@ -154,6 +165,19 @@ export class TeamScreen {
         ...schedule.map((e) => scheduleRow(app, e)),
         h('div', { class: 'tm-sheet-foot sk-stack' }, addGame, newSeason),
       ),
-    );
+    ];
+    // Sideways (Steve, Dec 5): the roster on the left and the chosen player's card on the right, the
+    // first player chosen when the screen opens, so the right side is never empty.
+    split = isSideways() && playerRows.length ? splitView('Player', content) : null;
+    this.el.replaceChildren(header2, ...(split ? [split.el] : content));
+    if (split) {
+      const chosen = playerRows.find((r) => byRow.get(r)!.id === this.chosen) ?? playerRows[0]!;
+      this.chosen = byRow.get(chosen)!.id;
+      markChosen(playerRows, chosen);
+      openPlayerCard(app, byRow.get(chosen)!, { pane: split.pane });
+    }
   }
+
+  /** The player shown on the right of the split view (sideways). */
+  private chosen: string | null = null;
 }

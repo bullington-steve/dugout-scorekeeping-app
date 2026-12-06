@@ -457,10 +457,26 @@ export class Board {
     setText(this.deckJersey, v.next.jersey ? `#${v.next.jersey}` : '');
     this.deckSep.hidden = !v.next.jersey || !v.next.pos;
     // Names come through whole (Steve, Nov 13): a long one shrinks to fit before it would be cut off.
-    fitText(this.nameLine, this.batter, 0.6);
+    fitName(this.nameLine, this.batter);
     // On Deck never drops under 12 points.
     fitText(this.deck, this.deckName, 0.8);
   }
+}
+
+/**
+ * The batter's name, whole on any screen (Steve, Dec 5: "TRAVIS PRUITT JF" sideways): shrink to the
+ * floor; if it still doesn't fit, the number and position move to the next line so the name has the
+ * whole width; past that, the name wraps rather than being cut off.
+ */
+function fitName(line: HTMLElement, name: HTMLElement): void {
+  const fits = () => name.scrollWidth <= name.clientWidth + 1;
+  line.classList.remove('gm-name-tight', 'gm-name-wrap');
+  fitText(line, name, 0.6);
+  if (fits()) return;
+  line.classList.add('gm-name-tight');
+  fitText(line, name, 0.6);
+  if (fits()) return;
+  line.classList.add('gm-name-wrap');
 }
 
 /** Shrink a line's text (through --fit) until `name` shows whole, down to `min`. */

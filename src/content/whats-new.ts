@@ -10,6 +10,14 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.07-1',
+    headline: 'Turn It Sideways',
+    lines: [
+      'Every tab now uses the whole width when you turn your iPhone or iPad sideways. The Book opens straight onto the scorebook, Stats puts the record beside the leaders, and Scout and Team keep the list on the left with the team or player on the right.',
+      'And the batter’s name never gets cut off, however long it runs: it shrinks first, then gives itself a line of its own.',
+    ],
+  },
+  {
     version: '2026.11.26-4',
     headline: 'One Tap to the Front Office',
     lines: ['Tap your team’s name or pennant on the Team tab to switch teams or Add Team…, right from the iPhone’s own menu. The plus sign is off the header, so the gear has the corner to itself.'],

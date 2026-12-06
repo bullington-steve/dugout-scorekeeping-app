@@ -2192,3 +2192,71 @@ select.sk-input {
 a.pk-directions {
   text-decoration: none;
 }
+
+/* ---- Sideways layouts (Steve, Dec 5): use the width, spare the height ------------------------
+   iPhone sideways (`layout-phone-wide`) and iPad sideways (`layout-wide`). */
+
+/* A compact title bar, the way Apple's apps shrink large titles: a small title, the sample season's
+   line and the header icons in the same row. */
+.layout-phone-wide .sk-header,
+.layout-wide .sk-header {
+  min-height: 44px;
+  gap: 12px;
+}
+
+.layout-phone-wide .sk-screen-title,
+.layout-wide .sk-screen-title {
+  font-size: calc(20 * var(--u));
+}
+
+.sk-header > .sk-sample {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  border-block: 0;
+}
+
+/* Split views (Scout, Team): the list on the left, the chosen item on the right, under the header. */
+.sk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  column-gap: 0;
+}
+
+.sk-split-list {
+  min-width: 0;
+}
+
+/* The list's ruled sheets bleed to the left edge only; on the right they stop at the pane, so every
+   row's › stays in view. */
+.sk-split-list > * {
+  margin-right: 0 !important;
+}
+
+.sk-split-pane {
+  position: sticky;
+  top: var(--safe-top);
+  min-width: 0;
+  height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  margin-right: calc(-1 * var(--gutter));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--card-edge);
+}
+
+.sh-pane {
+  max-width: none;
+  max-height: none;
+  min-height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+/* The chosen row: shaded, with a navy edge by day and a cream edge by night (never color alone:
+   it also carries aria-current). */
+.is-chosen {
+  background-color: var(--paper-rule) !important;
+  box-shadow: inset 4px 0 0 var(--seg-on-bg);
+}

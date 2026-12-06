@@ -31,6 +31,13 @@ export interface SheetOptions {
   className?: string;
   /** A header with more than a title (the player card's band): a mark before it and a line under it. */
   heading?: { lead?: Node; line?: string };
+  /**
+   * Sideways split views (Steve, Dec 5): draw the sheet into this pane beside a list instead of over
+   * the screen, like Apple's split views. No ✕ and no scrim; tapping another row swaps it.
+   */
+  pane?: HTMLElement;
+  /** In a pane, move VoiceOver's focus to the new title (after a tap, not on the first draw). */
+  focus?: boolean;
 }
 
 let depth = 0;
@@ -45,6 +52,7 @@ export function openSheet(opts: SheetOptions): Sheet {
   body.append(...(Array.isArray(opts.body) ? opts.body : [opts.body]));
   const footer = h('div', { class: 'sh-foot' });
   const bar = !!opts.done;
+  if (opts.pane) return openPane(opts, title, body, id);
   const head = opts.heading
     ? h(
         'div',
@@ -106,6 +114,20 @@ export function openSheet(opts: SheetOptions): Sheet {
   syncStatusBar();
   requestAnimationFrame(() => title.focus({ preventScroll: true }));
   return { el: dialog, body, close };
+}
+
+/** The detail side of a split view: the sheet's header and body in place, nothing over the screen. */
+function openPane(opts: SheetOptions, title: HTMLElement, body: HTMLElement, id: string): Sheet {
+  const pane = opts.pane!;
+  const head = opts.heading
+    ? h('div', { class: 'sh-head sh-head-rich' }, opts.heading.lead ?? null, h('div', { class: 'sh-head-words' }, title, opts.heading.line ? h('p', { class: 'sh-head-line' }, opts.heading.line) : null))
+    : h('div', { class: 'sh-head' }, title);
+  const dialog = h('section', { class: `sh-sheet sh-pane ${opts.className ?? ''}`, 'aria-labelledby': id }, head, body);
+  pane.replaceChildren(dialog);
+  pane.scrollTop = 0;
+  if (opts.focus) requestAnimationFrame(() => title.focus({ preventScroll: true }));
+  // Closing a pane (before moving to another tab) leaves it in place; the screen redraws it.
+  return { el: dialog, body, close: () => opts.onClose?.() };
 }
 
 export interface Choice<T> {

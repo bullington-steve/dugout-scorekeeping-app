@@ -1126,3 +1126,61 @@
   min-height: 22px;
   font-size: calc(16 * var(--u));
 }
+
+/* Sideways (Steve, Dec 5): the scorebook grid is the page. One row holds the game menu, the score
+   plate (iPhone only), and Visitors / Home; on an iPhone the full line score folds into the plate,
+   while the iPad keeps it above the grid. */
+.bk-toprow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bk-toprow .bk-picker {
+  flex: 1 1 200px;
+  min-width: 180px;
+  margin: 0;
+}
+
+.bk-toprow .bk-which {
+  flex: none;
+  margin: 0;
+}
+
+.bk-score-plate {
+  display: none;
+}
+
+.layout-phone-wide .bk-score-plate {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 3px;
+  background-color: var(--fb-green);
+  box-shadow: inset 0 0 0 var(--sk-board-inset) var(--fb-green), inset 0 0 0 calc(var(--sk-board-inset) + var(--sk-board-frame-w)) var(--sk-board-frame);
+  color: var(--fb-ink);
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bk-sp-team b {
+  margin-left: 6px;
+  color: var(--fb-gold);
+  font-size: calc(20 * var(--u));
+}
+
+.bk-sp-when {
+  font-size: calc(14 * var(--u));
+}
+
+.layout-phone-wide .bk-screen > .bk-board {
+  display: none;
+}

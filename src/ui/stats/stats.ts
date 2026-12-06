@@ -134,7 +134,8 @@ export class StatsScreen {
               ? this.lineups(sc)
               : this.innings(sc);
     const scroll = window.scrollY;
-    this.el.replaceChildren(header, band, sections, body);
+    // Sideways the band and the section switch share one row (Steve, Dec 5); upright the wrapper is invisible.
+    this.el.replaceChildren(header, h('div', { class: 'st-top' }, band, sections), body);
     window.scrollTo(0, scroll);
     this.fitLeaders();
     void document.fonts?.ready.then(() => this.fitLeaders());
@@ -202,6 +203,11 @@ export class StatsScreen {
       h(
         'section',
         { class: 'st-cardback', 'aria-label': 'Record and Team Leaders' },
+        // Sideways the record and the team line sit beside Team Leaders (Steve, Dec 5); upright these
+        // two wrappers are invisible and the card reads top to bottom as before.
+        h(
+          'div',
+          { class: 'st-summary' },
         h(
           'div',
           { class: 'st-rec' },
@@ -213,6 +219,10 @@ export class StatsScreen {
           cell('RA', ra, 'runs allowed'),
         ),
         h('div', { class: 'st-rec st-rec-rates' }, rateCell('AVG', 'batting average'), rateCell('OBP', 'on-base percentage'), rateCell('SLG', 'slugging'), rateCell('OPS', 'on-base plus slugging')),
+        ),
+        h(
+          'div',
+          { class: 'st-lead-col' },
         h(
           'table',
           { class: 'st-leaders' },
@@ -221,6 +231,7 @@ export class StatsScreen {
           h('tbody', {}, lead('Runs', 'R'), lead('Hits', 'H'), lead('Home Runs', 'HR'), lead('RBI', 'RBI'), lead('Walks', 'BB')),
         ),
         h('p', { class: 'st-foot' }, 'Tap a name for the player’s card.'),
+        ),
       ),
       live ? switchRow('Include Today’s Game in Progress', app.data.prefs.includeLive !== false, (v) => app.commit((d) => (d.prefs.includeLive = v)), 'Counts the game being scored right now in every stat.') : '',
       h(

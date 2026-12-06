@@ -101,6 +101,7 @@ export const HELP: HelpSection[] = [
       'With Hit Location on, the field opens after a ball in play. Tap where the ball went, then Save. Skip records the play without a spot.',
       'In Dugout Mode, the other team’s half uses quick buttons: +1 Run, +1 Out, + Hit, + Our Error, and + Their HR.',
       'The Game screen sizes itself to your iPhone or iPad. Upright, the buttons grow to fill the screen; turn it sideways and the scoreboard sits on the left with the buttons on the right. On an iPad, the last four plays show under the buttons when there’s room.',
+      'Sideways, every tab uses the width: the title shrinks to one slim bar, the iPhone’s scoring buttons grow to fill the height beside the scoreboard, the Book opens straight onto the scorebook with a small score plate beside the game menu, Stats sets the record beside Team Leaders, and Scout and Team show the list on the left with the chosen team or player on the right (tap another to swap).',
     ],
   },
   {

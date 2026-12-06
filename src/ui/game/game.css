@@ -162,6 +162,23 @@
   font-weight: 700;
 }
 
+/* A name too long for its line even at the floor: the number and position drop to a line of their
+   own, and past that the name wraps (fitName); it's never cut off. */
+.gm-name-tight {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.gm-name-tight .gm-numpos {
+  flex-basis: 100%;
+}
+
+.gm-name-wrap .gm-batter {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.05;
+}
+
 .gm-first-big .gm-batter {
   font-size: calc(min(calc(41 * var(--u)), 11.6cqi) * var(--fit, 1));
 }
@@ -1094,7 +1111,7 @@
   min-height: 44px;
 }
 
-.layout-phone-wide .sk-header-title {
+.layout-phone-wide .sk-wordmark.sk-header-title {
   font-size: min(calc(24 * var(--u)), 6cqi);
 }
 
@@ -2139,4 +2156,58 @@ html.gm-tight .gm-last {
   .gm-base.gm-pickable {
     animation: none;
   }
+}
+
+/* iPhone sideways (Steve, Dec 5): the scoring keys grow to fill the height beside the board, and Undo,
+   Lineups, and Defense close the left column, with no empty band under either. The iPad keeps its
+   natural sizes (stretched keys there ran 150 points tall). */
+.layout-phone-wide .gm-screen:has(> .gm-live:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  /* Less the 20 points the sideways main area keeps under every screen. */
+  height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);
+}
+
+.layout-phone-wide .gm-live:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  row-gap: 6px;
+  padding-bottom: 8px;
+}
+
+.layout-phone-wide .gm-board {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-phone-wide .gm-board > :last-child {
+  flex: 1 1 auto;
+}
+
+.layout-phone-wide .gm-strip {
+  align-self: end;
+}
+
+.layout-phone-wide .gm-pad {
+  grid-row: 1 / span 2;
+  display: flex;
+}
+
+.layout-phone-wide .gm-scoring {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 2fr 2fr;
+  gap: 5px;
+}
+
+.layout-phone-wide .gm-scoring > .gm-row {
+  height: 100%;
+  grid-auto-rows: 1fr;
+}
+
+.layout-phone-wide .gm-scoring > .gm-row > .gm-key {
+  height: 100%;
+  min-height: 44px;
 }

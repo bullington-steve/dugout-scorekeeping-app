@@ -48,7 +48,7 @@ function gameLine(c: BattingCounts): string {
  * seasons) the career, then the card back's table, Last 3 Games, Recent Form, By Position, and the
  * spray chart.
  */
-export function openPlayerCard(app: App, player: Player): void {
+export function openPlayerCard(app: App, player: Player, where: { pane?: HTMLElement; focus?: boolean } = {}): void {
   const team = app.team!;
   const played = (g: SavedGame) => g.saved && g.setup.lineups.us.some((s) => s.player === player.id) || g.events.some((e) => (e.t === 'sub' || e.t === 'addSlot') && e.team === 'us' && e.player === player.id);
   const mine = team.games.filter((g) => g.saved && played(g)).sort((a, b) => b.date.localeCompare(a.date));
@@ -196,6 +196,8 @@ export function openPlayerCard(app: App, player: Player): void {
       h('div', { class: 'pc-keys' }, shareCard, edit),
     ),
     cancel: false,
+    // Sideways, beside the roster (Steve, Dec 5).
+    ...(where.pane ? { pane: where.pane, focus: where.focus } : {}),
   });
   edit.addEventListener('click', () => {
     sheet.close();

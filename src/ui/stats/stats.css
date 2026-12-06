@@ -1012,3 +1012,63 @@
   grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
   gap: 8px;
 }
+
+/* Upright, these wrappers are invisible: the card reads top to bottom as before. */
+.st-top,
+.st-summary,
+.st-lead-col {
+  display: contents;
+}
+
+/* Sideways (Steve, Dec 5): the team band and the section switch share one row, and the record and
+   team line sit beside Team Leaders, the summary filling its column with no gap under it; the
+   footnote sits under the leaders it's about. */
+.layout-phone-wide .st-top,
+.layout-wide .st-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.layout-phone-wide .st-top > .st-band,
+.layout-wide .st-top > .st-band,
+.layout-phone-wide .st-top > .st-sections,
+.layout-wide .st-top > .st-sections {
+  margin: 0;
+}
+
+.layout-phone-wide .st-cardback:has(> .st-summary),
+.layout-wide .st-cardback:has(> .st-summary) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+}
+
+.layout-phone-wide .st-summary,
+.layout-wide .st-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-phone-wide .st-summary > .st-rec,
+.layout-wide .st-summary > .st-rec {
+  flex: 1 1 auto;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* The record and the team line share the column's height evenly, so nothing sits under them. */
+  align-content: space-evenly;
+  row-gap: 8px;
+}
+
+.layout-phone-wide .st-summary > .st-rec-rates,
+.layout-wide .st-summary > .st-rec-rates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 0;
+}
+
+.layout-phone-wide .st-lead-col,
+.layout-wide .st-lead-col {
+  display: block;
+  border-left: 1px solid var(--card-edge);
+}
