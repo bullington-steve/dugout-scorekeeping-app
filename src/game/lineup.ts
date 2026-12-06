@@ -16,7 +16,7 @@ const OUTFIELD: Pos[] = [7, 8, 9, 10, 11];
 export interface Hitting {
   ops: number | null;
   avg: number | null;
-  /** On-base and slugging, for the order styles (Steve, Nov 24); missing before a first trip. */
+  /** On-base and slugging, for the order styles (Nov 24); missing before a first trip. */
   obp?: number | null;
   slg?: number | null;
 }
@@ -109,7 +109,7 @@ export interface OrderInput {
   /** Strong bat: ★4–5, or among the best OPS when unrated. */
   strong: boolean;
   side: Side;
-  /** This season's rates, when the player has batted (Steve, Nov 24: the order styles use them). */
+  /** This season's rates, when the player has batted (Nov 24: the order styles use them). */
   ops?: number | null;
   obp?: number | null;
   slg?: number | null;
@@ -117,7 +117,7 @@ export interface OrderInput {
   rating?: number;
 }
 
-/** Suggest Order's styles (Steve, Nov 24): Spread is the default. */
+/** Suggest Order's styles (Nov 24): Spread is the default. */
 export type OrderStyle = 'spread' | 'traditional' | 'bestFirst';
 export const ORDER_STYLES: { value: OrderStyle; label: string }[] = [
   { value: 'spread', label: 'Spread' },
@@ -171,7 +171,7 @@ export function strongNeeded(n: number): number {
 }
 
 /**
- * Suggest Order (Steve, Nov 24), in one of three styles:
+ * Suggest Order (Nov 24), in one of three styles:
  * - Spread (the default): a strong bat every third spot (1st, 4th, 7th…, the wrap from the last
  *   batter to the first checked), the best strong bat leading off and the next ones after; the spot
  *   right before each strong bat goes to the best on-base hitter left, so the big hitters come up

@@ -1,5 +1,5 @@
 /*
- * Every board's dividers meet the painted frame in clean T-joints (Steve, Nov 23): a cream rule
+ * Every board's dividers meet the painted frame in clean T-joints (Nov 23): a cream rule
  * may touch the frame stripe but never run past it, on any board, at any width.
  */
 import { expect, test, type Page } from '@playwright/test';
@@ -54,7 +54,7 @@ async function frameProblems(page: Page, board: string): Promise<string[]> {
 }
 
 for (const width of [320, 375, 393, 430]) {
-  test(`at ${width} every board's dividers end at the frame, never past it (Steve, Nov 23)`, async ({ page }) => {
+  test(`at ${width} every board's dividers end at the frame, never past it (Nov 23)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 852 });
     await freshApp(page);
     await key(page, 'Look Around with Sample Data').click();

@@ -139,7 +139,7 @@ const TO: Partial<Record<Result, string>> = {
 };
 
 /**
- * One line of play-by-play, as short as a scorekeeper would say it (Steve, Nov 16: no repeating
+ * One line of play-by-play, as short as a scorekeeper would say it (Nov 16: no repeating
  * the RBI on every run): "Tasha Greer hits a grand slam to left-center field. Travis Pruitt Jr.,
  * Dev Raman, and Becca Lindqvist score." Runners who score share one sentence; the RBI is named
  * only when it isn't the batter's ("Dev Raman scores, no RBI." or "Dev Raman scores, RBI to Becca

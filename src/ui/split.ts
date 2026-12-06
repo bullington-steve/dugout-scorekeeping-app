@@ -1,5 +1,5 @@
 /*
- * Sideways split views (Steve, Dec 5): with the iPhone or iPad sideways, Scout and Team show their
+ * Sideways split views (Dec 5): with the iPhone or iPad sideways, Scout and Team show their
  * list on the left and the chosen item on the right, under the screen's own header (so the gear stays
  * at the top right of the whole screen), the way Apple's split views work. The first row is chosen
  * when the screen opens, so the right side is never empty; tapping another row swaps it; there's no ✕.

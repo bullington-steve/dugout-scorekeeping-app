@@ -233,7 +233,7 @@ function mapGame(g: Obj, ctx: GameContext, teamName: string): { game: SavedGame;
           if (type) ev.loc.type = type;
         }
         if (e.ip === true || str(e.r).toUpperCase() === 'IPHR') ev.ip = true;
-        // The first version's spot, in the rebuild's field units (Steve, Nov 16: balls drew foul).
+        // The first version's spot, in the rebuild's field units (Nov 16: balls drew foul).
         if (ev.loc?.v1) ev.loc = fromV1(ev.loc, ev.result, ev.ip === true);
         if (result === 'FC') {
           const out = num(e.out);

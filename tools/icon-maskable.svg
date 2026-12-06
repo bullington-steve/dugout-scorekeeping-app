@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- ScoreKept app icon (Steve picked B, Board Green, Nov 22; polished Nov 23): a cream diamond on
+  <!-- ScoreKept app icon (Board Green, picked, Nov 22; polished Nov 23): a cream diamond on
        the scoreboard's green, about half the icon across, with smaller bases, thin baselines, a round
        mound, and second base lit in gold, with no frame: the maskable version, its
        mark inside the 80% safe circle any mask shape keeps. Colors from
        tokens.css: --sk-green-primary, --sk-cream-canvas, --sk-gold-runner. -->
   <rect width="1024" height="1024" fill="#163b25"/>
-  <!-- Baselines about the frame's weight (Steve, Nov 23: thinner next to the bases). -->
+  <!-- Baselines about the frame's weight (Nov 23: thinner next to the bases). -->
   <polygon points="512,220 804,512 512,804 220,512" fill="none" stroke="#f3efe4" stroke-width="28" stroke-linejoin="round"/>
   <!-- The pitcher's mound: round, so it never reads as a fifth base. -->
   <circle cx="512" cy="512" r="46" fill="#f3efe4"/>

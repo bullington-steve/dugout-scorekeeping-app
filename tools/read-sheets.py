@@ -1,5 +1,5 @@
 """
-Read Steve's handwriting sheets (Nov 11, 2026 scan) into clean pieces for the font.
+Read The handwriting sheets (Nov 11, 2026 scan) into clean pieces for the font.
 
     python3 tools/read-sheets.py /path/to/scan-page-1.png ... page-4.png
 
@@ -287,7 +287,7 @@ def main(paths):
         for old in OUT.rglob("*.png"):
             old.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
-    meta = {"scan": "Steve's handwriting sampler, Nov 11, 2026, 300 dpi"}
+    meta = {"scan": "The handwriting sampler, Nov 11, 2026, 300 dpi"}
     read_spacing(pages[0], meta)
     read_words(pages[1], meta)
     read_template(pages[2], LETTERS, "letters", meta, MARGIN)

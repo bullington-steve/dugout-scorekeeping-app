@@ -89,7 +89,7 @@ export function clampToField(loc: Loc, result: Result): Loc {
 }
 
 /*
- * The first version's field drawing (learned from Steve's real backup, Nov 16): about 200 units
+ * The first version's field drawing (learned from a real backup, Nov 16): about 200 units
  * across with home plate near the bottom at about (100, 160), y growing downward, and its fence about
  * 140 units out. The rebuild's field has home at (0, 0), y toward center field, the fence at 275.
  * Before Nov 16 the importer kept the old units as they were, so most balls drew in foul ground.

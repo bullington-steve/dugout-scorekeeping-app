@@ -1,5 +1,5 @@
 /*
- * The Organ (SPEC §13), a music player of our own with a wheel (Steve, Nov 2026):
+ * The Organ (SPEC §13), a music player of our own with a wheel (Nov 2026):
  * a screen listing the albums, then their tunes, then Now Playing; a wheel to
  * slide around (each step clicks softly and ticks the iPhone's haptics; a fast
  * spin moves faster), the middle to choose, MENU to go back, the arrows to
@@ -38,7 +38,7 @@ function tunesIn(group: string): Tune[] {
 const ROWS = 8;
 /** The main menu's rows: every album and Settings (Now Playing makes nine, and scrolls). */
 const MENU_ROWS = ALBUMS.length + 1;
-/** A compact menu row (Steve, Nov 16): rows are picked with the wheel, never tapped. */
+/** A compact menu row (Nov 16): rows are picked with the wheel, never tapped. */
 const ROW_H = 31;
 /** Degrees of slide per step. */
 const STEP = 28;
@@ -50,12 +50,12 @@ export function openOrgan(app: App): void {
   let sel = 0;
   let started = 0;
   let timer = 0;
-  // As many whole rows as the screen holds (Steve, Nov 16: nothing cut off at the bottom).
+  // As many whole rows as the screen holds (Nov 16: nothing cut off at the bottom).
   let rowsShown = ROWS;
 
   const where = h('span', { class: 'cw-where' }, 'Organ');
   const state = h('span', { class: 'cw-state' });
-  // The live game in the header, the way the board shows it (Steve, Nov 16): "▲4 · RAT 3 DOGS 10",
+  // The live game in the header, the way the board shows it (Nov 16): "▲4 · RAT 3 DOGS 10",
   // the arrow drawn, not typed; a speaker-off mark when game sounds are off.
   const live = h('span', { class: 'cw-live' });
   const view = h('div', { class: 'cw-view' });
@@ -89,7 +89,7 @@ export function openOrgan(app: App): void {
   }
 
   // The menu: Now Playing while a tune plays, every album, then Settings, the way into all the
-  // sound settings (Steve, Nov 13: the player is the hub for everything sound).
+  // sound settings (Nov 13: the player is the hub for everything sound).
   const nowRow = () => (nowPlaying() && tuneById(nowPlaying()!) ? 1 : 0);
   const count = () => (level === 'albums' ? nowRow() + ALBUMS.length + 1 : level === 'songs' ? tunesIn(ALBUMS[album]!.group).length : 0);
 
@@ -155,7 +155,7 @@ export function openOrgan(app: App): void {
   }
 
   /**
-   * Size the screen to its rows (Steve, Nov 16): compact rows (they're picked with the wheel, never
+   * Size the screen to its rows (Nov 16): compact rows (they're picked with the wheel, never
    * tapped), the whole eight-row main menu on the first screen, and the screen exactly that tall.
    * The wheel keeps its full size; on a short screen the menu shows fewer rows instead.
    */
@@ -260,7 +260,7 @@ export function openOrgan(app: App): void {
   let lastAt = 0;
   let turned = 0;
   // How far the finger has gone around, and whether it has become a spin. A spin may start on
-  // MENU or an arrow (Steve, Nov 17: on a small wheel those covered most of the ring, and spins
+  // MENU or an arrow (Nov 17: on a small wheel those covered most of the ring, and spins
   // that began on them were ignored); a tap that doesn't move stays a tap on that key.
   let moved = 0;
   let spinning = false;
@@ -289,7 +289,7 @@ export function openOrgan(app: App): void {
     let d = a - last;
     if (d > 180) d -= 360;
     if (d < -180) d += 360;
-    // A fast spin moves two or three rows a step (Steve, Nov 16), so a long list goes by quickly.
+    // A fast spin moves two or three rows a step (Nov 16), so a long list goes by quickly.
     if (!spinning) {
       moved += Math.abs(d);
       last = a;
@@ -357,7 +357,7 @@ export function openOrgan(app: App): void {
     started = Date.now();
   }
   render();
-  // The Stretch button (Steve, Nov 16): Take Me Out on demand, for a game that ends on time before
+  // The Stretch button (Nov 16): Take Me Out on demand, for a game that ends on time before
   // the stretch inning. Once it plays, the stretch won't play by itself again this game.
   const stretch = h('button', { type: 'button', class: 'sk-key cw-stretch', 'aria-label': 'Stretch: Take Me Out to the Ball Game' }, 'Stretch');
   stretch.addEventListener('click', () => {
@@ -373,9 +373,9 @@ export function openOrgan(app: App): void {
     title: 'Organ',
     full: true,
     className: 'cw-sheet',
-    // Nearly full screen: the player fills the sheet, and Done is a small key in the corner (Steve, Nov 13).
+    // Nearly full screen: the player fills the sheet, and Done is a small key in the corner (Nov 13).
     // The green body is the whole screen; its painted frame holds the player and, under the wheel,
-    // the Stretch button (Steve, Nov 16). The player is hidden from VoiceOver; Stretch isn't.
+    // the Stretch button (Nov 16). The player is hidden from VoiceOver; Stretch isn't.
     body: [h('div', { class: 'cw-frame' }, player, stretch), list],
     cancel: false,
     onClose: () => {
@@ -391,7 +391,7 @@ export function openOrgan(app: App): void {
 }
 
 /**
- * The iPhone's own clock and battery sit on the Organ's green, as its top strip (Steve, Nov 16):
+ * The iPhone's own clock and battery sit on the Organ's green, as its top strip (Nov 16):
  * while the Organ is open the status bar's color (theme-color) is board green, so iOS draws light
  * text; it goes back to cream (or navy at night) when the Organ closes. If a Home Screen app's
  * status bar doesn't follow a live change, iOS keeps its usual strip above the green.

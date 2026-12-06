@@ -79,7 +79,7 @@ export async function recordResult(app: App, picked: Result, pickRunner?: PickRu
         kind: 'out',
       });
     }
-    choices.push({ label: 'Nobody – Everyone Safe', value: 'nobody', kind: 'hit' });
+    choices.push({ label: 'Nobody, Everyone Safe', value: 'nobody', kind: 'hit' });
     const answer = await choose(
       'Runner Out, Batter Safe',
       choices,

@@ -102,7 +102,7 @@ describe('hand scorer: permanent seeds', () => {
     });
   }
 
-  // The box-score balance check (Steve, Nov 23): every batter and tiebreak runner ends each half
+  // The box-score balance check (Nov 23): every batter and tiebreak runner ends each half
   // scored, put out, or left on base, in every game of every simulated season.
   it('every game\'s book balances, half by half', () => {
     const off = seasons.flatMap(({ seed, season }) => season.games.flatMap((g, gi) => bookBalance(g).map((h) => `seed ${seed} game ${gi + 1}: ${h.inning}${h.half} ${h.came} came, ${h.went} went`)));

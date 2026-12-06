@@ -29,7 +29,7 @@ export interface BookBox {
   ip: boolean;
   /** Tiebreak runner who started on second. */
   tb: boolean;
-  /** The last box of a finished half-inning: the Book draws a heavy slash across its corner (Steve, Nov 12). */
+  /** The last box of a finished half-inning: the Book draws a heavy slash across its corner (Nov 12). */
   halfEnd: boolean;
   rbi: number;
   /** The pitches of the at-bat, when the count was kept: drawn as marks along the box's top. */
@@ -231,7 +231,7 @@ export function bookPage(game: GameRecord, team: Team): BookPage {
   return { team, rows, innings, widths, current, untracked };
 }
 
-/** One player's boxes today, in the order they batted: the Game tab's little Book boxes (Steve, Nov 12). */
+/** One player's boxes today, in the order they batted: the Game tab's little Book boxes (Nov 12). */
 export function boxesToday(game: GameRecord, player: string): BookBox[] {
   return bookPage(game, 'us')
     .rows.flatMap((r) => [...r.boxes.values()].flat())
@@ -255,7 +255,7 @@ function nameParts(full: string): { first: string; last: string } {
 }
 
 /**
- * How the Book names each player (Steve, Nov 17: each screen names players the way its real object
+ * How the Book names each player (Nov 17: each screen names players the way its real object
  * does). 'first', a softball scorer's way: "Cody"; when two share a first name, both get a last
  * initial ("Cody W.", "Cody M."), and more letters while they still match. 'last', a baseball
  * scorebook's: "Wendt"; ties get a first initial ("Wendt, C."). Suffixes drop either way.
@@ -415,7 +415,7 @@ export function balanceOf(all: readonly Play[]): HalfBalance[] {
 }
 
 /**
- * The game's clock for the Book footer (Steve's scorebooks note the start, finish, and length):
+ * The game's clock for the Book footer (Real scorebooks note the start, finish, and length):
  * first pitch from the coin toss, the last out from the last tap. Null for a game with no
  * recorded start (imported first-version games).
  */

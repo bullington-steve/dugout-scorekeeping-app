@@ -3,7 +3,7 @@ import { spreadMarks } from '../../src/ui/stats/spray.ts';
 
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
-describe('spray marks never hide each other (Steve, Nov 26)', () => {
+describe('spray marks never hide each other (Nov 26)', () => {
   it('two balls at the same spot fan out at least one mark apart, around that spot', () => {
     const [a, b] = spreadMarks([{ x: 40, y: 200 }, { x: 40, y: 200 }], 18);
     expect(dist(a!, b!)).toBeGreaterThanOrEqual(18 - 1e-9);

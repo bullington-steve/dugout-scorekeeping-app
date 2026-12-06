@@ -64,7 +64,7 @@ export function readBackup(text: string): ReadResult {
     if (typeof file.schemaVersion !== 'number' || file.schemaVersion > SCHEMA_VERSION)
       return { ok: false, why: 'newer', detail: `schema ${String(file.schemaVersion)}` };
     if (typeof file.data !== 'object' || file.data === null) return { ok: false, why: 'damaged' };
-    // A backup from an older version goes through the same migrations as saved data (Steve, Nov 16).
+    // A backup from an older version goes through the same migrations as saved data (Nov 16).
     let doc: Record<string, unknown>;
     try {
       doc = migrate({ ...(file.data as unknown as Record<string, unknown>), schemaVersion: file.schemaVersion });

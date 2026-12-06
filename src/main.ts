@@ -11,7 +11,7 @@ import { watchErrors } from './app/errorlog.ts';
 import { requestPersistence, Store, type KV } from './store/storage.ts';
 import { mountApp } from './ui/shell.ts';
 
-// No pinch-zoom (Steve, Nov 12: "the screen is what it is"). Safari ignores user-scalable=no,
+// No pinch-zoom (Nov 12: "the screen is what it is"). Safari ignores user-scalable=no,
 // so stop its pinch gesture itself; text size still follows Dynamic Type.
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
 

@@ -48,14 +48,14 @@ export type Migration = (old: Record<string, unknown>) => Record<string, unknown
 
 /** MIGRATIONS[n] turns schema n into n + 1. Never remove one (LESSONS 32). */
 export const MIGRATIONS: Record<number, Migration> = {
-  // Schema 2 (Steve, Nov 17): each team says how the Book names players. Every team so far is a
+  // Schema 2 (Nov 17): each team says how the Book names players. Every team so far is a
   // softball team, which starts on first names.
   1: (doc) => ({
     ...doc,
     schemaVersion: 2,
     teams: (Array.isArray(doc.teams) ? doc.teams : []).map((t) => (isRecord(t) && t.bookNames === undefined ? { ...t, bookNames: 'first' } : t)),
   }),
-  // Schema 3 (Steve, Nov 17): the teams we play become saved opponents with colors (Silver and
+  // Schema 3 (Nov 17): the teams we play become saved opponents with colors (Silver and
   // Navy until set), and each game and schedule entry points at one.
   2: (doc) => ({
     ...doc,
@@ -64,7 +64,7 @@ export const MIGRATIONS: Record<number, Migration> = {
       isRecord(t) && Array.isArray(t.games) ? linkOpponents({ schedule: [], ...structuredClone(t) } as unknown as Team, newId) : t,
     ),
   }),
-  // Schema 4 (Steve, Nov 24): each team remembers its own league rules, starting from the New Game
+  // Schema 4 (Nov 24): each team remembers its own league rules, starting from the New Game
   // Defaults every team used before.
   3: (doc) => {
     const d = isRecord(doc.defaults) ? doc.defaults : {};
@@ -78,7 +78,7 @@ export const MIGRATIONS: Record<number, Migration> = {
       teams: (Array.isArray(doc.teams) ? doc.teams : []).map((t) => (isRecord(t) && !isRecord(t.league) ? { ...t, league: structuredClone(league) } : t)),
     };
   },
-  // Schema 5 (Steve, Nov 24): each team remembers its Suggest Order style, starting on Spread (the
+  // Schema 5 (Nov 24): each team remembers its Suggest Order style, starting on Spread (the
   // only style there was).
   4: (doc) => ({
     ...doc,

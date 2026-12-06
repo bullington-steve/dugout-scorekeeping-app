@@ -73,7 +73,7 @@ const manifest = await p.evaluate(() => {
 });
 
 const MEASURE = { names: ['Wordmark', 'Board Face', 'Page and Lines', 'Names', 'Play-by-Play', 'Game Footer', 'Tab Bar'], firsts: ['Scorebook Boxes'] };
-// Sizes for the Guides layers (Steve, Nov 16: "what a point is", and how big our big elements are).
+// Sizes for the Guides layers (Nov 16: "what a point is", and how big our big elements are).
 const measures = await p.evaluate(({ names, firsts }) => {
   const seen = new Set();
   return window.__L.map((l) => {

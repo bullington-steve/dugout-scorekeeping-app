@@ -1,6 +1,6 @@
 /*
  * Contrast on every screen, to the bar an App Store "Sufficient Contrast" claim needs and the
- * house style asks for (Steve, Nov 12): 7:1 text (4.5:1 large) in the light appearance and with
+ * house style asks for (Nov 12): 7:1 text (4.5:1 large) in the light appearance and with
  * Increase Contrast in both appearances; 4.5:1 (3:1 large) in Dark Mode. Counts what's drawn on
  * screen even when VoiceOver skips it (the scoreboard, the Book's boxes), SVG text, gradients,
  * and interface icons at 3:1. Dimmed controls are exempt, as is the team badge (the team's mark).
@@ -16,7 +16,7 @@ async function sweep(page: Page, lvl: Lvl): Promise<string[]> {
   const closeAll = async () => { const c = page.getByRole('button', { name: 'Close', exact: true }); for (let i = 0; i < 6 && (await c.count()); i++) await c.last().click(); };
   const tab = (n: string) => page.getByRole('tab', { name: n, exact: true }).click();
   await freshApp(page, { welcome: true });
-  // Reduce Motion keeps a still PLAY BALL! screen (Steve, Nov 25): check it, then tap through.
+  // Reduce Motion keeps a still PLAY BALL! screen (Nov 25): check it, then tap through.
   await check('PLAY BALL!');
   await page.getByRole('button', { name: 'PLAY BALL!' }).click();
   await check('Welcome');

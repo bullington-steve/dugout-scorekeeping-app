@@ -1,7 +1,7 @@
 /*
  * Base rules shared by every screen. Colors come only from tokens.css.
  * See docs/LESSONS.md 5: no page-wide overscroll-behavior, never lock the
- * page. No pinch-zoom (Steve, Nov 12: "the screen is what it is"); text size
+ * page. No pinch-zoom (Nov 12: "the screen is what it is"); text size
  * still follows Dynamic Type, and iOS's own Zoom still works.
  */
 
@@ -32,7 +32,7 @@ html {
   box-sizing: border-box;
 }
 
-/* No selecting or copying text anywhere in the app (Steve, Nov 16), and no touch-and-hold callout
+/* No selecting or copying text anywhere in the app (Nov 16), and no touch-and-hold callout
    on pictures; like a native app. Fields you type in still select, so text can be edited. */
 html {
   -webkit-user-select: none;
@@ -71,7 +71,7 @@ body {
 
 /*
  * The status bar: iOS's own (status-bar-style "default", Nov 14). The app starts below the clock,
- * not under it: drawing under it (black-translucent) left a gray scrim on Steve's iPhone and a
+ * not under it: drawing under it (black-translucent) left a gray scrim on a real iPhone and a
  * launch bug where the screen came up a status bar short, so the tab bar sat too high. With the
  * default style the top safe area is zero and this band draws nothing; it stays for any device
  * that still reports one.

@@ -1,5 +1,5 @@
 /*
- * The status bar's color (Steve, Nov 16–17): iOS draws the clock and battery (the `default` style),
+ * The status bar's color (Nov 16–17): iOS draws the clock and battery (the `default` style),
  * and its background follows `theme-color`, so it matches the color at the top of each screen:
  * the page's paper (cream, or navy at night), what an open sheet lays over it, or the Organ's green.
  * iOS picks light or dark text for that color itself. Called whenever the top of the screen can

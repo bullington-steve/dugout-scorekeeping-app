@@ -90,10 +90,36 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('Team Tools: the depth chart flags thin spots, and dues split and track payments', async ({ page }) => {
   await sampleGame(page);
+  // Thin out two positions so both tags show (Dec 6): second base down to one player, shortstop to none.
+  const thinned = await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('scorekept:data')!);
+    for (const t of d.teams)
+      for (const p of t.players) {
+        if (p.name !== 'Jess Kowalczyk') p.positions = p.positions.filter((x: number) => x !== 4);
+        p.positions = p.positions.filter((x: number) => x !== 6);
+      }
+    return JSON.stringify(d);
+  });
+  await page.addInitScript((d) => localStorage.setItem('scorekept:data', d), thinned);
+  await page.reload();
   await page.getByRole('tab', { name: 'Team' }).click();
   await page.getByRole('button', { name: /^Depth Chart/ }).click();
   const dc = page.getByRole('dialog', { name: 'Depth Chart' });
   await expect(dc.getByRole('region', { name: /^Pitcher/ })).toBeVisible();
+  await expect(dc.getByRole('region', { name: /^Second base, only 1, Jess Kowalczyk/i })).toBeVisible();
+  await expect(dc.getByRole('region', { name: /^Shortstop, none/i })).toBeVisible();
+  // A thin position carries a word tag, never red alone (Dec 6): Only 1 or None, in a red-pen badge.
+  const rows = await dc.locator('.dp-row').evaluateAll((els) =>
+    els.map((e) => ({ thin: e.classList.contains('dp-thin'), tag: e.querySelector('.dp-flag')?.textContent ?? '', names: e.querySelectorAll('.dp-names li').length, border: e.querySelector('.dp-flag') ? getComputedStyle(e.querySelector('.dp-flag')!).borderTopStyle : '' })),
+  );
+  expect(rows.filter((r) => r.thin).map((r) => r.tag).sort()).toEqual(['None', 'Only 1']);
+  for (const r of rows) {
+    if (r.thin) {
+      expect(r.tag).toBe(r.names === 1 ? 'Only 1' : 'None');
+      expect(r.border).toBe('solid');
+    } else expect(r.tag).toBe('');
+  }
+  await expect(dc).toContainText('Positions tagged Only 1 or None need a backup.');
   await dc.getByRole('button', { name: 'Close' }).click();
 
   await page.getByRole('button', { name: /^Dues/ }).click();

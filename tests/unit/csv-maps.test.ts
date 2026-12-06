@@ -1,4 +1,4 @@
-/* CSV export and Directions (Steve, Nov 25). */
+/* CSV export and Directions (Nov 25). */
 import { describe, expect, it } from 'vitest';
 import { battingCsv, csv, gamesCsv } from '../../src/share/csv.ts';
 import { directionsUrl, placeName } from '../../src/share/maps.ts';

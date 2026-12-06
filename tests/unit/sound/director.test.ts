@@ -29,7 +29,7 @@ function plan(us: 'away' | 'home', events: GameEvent[], tweak?: (d: AppData) => 
 const tunes = (items: PlanItem[]) => items.map((i) => (i.kind === 'tune' ? i.id : i.kind === 'walkup' ? `walkup:${i.player}` : i.kind));
 
 describe('the sound director', () => {
-  it('a ball, strike, or foul that doesn’t end the at-bat makes no sound, and never restarts the walk-up (Steve, Nov 15)', () => {
+  it('a ball, strike, or foul that doesn’t end the at-bat makes no sound, and never restarts the walk-up (Nov 15)', () => {
     for (const pitch of ['ball', 'swing', 'foul'] as const) expect(tunes(plan('away', [{ t: 'pitch', pitch }]))).toEqual([]);
     expect(tunes(plan('away', [pa('1B'), { t: 'pitch', pitch: 'ball' }]))).toEqual([]);
   });
@@ -72,7 +72,7 @@ describe('the sound director', () => {
     expect(tunes(items)).toEqual(['g-hit', 'happy-birthday']);
   });
 
-  describe('the stretch (Steve, Nov 16)', () => {
+  describe('the stretch (Nov 16)', () => {
     const outs = (n: number): GameEvent[] => Array.from({ length: n }, () => pa('K'));
     const stretchPlan = (us: 'away' | 'home', events: GameEvent[], stretchDone = false) => {
       const { d, g } = setup(us, events);
@@ -109,7 +109,7 @@ describe('the sound director', () => {
   });
 });
 
-describe('defaults (Steve, Nov 16)', () => {
+describe('defaults (Nov 16)', () => {
   it('a win plays The National Game finale unless someone picked another', () => {
     const outs = (n: number): GameEvent[] => Array.from({ length: n }, () => pa('K'));
     // Away: they bat last; a run rule or the clock isn't needed, a 7-inning game of strikeouts and one

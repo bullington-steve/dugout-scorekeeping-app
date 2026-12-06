@@ -25,7 +25,7 @@ export const PICTURE = {
   dotOut: '#ffffff',
   dotE: '#ff3b3b',
   dotEdge: '#0b1730',
-  // The clipboard markers (Steve, Nov 17): hits in navy ink with a ring per base, outs a red-pen
+  // The clipboard markers (Nov 17): hits in navy ink with a ring per base, outs a red-pen
   // circle, errors an E; each with a chalk-cream halo so it reads on the grass.
   markInk: '#13213d',
   markPen: '#b3122b',
@@ -60,7 +60,7 @@ export const PICTURE = {
   bookPencil: '#3c4047',
   bookRedPen: '#b3121f',
   bookHighlight: '#fff07a',
-  // The player card picture (Steve, Nov 25): the card as shown, in the light appearance.
+  // The player card picture (Nov 25): the card as shown, in the light appearance.
   cardPaper: '#f3efe4',
   cardBand: '#1b2a4a',
   cardBandInk: '#f8f6f0',

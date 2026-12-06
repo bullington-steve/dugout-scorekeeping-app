@@ -1,7 +1,7 @@
 /*
  * The ballpark organ (SPEC §13): every built-in sound is made live with Web
  * Audio, so nothing needs downloading and it works with no signal. Three
- * Hammond B-3 through a Leslie (Hammond only since 2026.11.12-15, Steve's call), an echo
+ * Hammond B-3 through a Leslie (Hammond only since 2026.11.12-15, the call), an echo
  * (Small Gym, Ballpark, Big Stadium), a drum kit for walk-ups, and a crowd.
  *
  * Notes are scheduled a little ahead in small batches, so a 75-second tune
@@ -41,7 +41,7 @@ interface VoiceShape {
 }
 
 export const VOICES: Record<Voice, { name: string; shape: VoiceShape }> = {
-  // A Hammond B-3 through a Leslie, set up the way ballpark organists do it (Steve's guide, Nov 12):
+  // A Hammond B-3 through a Leslie, set up the way ballpark organists do it (the guide, Nov 12):
   // upper manual 888865432 for a thick melody, lower manual 848000000 for warm chords, pedals 82,
   // melody doubled an octave down, light percussion and key click. The cabinet (tube warmth, C3
   // chorus, the fast two-rotor Leslie) and the stadium (EQ and long reverb) are shared, in context().
@@ -64,7 +64,7 @@ export const VOICES: Record<Voice, { name: string; shape: VoiceShape }> = {
 
 /** The room: a reverb's length, its pre-delay (the gap before the wash, like a far outfield wall), and how much. */
 export const ECHOES: Record<Echo, { name: string; decay: number; preDelay: number; wet: number }> = {
-  // Off: just the organ, no room at all (Steve, Nov 13).
+  // Off: just the organ, no room at all (Nov 13).
   off: { name: 'Off', decay: 0, preDelay: 0, wet: 0 },
   gym: { name: 'Small Gym', decay: 1.3, preDelay: 0.025, wet: 0.22 },
   ballpark: { name: 'Ballpark', decay: 2.8, preDelay: 0.05, wet: 0.38 },
@@ -196,7 +196,7 @@ export class Organ {
   }
 
   /**
-   * Play through Silent (Steve, Nov 15): scorers silence their iPhones at games but still want the
+   * Play through Silent (Nov 15): scorers silence their iPhones at games but still want the
    * organ, so ScoreKept's own speaker button is the one mute. Asked for only when a sound actually
    * plays (never on the first tap anywhere), because it also pauses music playing in other apps.
    * Safari 16.4 and later; older iOS keeps following the Silent switch.

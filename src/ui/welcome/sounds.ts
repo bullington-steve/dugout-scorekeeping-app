@@ -1,6 +1,6 @@
 /*
  * The intro's two sounds (SPEC §12): an aluminum-bat crack and a crowd cheer.
- * Made here from noise and tones until Steve supplies recordings: drop
+ * Made here from noise and tones until real recordings arrive: drop
  * sounds/intro-bat.mp3 or sounds/intro-cheer.mp3 into public/ and they're
  * used instead. Everything is prepared before the PLAY BALL! tap, because
  * iOS only plays audio after a tap and it should start instantly (LESSONS 7).

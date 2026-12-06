@@ -105,7 +105,7 @@ export async function contrastProblems(page: Page, opts: { normal?: number; larg
       let bg = backgroundOf(el);
       // SVG text over filled shapes drawn earlier in the same picture (the Book's highlighter
       // diamond): those shapes are what's behind it. The text's middle is mapped into each shape's
-      // own coordinates (Steve's pen strokes are scaled-down font outlines), and see-through shapes
+      // own coordinates (the pen strokes are scaled-down font outlines), and see-through shapes
       // are blended over whatever is under them, the way the screen draws them.
       if (el instanceof SVGTextElement) {
         const box = el.getBBox();

@@ -24,7 +24,7 @@ for l in m:
     piece = im.crop(bbox)
     PixelLayer.frompil(piece, g, name=l['name'], top=bbox[1], left=bbox[0])
 
-# ---- Guides (Steve, Nov 16): a point grid and the sizes of the big pieces, in points. ----
+# ---- Guides (Nov 16): a point grid and the sizes of the big pieces, in points. ----
 from PIL import ImageDraw, ImageFont
 import io, os
 W, H = first.size

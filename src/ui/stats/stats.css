@@ -7,7 +7,7 @@
   gap: 12px;
 }
 
-/* The back of a baseball card (Steve, Nov 16): a printed navy band with the team and the season
+/* The back of a baseball card (Nov 16): a printed navy band with the team and the season
    (the season is the iPhone's own menu under it), edge to edge on iPhone. */
 .st-screen > .st-band {
   max-width: none;
@@ -110,7 +110,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The team's batting line, AVG OBP SLG OPS, under the record (Steve, Nov 24): the same print, a
+/* The team's batting line, AVG OBP SLG OPS, under the record (Nov 24): the same print, a
    size down, so the record stays the headline. */
 .st-rec.st-rec-rates {
   padding-top: 8px;
@@ -167,7 +167,7 @@
 
 .st-leaders tr > :last-child {
   /* Room for three digits at the value's size, a fixed 16-point right margin, numbers right-aligned
-     (Steve, Nov 24: "10" ran into the edge; 3em counted the 13-point heading's size). */
+     (Nov 24: "10" ran into the edge; 3em counted the 13-point heading's size). */
   width: calc(8px + 42 * var(--u) + var(--gutter));
   padding-right: var(--gutter);
   text-align: right;
@@ -657,7 +657,7 @@
   font-size: calc(24 * var(--u));
 }
 
-/* The player card's season table (Steve, Nov 17): edge to edge in the card, the Season column pinned,
+/* The player card's season table (Nov 17): edge to edge in the card, the Season column pinned,
    compact cells so every stat fits at 375 points; on a narrower screen the stats scroll sideways
    beside the pinned season, like the Book grid. */
 .pc-body > .st-table-wrap {
@@ -701,7 +701,7 @@
   font-size: calc(26 * var(--u));
 }
 
-/* ---- Scout, a coach's clipboard (Steve, Nov 17) ----------------------------------------------
+/* ---- Scout, a coach's clipboard (Nov 17) ----------------------------------------------
    One sheet edge to edge, no cards: the summary, legend, numbers, and names printed in the athletic
    face; the field printed full width; the coaching read written in the coach's hand. */
 .sc-clipboard {
@@ -772,7 +772,7 @@
   color: var(--ink);
 }
 
-/* Every Ball in Play (Steve, Nov 26): the athletic face and a chevron that turns when open, on
+/* Every Ball in Play (Nov 26): the athletic face and a chevron that turns when open, on
    Scout and the player card alike, so it reads as something to tap. */
 .sp-list > summary {
   justify-content: space-between;
@@ -809,7 +809,7 @@
   }
 }
 
-/* A fold-out that's a row (League Rules for This Game, Steve, Nov 26): the row's look, with its
+/* A fold-out that's a row (League Rules for This Game, Nov 26): the row's look, with its
    chevron turning down when open. */
 .sk-disclose {
   border: 0;
@@ -855,11 +855,11 @@
   padding: 8px 0;
 }
 
-/* ---- The player card, MLB order in our card-back style (Steve, Nov 23) ------------------------ */
+/* ---- The player card, MLB order in our card-back style (Nov 23) ------------------------ */
 /* The band: the sheet's own header, navy like the Stats card band, edge to edge. */
 .pc-sheet .sh-head-rich {
   gap: 14px;
-  /* The ✕'s cream edge (2 points) lands on the same 16-point margin as the patch (Steve, Nov 26). */
+  /* The ✕'s cream edge (2 points) lands on the same 16-point margin as the patch (Nov 26). */
   padding: 20px 18px 18px 16px;
   background-color: var(--card-band);
   color: var(--card-band-ink);
@@ -899,7 +899,7 @@
   font-size: calc(32 * var(--u));
 }
 
-/* The red ✕ gets a thin cream edge so it reads against the navy (Steve, Nov 23). */
+/* The red ✕ gets a thin cream edge so it reads against the navy (Nov 23). */
 .pc-sheet .sh-close {
   align-self: flex-start;
   box-shadow: 0 0 0 2px var(--card-band-ink);
@@ -917,7 +917,7 @@
   color: var(--muted);
   font-family: var(--font-board);
   font-weight: 600;
-  /* 15 points (Steve, Nov 24); the big numbers stay as they are. */
+  /* 15 points (Nov 24); the big numbers stay as they are. */
   font-size: calc(15 * var(--u));
   letter-spacing: 0.04em;
 }
@@ -945,14 +945,14 @@
 }
 
 .pc-pos-bar i {
-  /* Solid ink: navy by day, cream by night (Steve, Nov 24: no gray). */
+  /* Solid ink: navy by day, cream by night (Nov 24: no gray). */
   display: block;
   height: 100%;
   border-radius: 4px;
   background-color: var(--ink);
 }
 
-/* Last 3 Games: each row opens that game in the Book (Steve, Nov 24), shading on tap like an iOS row. */
+/* Last 3 Games: each row opens that game in the Book (Nov 24), shading on tap like an iOS row. */
 .pc-list li.pc-game-row {
   display: block;
   padding: 0;
@@ -1006,7 +1006,7 @@
   padding-left: 16px;
 }
 
-/* Share Card and Edit Player side by side at the bottom of the card (Steve, Nov 25). */
+/* Share Card and Edit Player side by side at the bottom of the card (Nov 25). */
 .pc-keys {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
@@ -1020,7 +1020,7 @@
   display: contents;
 }
 
-/* Sideways (Steve, Dec 5): the team band and the section switch share one row, and the record and
+/* Sideways (Dec 5): the team band and the section switch share one row, and the record and
    team line sit beside Team Leaders, the summary filling its column with no gap under it; the
    footnote sits under the leaders it's about. */
 .layout-phone-wide .st-top,

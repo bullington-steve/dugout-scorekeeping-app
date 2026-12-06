@@ -22,7 +22,7 @@ import { isSideways, markChosen, splitView } from '../split.ts';
 export function sideHint(sp: Splits): string {
   if (sp.balls < 3) return 'Not enough balls in play to read yet.';
   if (sp.right / sp.balls >= 0.45) return 'Hits to the right side. Shade toward first base and right field.';
-  if (sp.left / sp.balls >= 0.45) return 'Pulls to the left side. Shade toward third base and left field.';
+  if (sp.left / sp.balls >= 0.45) return 'Hits to the left side. Shade toward third base and left field.';
   if (sp.center / sp.balls >= 0.5) return 'Up the middle. Pitcher and short fielder, be ready.';
   return 'Sprays it around the field. Play everyone straight up.';
 }
@@ -39,7 +39,7 @@ export function typeHint(sp: Splits): string {
 
 /**
  * Where the balls went, in words. Under 8 balls in play a share means little, so it counts them
- * (Steve, Nov 17): "2 balls in play, both to right", "5 balls in play: 3 to left, 2 to right".
+ * (Nov 17): "2 balls in play, both to right", "5 balls in play: 3 to left, 2 to right".
  */
 export function spreadText(sp: Splits): string {
   const n = sp.balls;
@@ -84,7 +84,7 @@ export class ScoutScreen {
     const rows = names.map((name) => {
       const gs = byOpp.get(name)!;
       const rec = teamRecord(gs.filter((g) => g.saved));
-      // Each opponent's patch, in its colors (Steve, Nov 17).
+      // Each opponent's patch, in its colors (Nov 17).
       const o = findOpponent(team, name);
       const b = h(
         'button',
@@ -106,7 +106,7 @@ export class ScoutScreen {
       // The clipboard's front sheet (Nov 18): every opponent a ruled row with its patch.
       rows.length ? h('section', { class: 'sc-list sk-ruled', 'aria-label': 'Opponents' }, ...rows) : h('section', { class: 'sk-card sk-soon' }, h('p', {}, 'No opponents yet. Every team you play shows up here.')),
     ];
-    // Sideways (Steve, Dec 5): the list on the left and the chosen team's clipboard on the right,
+    // Sideways (Dec 5): the list on the left and the chosen team's clipboard on the right,
     // the first team chosen when the screen opens.
     const split = isSideways() && rows.length ? splitView('Opponent', content) : null;
     this.el.replaceChildren(header, ...(split ? [split.el] : content));
@@ -134,7 +134,7 @@ export class ScoutScreen {
     for (const g of [...games].sort((a, b) => b.date.localeCompare(a.date))) for (const s of g.setup.lineups.them) if (!order.includes(s.player)) order.push(s.player);
     for (const k of hitters.keys()) if (!order.includes(k)) order.push(k);
     const typed = sp.ground + sp.line + sp.fly + sp.pop;
-    // A coach's clipboard (Steve, Nov 17): the read in the coach's hand; everything else printed.
+    // A coach's clipboard (Nov 17): the read in the coach's hand; everything else printed.
     const head = h(
       'div',
       { class: 'st-chart-head' },

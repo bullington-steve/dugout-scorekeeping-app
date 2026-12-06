@@ -74,7 +74,7 @@ describe('backups', () => {
     expect(readBackup(JSON.stringify(badSong))).toMatchObject({ ok: false, why: 'damaged' });
   });
 
-  it('a schema 1 backup from before Book names still restores, its teams on first names (Steve, Nov 16 rule)', () => {
+  it('a schema 1 backup from before Book names still restores, its teams on first names (Nov 16 rule)', () => {
     const { text } = makeBackup(seasonData(), [], new Date());
     const old = JSON.parse(text);
     old.schemaVersion = 1;
@@ -113,7 +113,7 @@ describe('backups', () => {
     expect(team.schedule[0]!.opponentId).toBe(team.opponents.find((o) => o.name === 'Horsetooth Hackers')!.id);
   });
 
-  it('a schema 3 backup from before each team kept its own rules restores with every team on the old New Game Defaults (Steve, Nov 24)', () => {
+  it('a schema 3 backup from before each team kept its own rules restores with every team on the old New Game Defaults (Nov 24)', () => {
     const d = seasonData();
     const second = newTeam('t2', 'Summer Dogs');
     d.teams.push(second);
@@ -139,7 +139,7 @@ describe('backups', () => {
     expect(replay(r.data.teams[0]!.games[0]!).score).toEqual(replay(d.teams[0]!.games[0]!).score);
   });
 
-  it('a schema 4 backup from before Suggest Order styles restores with every team on Spread, the one style it had (Steve, Nov 24)', () => {
+  it('a schema 4 backup from before Suggest Order styles restores with every team on Spread, the one style it had (Nov 24)', () => {
     const d = seasonData();
     d.teams.push(newTeam('t2', 'Summer Dogs'));
     const { text } = makeBackup(d, [], new Date());

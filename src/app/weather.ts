@@ -1,5 +1,5 @@
 /*
- * Weather at the field (Steve, Nov 14: OK to use Open-Meteo, save it with the
+ * Weather at the field (Nov 14: OK to use Open-Meteo, save it with the
  * game, use the iPhone's location). Once a game is under way, the app asks
  * the iPhone where it is, rounds that to about a kilometer, and asks
  * Open-Meteo (free, no account, no key) for the temperature, the sky, and

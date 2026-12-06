@@ -38,7 +38,7 @@ export interface BoardView {
   bases: [BaseView, BaseView, BaseView];
   count: { show: boolean; balls: number; strikes: number; ballLamps: number; strikeLamps: number };
   /**
-   * Broadcast-style top line (Steve's scorebug pass, Nov 13): name, position, and today
+   * Broadcast-style top line (the scorebug pass, Nov 13): name, position, and today
    * ("2-for-2 · 1B, 3B · 1 RBI · 1 R"), the name getting the room first.
    */
   top: {
@@ -131,7 +131,7 @@ export function boardView(team: Team, game: SavedGame, s: GameState, now: number
     if (!t || t.PA === 0) {
       const obpDen = z ? z.AB + z.BB + z.SF : 0;
       const obp = z && obpDen > 0 ? `${rate((z.H + z.BB) / obpDen)} OBP` : '';
-      // One line (Steve, Nov 15): the season, AVG first, then the counting stats; it trims to fit.
+      // One line (Nov 15): the season, AVG first, then the counting stats; it trims to fit.
       return { today: [avg, ...counting].filter(Boolean).join(' · ') || obp, todayShort: [avg, counting[0]].filter(Boolean).join(' · '), season: counting.join(' · '), firstTrip: true };
     }
     const short = `${t.H}-for-${t.AB}`;
@@ -211,7 +211,7 @@ export function boardView(team: Team, game: SavedGame, s: GameState, now: number
 
 /**
  * The board's clock: minutes and seconds left ("38:12", "4:59"), always
- * with seconds (Steve, Nov 13); "LAST" when time's up; null without a time
+ * with seconds (Nov 13); "LAST" when time's up; null without a time
  * limit.
  */
 export function clockText(game: SavedGame, s: GameState, now: number): string | null {
@@ -236,7 +236,7 @@ export function padView(game: SavedGame, s: GameState): PadView {
   const side = SIDE_OF(s.half);
   const left = hrLeft(s, game.setup.rules, side);
   if (game.setup.rules.hr.kind === 'unlimited') dimmed.HRO = 'This league has no home run limit';
-  // A home run out only happens once the team is over its limit (Steve, Nov 12).
+  // A home run out only happens once the team is over its limit (Nov 12).
   else if (left > 0) dimmed.HRO = `Home runs still count: ${left} left before the limit`;
   return { mode, dimmed, hrLeft: left, countOn: game.setup.count, batting, pitchWords: pitchWords(game, s) };
 }

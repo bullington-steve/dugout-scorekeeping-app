@@ -1,5 +1,5 @@
 /*
- * The contrast check must still bite (Steve, Nov 23). After the checker learned to map text into
+ * The contrast check must still bite (Nov 23). After the checker learned to map text into
  * each shape's own coordinates and to blend see-through shapes, these permanent "must fail" pictures
  * prove it still catches real failures, and one control proves a far-away mark isn't counted.
  */

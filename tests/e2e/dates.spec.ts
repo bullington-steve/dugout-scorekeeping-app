@@ -1,5 +1,5 @@
 /*
- * Game dates are calendar days (Steve, Nov 23: he's in Madrid; the games are in Colorado). A date is
+ * Game dates are calendar days (Nov 23: he's in Madrid; the games are in Colorado). A date is
  * saved as "2026-11-15" and shown as that same day wherever the iPhone is, never shifted through UTC
  * or the phone's time zone.
  */

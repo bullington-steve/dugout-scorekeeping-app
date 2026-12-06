@@ -64,7 +64,7 @@ export class StatsScreen {
     const scopeId = this.scope && (this.scope === 'career' || this.scope === 'lifetime' || team.seasons.some((s) => s.id === this.scope)) ? this.scope : (team.currentSeasonId ?? 'career');
     const sc = scoped(app.data, team, scopeId, app.data.prefs.includeLive !== false);
 
-    // The back of a baseball card (Steve, Nov 16): the header holds Schedule (a calendar) and a
+    // The back of a baseball card (Nov 16): the header holds Schedule (a calendar) and a
     // ••• menu with New Season; the card's navy band names the team, and its season is the
     // iPhone's own menu.
     const schedule = h('button', { type: 'button', class: 'bk-icon-key', 'aria-label': 'Schedule' }, icon('calendar'));
@@ -74,7 +74,7 @@ export class StatsScreen {
       { class: 'bk-menu-native', 'aria-label': 'More' },
       h('option', { value: '', selected: true, disabled: true }, 'More'),
       h('option', { value: 'season' }, 'New Season'),
-      // Spreadsheet files of what's shown (Steve, Nov 25).
+      // Spreadsheet files of what's shown (Nov 25).
       h('option', { value: 'csv-batting' }, 'Export Batting (CSV)'),
       h('option', { value: 'csv-games' }, 'Export Games (CSV)'),
     );
@@ -134,7 +134,7 @@ export class StatsScreen {
               ? this.lineups(sc)
               : this.innings(sc);
     const scroll = window.scrollY;
-    // Sideways the band and the section switch share one row (Steve, Dec 5); upright the wrapper is invisible.
+    // Sideways the band and the section switch share one row (Dec 5); upright the wrapper is invisible.
     this.el.replaceChildren(header, h('div', { class: 'st-top' }, band, sections), body);
     window.scrollTo(0, scroll);
     this.fitLeaders();
@@ -161,7 +161,7 @@ export class StatsScreen {
       ra += sc2[g.setup.us === 'away' ? 'home' : 'away'];
     }
     const counts = scopedBatting(sc);
-    // Ties by last name, one line (Steve, Nov 16): "Greer, Wendt, Kowalczyk".
+    // Ties by last name, one line (Nov 16): "Greer, Wendt, Kowalczyk".
     const lastName = (full: string) => {
       const parts = full.trim().split(/\s+/);
       if (parts.length < 2) return full;
@@ -174,7 +174,7 @@ export class StatsScreen {
       const shortNames = keys.map((k) => lastName(sc.name(k)));
       const names = keys.map((k, i) => {
         const dup = shortNames.filter((n) => n === shortNames[i]).length > 1;
-        // Only the name is the button (and underlined); the comma and space sit between (Steve, Nov 24).
+        // Only the name is the button (and underlined); the comma and space sit between (Nov 24).
         const b = h('button', { type: 'button', class: 'st-player', 'aria-label': sc.name(k) }, dup ? sc.name(k) : shortNames[i]!);
         b.addEventListener('click', () => this.card(k, sc));
         return b;
@@ -191,7 +191,7 @@ export class StatsScreen {
     const backup = h('button', { type: 'button', class: 'sk-key' }, 'Export & Backup');
     backup.addEventListener('click', () => openBackup(app));
     const cell = (k: string, v: number, word: string) => h('div', { class: 'st-rec-cell', 'data-stat': k }, h('span', { class: 'st-rec-k', 'aria-hidden': 'true' }, k), h('strong', { class: 'st-rec-v', 'aria-label': `${v} ${word}` }, String(v)));
-    // The team's batting line under the record (Steve, Nov 24): every batter's counts added up.
+    // The team's batting line under the record (Nov 24): every batter's counts added up.
     const team = emptyCounts();
     for (const c of counts.values()) for (const k of Object.keys(team) as (keyof BattingCounts)[]) team[k] += c[k];
     const rates = battingRates(team);
@@ -203,7 +203,7 @@ export class StatsScreen {
       h(
         'section',
         { class: 'st-cardback', 'aria-label': 'Record and Team Leaders' },
-        // Sideways the record and the team line sit beside Team Leaders (Steve, Dec 5); upright these
+        // Sideways the record and the team line sit beside Team Leaders (Dec 5); upright these
         // two wrappers are invisible and the card reads top to bottom as before.
         h(
           'div',
@@ -244,7 +244,7 @@ export class StatsScreen {
     );
   }
 
-  /** Ties share one line: each leader cell's names shrink to fit, never wrap (Steve, Nov 16). */
+  /** Ties share one line: each leader cell's names shrink to fit, never wrap (Nov 16). */
   private fitLeaders(): void {
     this.el.querySelectorAll<HTMLElement>('.st-fit').forEach((el) => {
       const names = [...el.querySelectorAll<HTMLElement>('.st-player')];
@@ -260,7 +260,7 @@ export class StatsScreen {
         if (fit === 0.67) break;
       }
       // A short name still gets a 44-point tap target, reaching equally into the space on each
-      // side without moving any letters, so every comma is followed by the same gap (Steve, Nov 24).
+      // side without moving any letters, so every comma is followed by the same gap (Nov 24).
       for (const b of names) {
         const w = b.getBoundingClientRect().width;
         if (w < 44) b.style.setProperty('--reach', `${((44 - w) / 2).toFixed(2)}px`);
@@ -561,7 +561,7 @@ export class StatsScreen {
       openScheduleEntry(app);
     });
     const season = team.schedule.filter((e) => e.seasonId === team.currentSeasonId);
-    // Every game still to play, into the iPhone's Calendar in one go (Steve, Nov 24).
+    // Every game still to play, into the iPhone's Calendar in one go (Nov 24).
     const ahead = upcoming(season);
     const cal = h('button', { type: 'button', class: 'sk-key' }, ahead.length === 1 ? 'Add the Next Game to Calendar' : `Add ${ahead.length} Games to Calendar`);
     cal.addEventListener('click', () => void addToCalendar(app, ahead, 'schedule'));

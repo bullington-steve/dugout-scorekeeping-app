@@ -6,7 +6,7 @@ import { freshApp, key, restoreFile } from '../helpers/app.ts';
 const welcome = (page: Page) => page.getByRole('dialog', { name: 'Welcome to ScoreKept' });
 const setup = (page: Page) => page.getByRole('dialog', { name: 'Setup' });
 const next = (page: Page) => setup(page).getByRole('button', { name: 'Next', exact: true }).click();
-/** With Reduce Motion PLAY BALL! still waits for its tap (Steve, Nov 25). */
+/** With Reduce Motion PLAY BALL! still waits for its tap (Nov 25). */
 const playBall = (page: Page) => page.getByRole('button', { name: 'PLAY BALL!' }).click();
 
 async function checks(page: Page): Promise<void> {
@@ -32,7 +32,7 @@ test.describe('with Reduce Motion', () => {
 
   test('setup end to end, then the basics tour, then the team', async ({ page }) => {
     await freshApp(page, { welcome: true });
-    // Reduce Motion: PLAY BALL! stands still; the tap goes straight to the welcome (Steve, Nov 25).
+    // Reduce Motion: PLAY BALL! stands still; the tap goes straight to the welcome (Nov 25).
     await page.getByRole('button', { name: 'PLAY BALL!' }).click();
     await expect(welcome(page)).toBeVisible();
     await welcome(page).getByRole('button', { name: 'Set Up My Team' }).click();
@@ -50,7 +50,7 @@ test.describe('with Reduce Motion', () => {
     await setup(page).getByRole('button', { name: 'Blue Pen' }).click();
     await next(page);
     // Return adds the next player.
-    await setup(page).getByLabel('Name', { exact: true }).fill('Steve');
+    await setup(page).getByLabel('Name', { exact: true }).fill('Sam');
     await setup(page).getByLabel('Name', { exact: true }).press('Enter');
     await setup(page).getByLabel('Name', { exact: true }).nth(1).fill('Pat');
     await next(page);
@@ -62,7 +62,7 @@ test.describe('with Reduce Motion', () => {
 
     // The basics tour runs, switching tabs itself, and skips what isn't on screen yet.
     const card = page.locator('.tr-card');
-    // The count counts only the cards that show (Steve, Nov 25).
+    // The count counts only the cards that show (Nov 25).
     await expect(card).toContainText(/The Basics · 1 of [1-9]$|The Basics · 1 of [1-9]\D/);
     const total = Number((await card.locator('.tr-count').textContent())!.match(/of (\d+)/)![1]);
     for (let i = 0; i < 12 && (await card.count()); i++) {
@@ -72,7 +72,7 @@ test.describe('with Reduce Motion', () => {
     }
     await expect(card).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Thunder' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Steve/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Sam/ })).toBeVisible();
     // Finished tours get a ✓.
     await page.getByRole('tab', { name: 'Game' }).click();
     await page.getByRole('button', { name: 'Settings' }).click();
@@ -117,7 +117,7 @@ test.describe('in Safari on iPhone', () => {
     await freshApp(page, { welcome: true });
     const guide = page.getByRole('dialog', { name: 'Add ScoreKept to Your Home Screen' });
     await expect(guide).toBeVisible();
-    // iOS 26 (Safari 26): the More button, •••, beside the address bar (Steve, Nov 25).
+    // iOS 26 (Safari 26): the More button, •••, beside the address bar (Nov 25).
     await expect(guide).toContainText('Tap ••• beside the address bar.');
     await expect(guide.locator('.hs-draw')).toHaveCount(4);
     await checks(page);
@@ -186,7 +186,7 @@ test('the intro: PLAY BALL! screen passes the checks', async ({ page }) => {
   await page.screenshot({ path: 'test-results/intro.png' });
 });
 
-test.describe('the install steps follow the iPhone’s release (Steve, Nov 25)', () => {
+test.describe('the install steps follow the iPhone’s release (Nov 25)', () => {
   const ua = (v: string) => `Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${v} Mobile/15E148 Safari/604.1`;
   for (const [version, first, drawings] of [
     ['27.1', 'Tap ≡ at the left of the address bar.', 4],

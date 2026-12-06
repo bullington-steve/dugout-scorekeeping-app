@@ -50,7 +50,7 @@
 }
 
 .wl-icon {
-  /* The Home Screen icon, with iOS's rounded corners (Steve, Nov 25). */
+  /* The Home Screen icon, with iOS's rounded corners (Nov 25). */
   display: block;
   width: 104px;
   height: 104px;
@@ -69,7 +69,7 @@
 }
 
 .wl-mini {
-  /* A little board in the painted-sign frame (Steve, Nov 25), the same as every board. */
+  /* A little board in the painted-sign frame (Nov 25), the same as every board. */
   display: flex;
   align-items: center;
   gap: 24px;
@@ -156,7 +156,7 @@
 }
 
 /* The one gold start button keeps a navy focus ring, with a cream gap so it shows on the green
-   (Steve, Nov 25). */
+   (Nov 25). */
 .wl-play:focus-visible {
   outline: 3px solid var(--sk-navy-anchor);
   outline-offset: 3px;
@@ -195,7 +195,7 @@
   box-shadow: 0 0 0 1px var(--card-edge);
 }
 
-/* The tagline in the athletic face (Steve, Nov 25). */
+/* The tagline in the athletic face (Nov 25). */
 .wl-headline {
   margin: 0;
   font-family: var(--font-board);
@@ -204,7 +204,7 @@
   letter-spacing: 0.01em;
 }
 
-/* What it does, as one plain line (Steve, Nov 25: no pills that look like buttons). */
+/* What it does, as one plain line (Nov 25: no pills that look like buttons). */
 .wl-features {
   margin: 0 0 8px;
   color: var(--muted);
@@ -306,7 +306,7 @@
 }
 
 .wl-progress-fill {
-  /* Navy by day, cream by night, like a switch's selected side (Steve, Nov 25: red is outs and alerts). */
+  /* Navy by day, cream by night, like a switch's selected side (Nov 25: red is outs and alerts). */
   display: block;
   height: 100%;
   background-color: var(--seg-on-bg);
@@ -358,7 +358,7 @@
 }
 
 .wl-mode[aria-pressed='true'] {
-  /* The chosen mode in navy (cream by night), like any selection (Steve, Nov 25). */
+  /* The chosen mode in navy (cream by night), like any selection (Nov 25). */
   border-color: var(--seg-on-bg);
   box-shadow: inset 0 0 0 2px var(--seg-on-bg);
 }
@@ -498,7 +498,7 @@
   }
 }
 
-/* ---- Add to Home Screen (Steve, Nov 25: a drawing per step, the button to tap ringed in gold) ---- */
+/* ---- Add to Home Screen (Nov 25: a drawing per step, the button to tap ringed in gold) ---- */
 
 .hs-guide {
   background-color: var(--paper);

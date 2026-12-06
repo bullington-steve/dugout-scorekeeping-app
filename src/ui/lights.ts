@@ -4,7 +4,7 @@
  * frame, and any other win makes it glow once. Reduce Motion: no animation.
  *
  * The Book's stadium light banks (and the night-game and bases-loaded light
- * shows they carried) came off on Nov 16 (Steve's Book handoff).
+ * shows they carried) came off on Nov 16 (the Book handoff).
  */
 import type { App } from '../app/app.ts';
 import type { GameState } from '../engine/replay.ts';

@@ -1,5 +1,5 @@
 /*
- * The app's own contact address (Steve, Nov 25): ScoreKept's public mailbox, never anyone's personal
+ * The app's own contact address (Nov 25): ScoreKept's public mailbox, never anyone's personal
  * one. Email It opens Mail with the note already written; nothing leaves the iPhone until the user
  * taps Send in Mail.
  */

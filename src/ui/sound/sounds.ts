@@ -82,7 +82,7 @@ export function openSounds(app: App): void {
           'Big Speaker Mode',
           a.leslie,
           (v) => {
-            // Steve's two sounds (Nov 13): Big Speaker is the spinning Leslie with the Ballpark echo;
+            // the two sounds (Nov 13): Big Speaker is the spinning Leslie with the Ballpark echo;
             // off is the standard plain organ with the Small Gym echo. Echo below can still be changed.
             setAudio(app, (x) => {
               x.leslie = v;
@@ -98,7 +98,7 @@ export function openSounds(app: App): void {
         }),
       ),
       group('A Tune for Each Moment', ...momentRows),
-      // Every Organ tune as a MIDI file, to open in GarageBand and check against the sheet music (Steve, Nov 24).
+      // Every Organ tune as a MIDI file, to open in GarageBand and check against the sheet music (Nov 24).
       group(
         'Organ Tunes',
         linkRow('Export as MIDI Files', () => {

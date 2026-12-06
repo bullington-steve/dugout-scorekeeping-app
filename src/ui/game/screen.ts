@@ -82,7 +82,7 @@ export class GameScreen {
     });
 
     const gear = h('button', { type: 'button', class: 'sk-pill gm-gear', 'aria-label': 'Settings' }, icon('gear'));
-    // While a game is going, This Game first; otherwise All Settings, like every other tab (Steve, Nov 26).
+    // While a game is going, This Game first; otherwise All Settings, like every other tab (Nov 26).
     gear.addEventListener('click', () => (app.game && !app.state()?.final ? openGameSettings(app) : openSettings(app)));
     const organBtn = h('button', { type: 'button', class: 'sk-pill gm-organ', 'aria-label': 'Organ' }, icon('organ'));
     organBtn.addEventListener('click', () => openOrgan(app));
@@ -470,7 +470,7 @@ function undoWord(e: GameEvent | undefined): string {
       return e.result === 'KL' ? 'ꓘ' : e.result;
     case 'pitch':
       return e.pitch === 'ball' ? 'Ball' : e.pitch === 'foul' ? 'Foul' : 'Strike';
-    // Short, so "Undo" and the word fit at the codes' size (Steve, Nov 14).
+    // Short, so "Undo" and the word fit at the codes' size (Nov 14).
     case 'runner':
       if (e.how === 'back') return '−1';
       if (e.how) return e.how;
@@ -488,7 +488,7 @@ function undoWord(e: GameEvent | undefined): string {
 
 /**
  * The small words under the codes ("Swinging", "Grounder", "Fld Choice") keep at least 4 points
- * from their key's edges (Steve, Nov 16): a word that would come closer shrinks (--fit), never
+ * from their key's edges (Nov 16): a word that would come closer shrinks (--fit), never
  * under 12 points. Measured only when the screen's shape changes, not on every tap.
  */
 let wordsKey = '';

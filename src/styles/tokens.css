@@ -33,10 +33,10 @@
   font-display: swap;
 }
 
-/* Steve's own handwriting (the pencil font), only in the Book; Kalam fills in anything he didn't draw. */
+/* The handwriting font (the pencil font), only in the Book; Kalam fills in anything it lacks. */
 @font-face {
-  font-family: 'Steve Hand';
-  src: url('../assets/fonts/steve-hand.woff2') format('woff2');
+  font-family: 'ScoreKept Hand';
+  src: url('../assets/fonts/scorekept-hand.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -64,12 +64,12 @@
   /* The field scoreboard's lettering: condensed capitals, like a ballpark board. */
   --font-board: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   /* Handwriting appears only in the Book, for what a scorekeeper writes by hand. */
-  --font-hand: 'Steve Hand', 'Kalam', 'Bradley Hand', cursive;
+  --font-hand: 'ScoreKept Hand', 'Kalam', 'Bradley Hand', cursive;
 
   --icon-stroke: 2;
   --tap: 44px; /* minimum tap target, in points */
   --radius: 10px;
-  /* Two corner styles app-wide (button system, Steve, Nov 15): every rectangular button, field,
+  /* Two corner styles app-wide (button system, Nov 15): every rectangular button, field,
      menu, row, and card; and fully round for badges, switches, icon buttons, and swatches. Drawn
      real objects (the scoreboard, bases, Book marks, the player) keep their own shapes. */
   --sk-radius-control: 10px;
@@ -81,7 +81,7 @@
   --brand-drop: max(2px, round(0.07em, 1px));
 }
 
-/* 1b. ScoreKept master palette (Steve's Master Spec, Nov 14). Locked values; the named
+/* 1b. ScoreKept master palette (the Master Spec, Nov 14). Locked values; the named
    tokens below point at these, so every screen shares one palette. -------- */
 :root {
   /* Signature greens */
@@ -140,7 +140,7 @@
 
   --card: #fffaf0;
   --card-edge: #d3c7a6;
-  /* The printed band across a card back or roster card (Steve, Nov 16): navy, cream words, gold season. */
+  /* The printed band across a card back or roster card (Nov 16): navy, cream words, gold season. */
   --card-band: var(--sk-navy-anchor);
   /* A tapped list row, iOS-style (Nov 18): a brief darker paper. */
   --row-press: var(--sk-cream-ruled);
@@ -157,16 +157,16 @@
 
   --button-bg: #13213d;
   --button-ink: #fffaf0;
-  /* The selected side of every segmented switch (Steve, Nov 17): navy with cream by day, cream with
+  /* The selected side of every segmented switch (Nov 17): navy with cream by day, cream with
      navy by night; never gold (gold is now and runners). */
   --seg-on-bg: var(--sk-navy-anchor);
   --seg-on-ink: var(--sk-ink-light);
   --button-edge: #070e1d;
 
-  /* Focus rings are navy by day, gold by night (Steve, Nov 25: red means outs and alerts). */
+  /* Focus rings are navy by day, gold by night (Nov 25: red means outs and alerts). */
   --focus: var(--sk-navy-anchor);
 
-  /* Cream glass (Steve, Nov 16, replaces the navy glass): the scorebook paper at 78% over a blur,
+  /* Cream glass (Nov 16, replaces the navy glass): the scorebook paper at 78% over a blur,
      a navy outline, navy icons and labels, and the current tab in a navy capsule with gold. At 78%
      the labels stay 7:1 over white, black, paper, gold, and the green board (77% is the floor). */
   --glass-bg: rgb(243 239 228 / 0.78);
@@ -192,14 +192,14 @@
   --key-bg: #fffaf0;
   --key-ink: #13213d;
   --key-edge: #b8ab88;
-  /* The button system's roles (Steve, Nov 15). Outs, count, and tools sit on cream paper; outs in
+  /* The button system's roles (Nov 15). Outs, count, and tools sit on cream paper; outs in
      red pen, count and tools in navy. Dark Mode turns the paper to dark slate (below). */
   --role-paper: var(--sk-button-chalk);
   --role-navy-line: var(--sk-navy-anchor);
   --role-navy-ink: var(--sk-ink-dark);
   --role-red-line: var(--sk-clay-out);
   --role-red-ink: var(--sk-clay-ink);
-  /* Dimmed keys, tuned per role (Steve, Nov 24): each role's own colors mixed toward the paper so
+  /* Dimmed keys, tuned per role (Nov 24): each role's own colors mixed toward the paper so
      every dimmed shape stands about 1.7:1 off the paper, and its words at least 3:1 on its fill. */
   --dim-hit: 34%;
   --dim-hit-ink-mix: 92%;
@@ -247,7 +247,7 @@
   /* The Book: a scorebook page, and what's written on it. */
   --book-page: #fffaf0;
   --book-head: #efe5cc;
-  /* The grid is the page now (Steve, Nov 17): every line at least 3:1 on the page (3.6, 4.2, 6.1). */
+  /* The grid is the page now (Nov 17): every line at least 3:1 on the page (3.6, 4.2, 6.1). */
   --book-rule: #94825a;
   /* The heavy rule between innings, a pencil-dark line. */
   --book-rule-heavy: #6e5d3c;
@@ -261,7 +261,7 @@
   --ink-marker: #ffe36b;
   --ink-on-marker: #24210f;
   /* Under a runner's path where it crosses the highlighter: none by day (pencil on yellow is well
-     over 3:1), the page's own slate by night (Steve, Nov 24). */
+     over 3:1), the page's own slate by night (Nov 24). */
   --book-halo: transparent;
 }
 
@@ -298,7 +298,7 @@
     --focus: #e3b23c;
 
     /* Dark glass, cream icons and labels, a cream outline at 35% so it doesn't glare; the capsule
-       gets the same faint outline so it shows on the dark glass (Steve, Nov 16). */
+       gets the same faint outline so it shows on the dark glass (Nov 16). */
     --glass-bg: rgb(11 23 48 / 0.78);
     --glass-solid: #0b1730;
     --glass-ink: var(--sk-cream-canvas);
@@ -371,7 +371,7 @@
     --ink-blue: #a9c4ff;
     --ink-pen: #ff8e9b;
     /* A clearer yellow by night that reads as highlighter, not mustard, and still no glare
-       (Steve, Nov 24); play codes on it are about 10:1. */
+       (Nov 24); play codes on it are about 10:1. */
     --ink-marker: #fadf4f;
     --ink-on-marker: #14100a;
     --book-halo: var(--book-page);
@@ -419,7 +419,7 @@
 :root {
   --fb-green: var(--sk-green-primary);
   --fb-green-dark: var(--sk-green-deep);
-  /* The painted-sign frame (Steve, Nov 16): a full-cream stripe set inside the board's green edge,
+  /* The painted-sign frame (Nov 16): a full-cream stripe set inside the board's green edge,
      and full-cream inner dividers, the same in both appearances (the lines sit on green). */
   --sk-board-frame: var(--sk-cream-canvas);
   --sk-board-rule: var(--sk-cream-canvas);
@@ -439,7 +439,7 @@
   /* (The Organ's screen: see the fixed set.) */
   /* Stadium lights on (SPEC §14): the lamp, and the one soft glow behind it. */
   --fb-lamp-glow: #ffe39a;
-  /* The Organ (Steve, Nov 16): the same in both appearances, like the boards. A board-green body
+  /* The Organ (Nov 16): the same in both appearances, like the boards. A board-green body
      with the painted cream frame, an amber board-style screen with a gold selected row (navy on
      gold, 7.8:1), and a navy wheel with cream marks and a gold center. */
   --cw-screen: var(--sk-green-deep);
@@ -481,7 +481,7 @@
   --fb-readout: #ffd27a;
   --fb-arrow-off: #2f5a3d;
   --fb-chalk: rgb(255 255 255 / 0.38);
-  /* Ballpark materials for the scoring keys (Steve's pick E, Nov 13): real things, the same day and night. */
+  /* Ballpark materials for the scoring keys (the pick E, Nov 13): real things, the same day and night. */
   --mat-leather: var(--sk-button-chalk);
   --mat-leather-edge: #b8ab88;
   --mat-leather-ink: var(--sk-ink-dark);

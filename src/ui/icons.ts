@@ -5,11 +5,11 @@
 import { svg } from './dom.ts';
 
 const PATHS: Record<string, string[]> = {
-  // The tabs (Steve's pick, Nov 13: outline to fill). A diamond with the infield inside.
+  // The tabs (the pick, Nov 13: outline to fill). A diamond with the infield inside.
   game: ['M12 4.2 19.8 12 12 19.8 4.2 12Z', 'M12 15.2 8.8 12 12 8.8 15.2 12Z'],
   // An open scorebook.
   book: ['M12 6.6C9.6 5 6.6 4.7 3.5 5.3v12.9c3.1-.6 6.1-.3 8.5 1.3 2.4-1.6 5.4-1.9 8.5-1.3V5.3c-3.1-.6-6.1-.3-8.5 1.3Z', 'M12 6.6v12.9'],
-  // Three bars, short to tall, on a base line (Steve, Nov 13: the spray chart didn't read).
+  // Three bars, short to tall, on a base line (Nov 13: the spray chart didn't read).
   stats: ['M3.5 20.5h17', 'M5.5 13.5h3.4v7H5.5Z', 'M10.3 9h3.4v11.5h-3.4Z', 'M15.1 4.5h3.4v16h-3.4Z'],
   // Binoculars for scouting.
   scout: ['M6.8 19.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z', 'M17.2 19.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z', 'M10.4 15.4h3.2', 'M4 14 6.3 6.2h3.3l.6 6.6', 'M20 14l-2.3-7.8h-3.3l-.6 6.6'],
@@ -23,7 +23,7 @@ const PATHS: Record<string, string[]> = {
   lineup: ['M5 3.5h14v17H5Z', 'M8 8h8', 'M8 12h8', 'M8 16h5'],
   // Defense: the field fan, with the infield diamond.
   defense: ['M12 20.5 3.5 12A12 12 0 0 1 20.5 12Z', 'M12 20.5 8 16.5 12 12.5l4 4Z'],
-  // Music: two beamed notes (Steve, Nov 12: the keyboard didn't read as the Organ).
+  // Music: two beamed notes (Nov 12: the keyboard didn't read as the Organ).
   organ: ['M9 17V6l11-2.5v11', 'M9 9.5l11-2.5', 'M4.4 17a2.3 2.3 0 1 0 4.6 0 2.3 2.3 0 1 0-4.6 0Z', 'M15.4 14.5a2.3 2.3 0 1 0 4.6 0 2.3 2.3 0 1 0-4.6 0Z'],
   // A ballpark PA horn (the speaker), and with a slash for sound off.
   speaker: ['M4 9.5h3.5L13 5v14l-5.5-4.5H4Z', 'M16 9.5a3.5 3.5 0 0 1 0 5', 'M18.5 7a7 7 0 0 1 0 10'],
@@ -39,7 +39,7 @@ const PATHS: Record<string, string[]> = {
   // More (Apple's ellipsis in a circle).
   more: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'M7.3 12a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0Z', 'M11.3 12a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0Z', 'M15.3 12a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0Z'],
   plus: ['M12 4.5v15', 'M4.5 12h15'],
-  // The Book's zoom (Steve, Nov 21): a reading glass with a + inside (Nov 23), Apple's zoom symbol;
+  // The Book's zoom (Nov 21): a reading glass with a + inside (Nov 23), Apple's zoom symbol;
   // a plain magnifier means Search on iPhone.
   zoom: ['M10.5 16.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z', 'M15 15l5 5', 'M10.5 8v5', 'M8 10.5h5'],
 };

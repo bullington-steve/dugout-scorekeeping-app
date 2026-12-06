@@ -1,18 +1,18 @@
-"""Writes src/ui/book/hand.ts: Steve's O, slash, x, hyphen, and period as SVG outlines (Nov 23).
+"""Writes src/ui/book/hand.ts: the O, slash, x, hyphen, and period as SVG outlines (Nov 23).
 Run from the repo root: python3 tools/make-hand-marks.py"""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 
-f = TTFont('tools/fonts/steve-hand-source.ttf')
+f = TTFont('tools/fonts/scorekept-hand-source.ttf')
 gs = f.getGlyphSet()
 cmap = f.getBestCmap()
 out = [
     "/*",
-    " * Steve's own pen strokes for the Book's written marks (Steve, Nov 23: what the scorebook prints",
+    " * Hand-drawn pen strokes for the Book's written marks (Nov 23: what the scorebook prints",
     " * stays clean; what the scorer writes is in his hand). Outlines from his handwriting font",
-    " * (tools/fonts/steve-hand-source.ttf), flipped to SVG's y-down and moved so each starts at 0,0;",
+    " * (tools/fonts/scorekept-hand-source.ttf), flipped to SVG's y-down and moved so each starts at 0,0;",
     " * w and h are each glyph's size. Regenerate with tools/make-hand-marks.py.",
     " */",
     "export interface HandMark {", "  d: string;", "  w: number;", "  h: number;", "}", "",

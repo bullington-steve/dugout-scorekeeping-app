@@ -1,5 +1,5 @@
 /*
- * No rubber-band bounce on any screen whose content fits (Steve, Nov 12:
+ * No rubber-band bounce on any screen whose content fits (Nov 12:
  * "pages that fit all their content onto a single screen should not be
  * scrollable or have a bounce"). Only while it fits (LESSONS 5). Re-checked
  * after render, tab changes, sheets, resize, fonts loading, and size changes.
@@ -7,7 +7,7 @@
 let target: HTMLElement | null = null;
 let active = () => false;
 /**
- * Not until iOS has settled the screen after launch (Steve's iPhone, Nov 14): with scrolling
+ * Not until iOS has settled the screen after launch (a real iPhone, Nov 14): with scrolling
  * turned off from the very first frame, a Home Screen app kept the tab bar a Home indicator's
  * height too high until a tab change turned scrolling back on. So the page starts scrollable,
  * and "fits" applies once the launch has settled.

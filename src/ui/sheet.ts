@@ -4,9 +4,9 @@
  * half-built lineup (LESSONS 22). The page behind is never locked (LESSONS 5).
  * The ✕ stays fixed beside the title (LESSONS 21).
  *
- * Sizing (Steve's merged spec, Nov 15): a sheet that saves as you go closes with the ✕ alone, no
+ * Sizing (the merged spec, Nov 15): a sheet that saves as you go closes with the ✕ alone, no
  * bottom Done bar. A sheet that confirms changes (it has a Done) puts Cancel at the top left and
- * Done at the top right, in place of the ✕ (Steve, Nov 15, button system call 6). A question with
+ * Done at the top right, in place of the ✕ (Nov 15, button system call 6). A question with
  * a list of answers (choose, confirm) is an iPhone alert: its answers and Cancel stay in the body.
  */
 import { h } from './dom.ts';
@@ -32,7 +32,7 @@ export interface SheetOptions {
   /** A header with more than a title (the player card's band): a mark before it and a line under it. */
   heading?: { lead?: Node; line?: string };
   /**
-   * Sideways split views (Steve, Dec 5): draw the sheet into this pane beside a list instead of over
+   * Sideways split views (Dec 5): draw the sheet into this pane beside a list instead of over
    * the screen, like Apple's split views. No ✕ and no scrim; tapping another row swaps it.
    */
   pane?: HTMLElement;

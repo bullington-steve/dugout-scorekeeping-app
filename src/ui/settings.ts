@@ -59,7 +59,7 @@ export function openSettings(app: App): void {
   const d = app.data;
   const close = () => sheet.close();
   const team = app.team;
-  // Apple's grouped list in ScoreKept's colors (Steve, Nov 17): each row is a title and its value,
+  // Apple's grouped list in ScoreKept's colors (Nov 17): each row is a title and its value,
   // grouped by the screen it changes; the few explanations left are short footers.
   const scorer = linkRow('Scorekeeper', () => openScorekeeper(app, () => setScorer()), d.scorerName || 'Not Set');
   const setScorer = () => {
@@ -73,9 +73,9 @@ export function openSettings(app: App): void {
       group(
         'Team',
         (() => {
-          // The team's patch, the small mark (Steve, Nov 17).
+          // The team's patch, the small mark (Nov 17).
           const row = linkRow('Your Team', () => openEditTeam(app), undefined, teamSummary(app));
-          // Like an iOS row icon (Steve, Nov 24): the title and value start right after it.
+          // Like an iOS row icon (Nov 24): the title and value start right after it.
           if (app.team) {
             row.prepend(patch(app.team.abbr || defaultAbbr(app.team.name), app.team.colors.primary, app.team.colors.secondary, 44, 30));
             row.classList.add('sk-row-icon');
@@ -84,7 +84,7 @@ export function openSettings(app: App): void {
         })(),
         linkRow('Parks & Fields', () => openParks(app), String(d.parks.length)),
         (() => {
-          // Its status as the row's value, like every other row (Steve, Nov 24).
+          // Its status as the row's value, like every other row (Nov 24).
           const row: HTMLButtonElement = linkRow('Discord', () => openDiscord(() => setText(row.querySelector('.sk-row-detail')!, discordStatus())), discordStatus());
           return row;
         })(),
@@ -128,7 +128,7 @@ export function openSettings(app: App): void {
         ...(team
           ? [
               h('p', { class: 'sk-field-label sk-group-sub' }, 'Book Names'),
-              // Saved with the team, as before (moved here from Edit Team, Steve, Nov 17).
+              // Saved with the team, as before (moved here from Edit Team, Nov 17).
               segmented(
                 'Book Names',
                 [
@@ -149,10 +149,15 @@ export function openSettings(app: App): void {
         linkRow('Privacy', openPrivacy),
         linkRow('About', openAbout),
         linkRow('Tutorials', () => openTutorials(app, close), `${TOURS.filter((t) => d.toursDone[t.id]).length} of ${TOURS.length}`),
-        switchRow('Show Where Taps Land', d.prefs.tapRings, (v) => {
-          setTapRings(v);
-          app.commit((x) => (x.prefs.tapRings = v));
-        }),
+        switchRow(
+          'Show Where Taps Land',
+          d.prefs.tapRings,
+          (v) => {
+            setTapRings(v);
+            app.commit((x) => (x.prefs.tapRings = v));
+          },
+          'Draws a ring where each tap lands, to check a tap that didn’t register.',
+        ),
       ),
       group(
         'Your Data',
@@ -193,7 +198,7 @@ function openParkPicker(app: App, current: string, pick: (park: string) => void)
   });
 }
 
-/** The scorekeeper's name, in its own screen like the other rows (Steve, Nov 17). */
+/** The scorekeeper's name, in its own screen like the other rows (Nov 17). */
 function openScorekeeper(app: App, done: () => void): void {
   openSheet({
     title: 'Scorekeeper',
@@ -215,7 +220,7 @@ function openDefaults(app: App): void {
       segmented('Mode', MODES, d.mode, (v) => app.commit((x) => (x.defaults.mode = v))),
       switchRow('Hit Location', d.hitLocation, (v) => app.commit((x) => (x.defaults.hitLocation = v)), 'Tap the field after each ball in play. Fielding and spray charts count only these plays.'),
       switchRow('Fielder Buttons', d.fielderButtons, (v) => app.commit((x) => (x.defaults.fielderButtons = v)), 'Use numbered fielder buttons instead of the field.'),
-      switchRow('Balls and Strikes', d.balls, (v) => app.commit((x) => (x.defaults.balls = v)), 'Off: one tap per batter. On: a row of Ball, Look, Swing, and Foul.'),
+      switchRow('Balls and Strikes', d.balls, (v) => app.commit((x) => (x.defaults.balls = v)), 'Off: one tap per batter. On: Ball, Strike, and Foul for each pitch.'),
       switchRow(
         'Keep the Screen On During Games',
         d.keepAwake,
@@ -225,7 +230,7 @@ function openDefaults(app: App): void {
           : 'Only while a game is in progress. This iPhone needs a tiny silent video playing to stay on; it starts with your first tap in a game.',
       ),
       h('h3', { class: 'sk-label' }, 'League Rules'),
-      // Each team remembers its own (Steve, Nov 24): these are the active team's.
+      // Each team remembers its own (Nov 24): these are the active team's.
       ...(app.team ? [groupFooter(`For the ${app.team.name}. Each team keeps its own league rules; a new team starts with these.`)] : []),
       rulesEditor(app, {
         rules: app.leagueFor().rules,
@@ -272,7 +277,7 @@ export function openGameSettings(app: App): void {
   if (!game || !s) return openSettings(app);
   const started = game.setup.startedAt ? new Date(game.setup.startedAt) : null;
   const hhmm = started ? `${String(started.getHours()).padStart(2, '0')}:${String(started.getMinutes()).padStart(2, '0')}` : '';
-  // One style with Settings (Steve, Nov 17): Apple's grouped rows, typed values edited in the row,
+  // One style with Settings (Nov 17): Apple's grouped rows, typed values edited in the row,
   // pickers tapping through with ›, and no boxed stacked fields.
   const date = h('input', { type: 'date', value: game.date, 'aria-label': 'Date' }) as HTMLInputElement;
   date.addEventListener('change', () => app.updateGame((g) => (g.date = date.value || g.date)));
@@ -285,7 +290,7 @@ export function openGameSettings(app: App): void {
     t.setHours(hh, mm, 0, 0);
     app.updateGame((g) => (g.setup.startedAt = t.getTime()));
   });
-  // The opponent is a saved team (Steve, Nov 17): renaming it points the game at the saved opponent
+  // The opponent is a saved team (Nov 17): renaming it points the game at the saved opponent
   // with that name, or a new one; its colors open in their own screen.
   const opponentRow = editRow('Opponent', game.opponent, (v) => app.updateGame((g) => (g.opponent = v.trim() || g.opponent)), { autocapitalize: 'words' });
   opponentRow.querySelector('input')?.addEventListener('change', () => {
@@ -329,7 +334,7 @@ export function openGameSettings(app: App): void {
       'Scoring',
       switchRow('Balls and Strikes', game.setup.count, (v) => app.updateGame((g) => (g.setup.count = v))),
       switchRow('Hit Location', game.setup.hitLocation, (v) => app.updateGame((g) => (g.setup.hitLocation = v))),
-      // No Screen Layout row until there's a real choice to make (Steve, Nov 24); feedback still names it.
+      // No Screen Layout row until there's a real choice to make (Nov 24); feedback still names it.
     ),
     h(
       'section',
@@ -338,7 +343,7 @@ export function openGameSettings(app: App): void {
       h('div', { class: 'sk-group-rows' }, pickerRow('Clock Started At', timeText(hhmm), clock, (v) => timeText(v.slice(0, 5)))),
       groupFooter('The clock started at the coin toss. Undo never resets it.'),
     ),
-    // A standard row with a chevron that turns when open (Steve, Nov 26), so it reads as tappable.
+    // A standard row with a chevron that turns when open (Nov 26), so it reads as tappable.
     h(
       'details',
       { class: 'sk-details sk-disclose' },
@@ -358,7 +363,7 @@ export function openGameSettings(app: App): void {
   const swap = h('button', { type: 'button', class: 'sk-key' }, game.setup.us === 'away' ? 'Switch to Home' : 'Switch to Visitors');
   const end = h('button', { type: 'button', class: 'sk-key' }, 'End Game Now');
   const del = h('button', { type: 'button', class: 'sk-quiet-danger' }, 'Delete Game');
-  // All Settings is the first row under the title (Steve, Nov 26), not a key at the bottom; the
+  // All Settings is the first row under the title (Nov 26), not a key at the bottom; the
   // game's own actions follow the settings, with Delete Game alone at the end.
   let sheetRef: { close: () => void } | null = null;
   const all = linkRow('All Settings', () => {
@@ -397,7 +402,7 @@ export function openGameSettings(app: App): void {
 }
 
 /**
- * The gear on every tab's header (Steve, Nov 26): the same spot and size as the Game header's,
+ * The gear on every tab's header (Nov 26): the same spot and size as the Game header's,
  * and it opens All Settings. Game's own gear opens This Game first while a game is going.
  */
 export function settingsKey(app: App): HTMLButtonElement {
@@ -437,7 +442,7 @@ function openParks(app: App): void {
               app.deletePark(park);
               draw();
             });
-            // Directions in Apple Maps (Steve, Nov 25): for away games at unfamiliar fields.
+            // Directions in Apple Maps (Nov 25): for away games at unfamiliar fields.
             const go = h('a', { class: 'sk-key pk-directions', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'aria-label': `Directions to ${placeName(park)}` }, 'Directions');
             return h('div', { class: 'sk-row pk-row' }, h('span', { class: 'sk-row-label' }, park), go, del);
           })
@@ -449,7 +454,7 @@ function openParks(app: App): void {
 
 /**
  * Send Feedback (SPEC §11): write it, then Email It (Mail opens with the note
- * addressed to ScoreKept, Steve, Nov 25) or Copy it to paste into a text or
+ * addressed to ScoreKept, Nov 25) or Copy it to paste into a text or
  * Discord. The version and screen layout are added so it's clear what was
  * running, and (beta, Nov 15) the recent error log when there is one.
  */
@@ -512,7 +517,7 @@ function safeStorage(): Storage | null {
 }
 
 
-/** About (Steve, Nov 16): the version, the credits, and the way to Privacy. */
+/** About (Nov 16): the version, the credits, and the way to Privacy. */
 function openAbout(): void {
   const privacy = h('button', { type: 'button', class: 'sk-key' }, 'Privacy');
   privacy.addEventListener('click', openPrivacy);
@@ -520,7 +525,7 @@ function openAbout(): void {
     title: 'About',
     body: [
       h('p', {}, h('strong', {}, 'ScoreKept'), ` ${APP_VERSION}`),
-      h('p', {}, 'A softball scorebook for iPhone and iPad. No account, and everything stays on this iPhone.'),
+      h('p', {}, 'A softball scorebook for iPhone and iPad. No account, and your season stays on your device.'),
       h('section', { class: 'sk-group' }, h('h3', { class: 'sk-label' }, 'Contact'), h('p', {}, 'Questions, ideas, or something broken: ', h('a', { class: 'ab-mail', href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('ScoreKept')}` }, CONTACT_EMAIL), '.')),
       ...CREDITS.map((c) => h('section', { class: 'sk-group' }, h('h3', { class: 'sk-label' }, c.title), ...c.lines.map((l) => h('p', {}, l)))),
       // Every tune read from sheet music, with its publisher and the library that holds the scan.

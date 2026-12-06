@@ -198,7 +198,7 @@ test('hit location: Skip, Fielder Buttons, and Pick the Spot from a List', async
 test('the count: balls and strikes light the lamps, and the third ball walks', async ({ page }) => {
   await freshApp(page);
   await startGame(page, { count: true });
-  // BB stays for the intentional walk; Ball, Strike, Foul carry no small words (Steve, Nov 13).
+  // BB stays for the intentional walk; Ball, Strike, Foul carry no small words (Nov 13).
   await expect(key(page, 'Walk')).toBeVisible();
   await key(page, 'Ball').click();
   await expect(page.locator('.gm-lampset-ball .gm-lamp.on')).toHaveCount(1);
@@ -460,7 +460,7 @@ test('never color alone: out keys are outlined, reach keys filled, and the out p
   await expect(tag).toBeVisible();
 });
 
-// Weather is off for now (Steve, Nov 14): a game never asks for the iPhone's location or calls out for it.
+// Weather is off for now (Nov 14): a game never asks for the iPhone's location or calls out for it.
 test('a game never asks for location or calls a weather service', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: 40.5853, longitude: -105.0844 });
@@ -484,7 +484,7 @@ test('a game never asks for location or calls a weather service', async ({ page,
   expect(called).toBe(false);
 });
 
-test('the Organ’s Stretch button plays Take Me Out (Steve, Nov 16)', async ({ page }) => {
+test('the Organ’s Stretch button plays Take Me Out (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Organ', exact: true }).click();
@@ -535,7 +535,7 @@ test('every scoring key keeps its place and size: bases empty, runners on, two o
   const sf = key(page, 'Sac Fly');
   await expect(sf).toHaveAttribute('aria-disabled', 'true');
   await expect(sf).toHaveAttribute('aria-description', /runner on third/);
-  // Faded per role, not see-through (Steve, Nov 24): solid, with the red pen faded.
+  // Faded per role, not see-through (Nov 24): solid, with the red pen faded.
   expect(await sf.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   expect(await sf.evaluate((el) => getComputedStyle(el).borderStyle)).toBe('solid');
   // Undo names what it will undo.
@@ -544,7 +544,7 @@ test('every scoring key keeps its place and size: bases empty, runners on, two o
   await expect(page.locator('.gm-lastplay')).toContainText('strikes out swinging');
 });
 
-// Auto-fit on every device (Steve, Nov 14: "the app knows what device it's on"): Home Screen sizes with
+// Auto-fit on every device (Nov 14: "the app knows what device it's on"): Home Screen sizes with
 // their safe areas. Nothing scrolls, nothing spills sideways, both teams' names and runs show, and no key's
 // label is cut off.
 const DEVICES: [string, number, number, number, number][] = [
@@ -578,7 +578,7 @@ for (const [name, width, height, top, bottom] of DEVICES) {
   });
 }
 
-// Steve's iPhone (Nov 14): the tab bar settled lower only after a tab change. If the bar moves with no
+// a real iPhone (Nov 14): the tab bar settled lower only after a tab change. If the bar moves with no
 // resize event at all, the Game screen still refits within a second or so, with no tab change.
 test('the pad refits when the tab bar moves after launch, without a tab change', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
@@ -593,7 +593,7 @@ test('the pad refits when the tab bar moves after launch, without a tab change',
   await expect(page.locator('html')).toHaveClass(/\bfits\b/);
 });
 
-// The button system (Steve, Nov 15): four roles, two corner styles, a real press, no dashed outlines.
+// The button system (Nov 15): four roles, two corner styles, a real press, no dashed outlines.
 test.describe('the button system', () => {
   const ROLES = ['gm-pitch', 'sk-hit', 'sk-out', 'sk-primary', 'sk-danger'];
   const audit = (page: Page) =>
@@ -668,7 +668,7 @@ test.describe('the button system', () => {
           expect(sf.line).toBe(sf.bg);
           expect(sf.bg).not.toBe(tool.bg);
         } else {
-          // The same red-pen out key, faded per role (Steve, Nov 24): the paper stays, the pen fades.
+          // The same red-pen out key, faded per role (Nov 24): the paper stays, the pen fades.
           expect(sf.opacity).toBe('1');
           expect(sf.bg).toBe(out.bg);
           expect(sf.line).not.toBe(out.line);
@@ -694,7 +694,7 @@ test.describe('the button system', () => {
   }
 });
 
-test('the board keeps its shape when the visitors bat in Scorekeeper Mode: ON DECK stays its own row (Steve, Nov 15)', async ({ page }) => {
+test('the board keeps its shape when the visitors bat in Scorekeeper Mode: ON DECK stays its own row (Nov 15)', async ({ page }) => {
   await page.setViewportSize(IPHONE_16);
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -730,7 +730,7 @@ test('the board keeps its shape when the visitors bat in Scorekeeper Mode: ON DE
 });
 
 for (const width of [375, 393]) {
-  test(`every small word on the keys keeps 4 points from its key’s edges at ${width} points, never under 12 (Steve, Nov 16)`, async ({ page }) => {
+  test(`every small word on the keys keeps 4 points from its key’s edges at ${width} points, never under 12 (Nov 16)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 759 });
     await freshApp(page);
     await key(page, 'Look Around with Sample Data').click();
@@ -750,7 +750,7 @@ for (const width of [375, 393]) {
   });
 }
 
-test('the Game header is 44 points, with the board right under it (Steve, Nov 16)', async ({ page }) => {
+test('the Game header is 44 points, with the board right under it (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   const at = await page.evaluate(() => ({ header: document.querySelector('.sk-header')!.getBoundingClientRect().height, gap: document.querySelector('.gm-board')!.getBoundingClientRect().top - document.querySelector('.sk-header')!.getBoundingClientRect().bottom }));
@@ -759,7 +759,7 @@ test('the Game header is 44 points, with the board right under it (Steve, Nov 16
 });
 
 
-test('LAST PLAY: the first letter clears the badge and the soft edge; a play that fits sits still; Reduce Motion cuts with an ellipsis and keeps the whole play for VoiceOver (Steve, Nov 24)', async ({ page }) => {
+test('LAST PLAY: the first letter clears the badge and the soft edge; a play that fits sits still; Reduce Motion cuts with an ellipsis and keeps the whole play for VoiceOver (Nov 24)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 759 });
   await freshApp(page);
   await startGame(page, { ruleSet: 'Basic Slowpitch' });
@@ -810,7 +810,7 @@ test('LAST PLAY: the first letter clears the badge and the soft edge; a play tha
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`dimmed keys, ${colorScheme}: every role equally faded, words at least 3:1 on their own fill (Steve, Nov 24)`, async ({ page }) => {
+  test(`dimmed keys, ${colorScheme}: every role equally faded, words at least 3:1 on their own fill (Nov 24)`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await freshApp(page);
     await startGame(page);

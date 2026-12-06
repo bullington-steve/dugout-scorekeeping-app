@@ -19,6 +19,6 @@ test('the app opens with no signal once it has been opened once', async ({ page,
   await page.getByRole('tab', { name: 'Book' }).click();
   await expect(page.locator('.bk-grid-wrap').first()).toBeVisible();
   // The handwriting came from the offline copy too.
-  expect(await page.evaluate(() => document.fonts.check('20px "Steve Hand"') || [...document.fonts].some((f) => f.status === 'loaded' && /hand/i.test(f.family)))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('20px "ScoreKept Hand"') || [...document.fonts].some((f) => f.status === 'loaded' && /hand/i.test(f.family)))).toBe(true);
   await context.setOffline(false);
 });

@@ -37,7 +37,7 @@ function gameNight(now: number, daysFromToday: number): number {
 }
 
 /**
- * Days from today to the Sunday `weeks` weeks away (Steve, Nov 23: rec leagues play on a fixed day,
+ * Days from today to the Sunday `weeks` weeks away (Nov 23: rec leagues play on a fixed day,
  * so the sample does too, and its dates never look like a date bug). Weeks back count from the most
  * recent Sunday before today; weeks ahead from the next Sunday after it.
  */
@@ -106,7 +106,7 @@ export function sampleTeam(sample: SampleSeason, now: number): Team {
   team.currentSeasonId = season.id;
   team.currentGameId = tonight.id;
   team.schedule = [...[...played, tonight].map(entry), ...upcoming];
-  // The made-up opponents get made-up colors, so the sample shows their pennants (Steve, Nov 17).
+  // The made-up opponents get made-up colors, so the sample shows their pennants (Nov 17).
   linkOpponents(team, newId);
   const looks: [string, string][] = [
     ['maroon', 'gold'],

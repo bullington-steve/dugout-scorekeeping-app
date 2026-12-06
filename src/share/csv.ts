@@ -1,5 +1,5 @@
 /*
- * CSV export (Steve, Nov 25): season batting and the games list as spreadsheet files that open in
+ * CSV export (Nov 25): season batting and the games list as spreadsheet files that open in
  * Numbers, Excel, or Google Sheets. Made on this iPhone from what was scored; nothing goes online.
  */
 import { battingRates, type BattingCounts } from '../stats/batting.ts';

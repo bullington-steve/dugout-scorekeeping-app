@@ -1,6 +1,6 @@
 # Photoshop files of the Game and Book screens
 
-Steve tweaks screens in Photoshop. These tools take the real app (the sample season) and save one transparent picture per element, then stack them into a layered `.psd`.
+Screens get tweaked in Photoshop. These tools take the real app (the sample season) and save one transparent picture per element, then stack them into a layered `.psd`.
 
 1. Run the app: `npx vite --port 4199`
 2. Export the layers (light appearance; `dark` works too):
@@ -15,4 +15,4 @@ Steve tweaks screens in Photoshop. These tools take the real app (the sample sea
 
 **The coverage check:** before exporting, each script lists every visible word, icon, picture, and lamp on the screen and stops with "NOT ON ANY LAYER" if one isn't on a layer. When the app gains something new on these screens, add it to the script's layer list (LESSONS 96).
 
-**Guides (Steve, Nov 16):** every file has a **Guides (points)** folder on top: **Point Grid** (fine lines every 8 points, numbered every 40; 1 point is 3 pixels in these files) and **Sizes** (the big pieces outlined, with width x height and text size in points). Turn the folder off to see the screen alone. The exporters pick which pieces get a size in their `MEASURE` list.
+**Guides (Nov 16):** every file has a **Guides (points)** folder on top: **Point Grid** (fine lines every 8 points, numbered every 40; 1 point is 3 pixels in these files) and **Sizes** (the big pieces outlined, with width x height and text size in points). Turn the folder off to see the screen alone. The exporters pick which pieces get a size in their `MEASURE` list.

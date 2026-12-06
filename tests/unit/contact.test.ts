@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, mailtoUrl } from '../../src/share/contact.ts';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-describe('contact email (Steve, Nov 25)', () => {
+describe('contact email (Nov 25)', () => {
   it('addresses ScoreKept with the subject and body encoded, CRLF line breaks', () => {
     const url = mailtoUrl('ScoreKept Feedback (1)', 'Hi & bye?\nLine two');
     expect(url.startsWith(`mailto:${CONTACT_EMAIL}?subject=`)).toBe(true);

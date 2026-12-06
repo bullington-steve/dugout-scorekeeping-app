@@ -40,7 +40,7 @@ test('the sample button only shows on a device with nothing saved', async ({ pag
   await edit.getByRole('button', { name: 'Close' }).click();
   await key(page, '+ Add Player').click();
   const ed = page.getByRole('dialog', { name: 'New Player' });
-  await ed.getByLabel('Name', { exact: true }).fill('Steve');
+  await ed.getByLabel('Name', { exact: true }).fill('Sam');
   await ed.getByRole('button', { name: 'Done' }).click();
   await page.getByRole('tab', { name: 'Game' }).click();
   await expect(key(page, 'Look Around with Sample Data')).toBeHidden();
@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('the sample strip is one slim line under each title, Clear and Hide, and Hide lasts until the app closes (Steve, Nov 17)', async ({ page }) => {
+test('the sample strip is one slim line under each title, Clear and Hide, and Hide lasts until the app closes (Nov 17)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   for (const tab of ['Book', 'Stats', 'Scout', 'Team']) {

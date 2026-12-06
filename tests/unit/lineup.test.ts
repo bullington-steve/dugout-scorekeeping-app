@@ -104,7 +104,7 @@ describe('lineup builder rules', () => {
   });
 });
 
-describe('Suggest Order styles (Steve, Nov 24)', () => {
+describe('Suggest Order styles (Nov 24)', () => {
   // Nine batters with season numbers: three strong bats and six others with clear on-base and power.
   const nine: OrderInput[] = [
     { id: 'big2', strong: true, side: 'R', ops: 1.1, obp: 0.5, slg: 0.6 },

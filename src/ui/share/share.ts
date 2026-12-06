@@ -66,10 +66,10 @@ export function openShare(app: App, game: SavedGame): void {
         // Cancelled or refused: fall through to copying.
       }
     }
-    setText(status, (await copy(text)) ? 'Copied. Paste it anywhere.' : 'Couldn’t copy here.');
+    setText(status, (await copy(text)) ? 'Copied. Paste it anywhere.' : 'Couldn’t share or copy. Try again, or tap Share Picture.');
   });
   const copyText = h('button', { type: 'button', class: 'sk-key' }, 'Copy Text');
-  copyText.addEventListener('click', async () => setText(status, (await copy(text)) ? 'Copied. Paste it anywhere.' : 'Couldn’t copy here.'));
+  copyText.addEventListener('click', async () => setText(status, (await copy(text)) ? 'Copied. Paste it anywhere.' : 'Couldn’t copy. Tap Share Text instead.'));
   const discord = h('button', { type: 'button', class: 'sk-key', hidden: !discordLinks().game }, 'Post to Discord');
   discord.addEventListener('click', async () => {
     const url = discordLinks().game;
@@ -122,7 +122,7 @@ export function discordTile(): HTMLElement {
 }
 
 /** Settings, Discord: the two links, Save & Test. */
-/** Settings shows this beside Discord (Steve, Nov 24): a saved channel link counts. */
+/** Settings shows this beside Discord (Nov 24): a saved channel link counts. */
 export function discordStatus(): 'Connected' | 'Not Set' {
   const l = discordLinks();
   return [l.polls, l.game].some((u) => u && isWebhook(u)) ? 'Connected' : 'Not Set';

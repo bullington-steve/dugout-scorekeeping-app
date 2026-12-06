@@ -5,7 +5,7 @@ import { game, pa, threeOuts } from '../helpers/game.ts';
 
 const name = (k: string) => k;
 
-describe('Book names (Steve, Nov 17)', () => {
+describe('Book names (Nov 17)', () => {
   const names = (list: string[], mode?: 'first' | 'last') => [...bookNames(new Map(list.map((n, i) => [`p${i}`, n])), mode).values()];
   it('first names, suffixes dropped', () => {
     expect(names(['Travis Pruitt Jr.', 'Dev Raman', 'Becca Lindqvist'])).toEqual(['Travis', 'Dev', 'Becca']);

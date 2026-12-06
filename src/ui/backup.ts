@@ -55,10 +55,10 @@ export function openBackup(app: App): void {
     const result = readBackup(await file.text());
     if (!result.ok) {
       const why = {
-        'not-json': 'That file isn’t a ScoreKept backup.',
-        'not-a-backup': 'That file isn’t a ScoreKept backup.',
+        'not-json': 'That file isn’t a ScoreKept backup. Pick one named scorekept-backup with a date.',
+        'not-a-backup': 'That file isn’t a ScoreKept backup. Pick one named scorekept-backup with a date.',
         newer: 'That backup is from a newer version of ScoreKept. Close the app fully, reopen it to update, then try again.',
-        damaged: 'That backup is damaged and can’t be restored.',
+        damaged: 'That backup is damaged and can’t be restored. Try an earlier one.',
       }[result.why];
       setText(status, why);
       return;

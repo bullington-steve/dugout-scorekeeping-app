@@ -1,5 +1,5 @@
 /*
- * An opponent's colors (Steve, Nov 17): the teams we play are saved with two colors, so their
+ * An opponent's colors (Nov 17): the teams we play are saved with two colors, so their
  * pennant and patch show on the recap picture and Scout. The same one-grid picker as Edit Team:
  * Primary / Secondary above all 18 colors, the pennant live on top. Saves as you go.
  */

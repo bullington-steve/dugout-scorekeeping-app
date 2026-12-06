@@ -278,7 +278,7 @@ test('Edit Team: the ✕ is the one way out, names share a row, and all 18 color
   await expect(edit).toHaveCount(0);
 });
 
-test('the felt pennant carries both team colors on the Team header and in Edit Team; the patch on Settings’ Your Team (Steve, Nov 17)', async ({ page }) => {
+test('the felt pennant carries both team colors on the Team header and in Edit Team; the patch on Settings’ Your Team (Nov 17)', async ({ page }) => {
   await setUpTeam(page);
   await key(page, 'Edit Team').click();
   const edit = page.getByRole('dialog', { name: 'Edit Team' });
@@ -307,7 +307,7 @@ test('the felt pennant carries both team colors on the Team header and in Edit T
   await expect(page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: /^Your Team/ }).locator('.tm-patch')).toHaveCount(1);
 });
 
-test('Team is a roster card: the name’s menu switches teams and holds Add Team…, the number shows once (Steve, Nov 16, Nov 26)', async ({ page }) => {
+test('Team is a roster card: the name’s menu switches teams and holds Add Team…, the number shows once (Nov 16, Nov 26)', async ({ page }) => {
   await setUpTeam(page);
   const panel = page.locator('#tab-team');
   // The number once, in its block; positions and bats under the name.
@@ -316,7 +316,7 @@ test('Team is a roster card: the name’s menu switches teams and holds Add Team
   for (const t of subs) expect(t).not.toContain('#');
   // The colors line in the athletic face.
   expect(await panel.locator('.tm-head-line').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Barlow Condensed/);
-  // No Switch or Add Team buttons, and no + in the header: only the gear (Steve, Nov 26).
+  // No Switch or Add Team buttons, and no + in the header: only the gear (Nov 26).
   await expect(panel.getByRole('button', { name: 'Switch Team' })).toHaveCount(0);
   await expect(panel.getByRole('button', { name: 'Add Team' })).toHaveCount(0);
   expect(await panel.locator('.sk-header .bk-head-keys > *').evaluateAll((k) => k.map((e) => e.getAttribute('aria-label')))).toEqual(['Settings']);
@@ -351,7 +351,7 @@ test('Team is a roster card: the name’s menu switches teams and holds Add Team
   await expect(panel.locator('.tm-name').first()).toContainText('Diamond Dogs');
 });
 
-test('every pennant’s outline reaches 3:1 on its page in both appearances, for every team color (Steve, Nov 17)', async ({ page }) => {
+test('every pennant’s outline reaches 3:1 on its page in both appearances, for every team color (Nov 17)', async ({ page }) => {
   const names = ['Navy', 'Royal Blue', 'Columbia Blue', 'Teal', 'Red', 'Cardinal', 'Maroon', 'Pink', 'Orange', 'Gold', 'Yellow', 'Kelly Green', 'Forest Green', 'Purple', 'Black', 'Silver', 'White', 'Brown'];
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
@@ -395,7 +395,7 @@ test('every pennant’s outline reaches 3:1 on its page in both appearances, for
   }
 });
 
-test('the player card: the season table scrolls inside its own box at 375 with Season pinned, rows in the athletic face (Steve, Nov 17 and 23)', async ({ page }) => {
+test('the player card: the season table scrolls inside its own box at 375 with Season pinned, rows in the athletic face (Nov 17 and 23)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 759 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -422,7 +422,7 @@ test('the player card: the season table scrolls inside its own box at 375 with S
   expect(await page.locator('.sc-team-sub').first().evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Barlow Condensed/);
 });
 
-test('opponents are saved teams with colors: set them in Game Settings, and Scout flies them (Steve, Nov 17)', async ({ page }) => {
+test('opponents are saved teams with colors: set them in Game Settings, and Scout flies them (Nov 17)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -443,7 +443,7 @@ test('opponents are saved teams with colors: set them in Game Settings, and Scou
   await expect(page.getByRole('dialog', { name: 'Poudre River Rats' }).locator('.sc-head .tm-pennant')).toHaveCount(1);
 });
 
-test('the player card: navy band with the patch and name, headline row, OBP and OPS in the table, form shorter than the season, positions as rows, the whole field (Steve, Nov 23)', async ({ page }) => {
+test('the player card: navy band with the patch and name, headline row, OBP and OPS in the table, form shorter than the season, positions as rows, the whole field (Nov 23)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -494,7 +494,7 @@ test('the player card: navy band with the patch and name, headline row, OBP and 
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`the player card, ${colorScheme} (Steve, Nov 24): solid position bars in the page’s ink, 15-point headline labels, the patch’s number without #, and Last 3 Games rows open the Book`, async ({ page }) => {
+  test(`the player card, ${colorScheme} (Nov 24): solid position bars in the page’s ink, 15-point headline labels, the patch’s number without #, and Last 3 Games rows open the Book`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ width: 393, height: 852 });
     await freshApp(page);
@@ -531,7 +531,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('Add to Calendar: the Schedule hands over a calendar file with every game still to play, and one scheduled game can go on its own (Steve, Nov 24)', async ({ page }) => {
+test('Add to Calendar: the Schedule hands over a calendar file with every game still to play, and one scheduled game can go on its own (Nov 24)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -550,7 +550,7 @@ test('Add to Calendar: the Schedule hands over a calendar file with every game s
   expect(text).toMatch(/SUMMARY:Diamond Dogs (vs|at) /);
 });
 
-test('Suggest Order styles: the menu beside Suggest Order, each style orders differently, and the team remembers its pick (Steve, Nov 24)', async ({ page }) => {
+test('Suggest Order styles: the menu beside Suggest Order, each style orders differently, and the team remembers its pick (Nov 24)', async ({ page }) => {
   await setUpTeam(page);
   // Stars stand in for numbers before any games: a clear best, middle, and rest.
   const stars: [string, string][] = [['Moose Dorsey', '5'], ['Kim Tso', '4'], ['Jess Kowalczyk', '3'], ['Cody Wendt', '2']];
@@ -587,7 +587,7 @@ test('Suggest Order styles: the menu beside Suggest Order, each style orders dif
   await expect(page.getByRole('dialog', { name: 'New Game' }).getByRole('combobox', { name: 'Order Style' })).toHaveValue('traditional');
 });
 
-test('CSV export from the Stats ••• menu, and Directions for each park (Steve, Nov 25)', async ({ page }) => {
+test('CSV export from the Stats ••• menu, and Directions for each park (Nov 25)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -615,7 +615,7 @@ test('CSV export from the Stats ••• menu, and Directions for each park (St
   expect(box.height).toBeGreaterThanOrEqual(44);
 });
 
-test('Share Card: the player card as a picture, 393 points wide at 2×, through the share sheet (Steve, Nov 25)', async ({ page }) => {
+test('Share Card: the player card as a picture, 393 points wide at 2×, through the share sheet (Nov 25)', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -636,7 +636,7 @@ test('Share Card: the player card as a picture, 393 points wide at 2×, through 
   expect(png.length).toBeGreaterThan(40_000);
 });
 
-test('the player card’s spray chart (Steve, Nov 26): the ✕ on the 16-point margin, the key under the field, an athletic list with a turning chevron, and every ball shows', async ({ page }) => {
+test('the player card’s spray chart (Nov 26): the ✕ on the 16-point margin, the key under the field, an athletic list with a turning chevron, and every ball shows', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ width: 393, height: 852 });
@@ -689,7 +689,7 @@ test('the player card’s spray chart (Steve, Nov 26): the ✕ on the 16-point m
   }
 });
 
-test('Team screen (Steve, Nov 26): every row’s › in one column with Text left of it, and the season row taps through only when there’s a choice', async ({ page }) => {
+test('Team screen (Nov 26): every row’s › in one column with Text left of it, and the season row taps through only when there’s a choice', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('tab', { name: 'Team' }).click();

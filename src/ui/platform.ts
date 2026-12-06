@@ -14,7 +14,7 @@ export function isIPad(): boolean {
 /**
  * Safari's major version on iPhone or iPad, which matches the iOS release: 26 on iOS 26, 27 on iOS 27.
  * From iOS 26 on, Safari's user agent freezes the iOS number at 18, so the Version token is the one
- * that tells (Steve, Nov 25: the install steps differ by release). null when there's no Safari version.
+ * that tells (Nov 25: the install steps differ by release). null when there's no Safari version.
  */
 export function safariMajor(ua = navigator.userAgent): number | null {
   const v = /Version\/(\d+)/.exec(ua);

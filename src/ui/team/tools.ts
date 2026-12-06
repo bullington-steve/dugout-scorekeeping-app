@@ -21,11 +21,13 @@ export function openDepthChart(app: App): void {
     'div',
     { class: 'dp-list' },
     ...rows.map((r) => {
-      const only = r.players.length === 1 ? `only ${r.players[0]!.player.name.split(/\s+/)[0]}` : r.players.length === 0 ? 'nobody yet' : '';
+      // A thin position carries a word tag beside it, in the same red (Dec 6: never color alone).
+      const tag = r.players.length === 1 ? 'Only 1' : r.players.length === 0 ? 'None' : '';
+      const spoken = r.players.length === 1 ? `only 1, ${r.players[0]!.player.name}` : r.players.length === 0 ? 'none' : '';
       return h(
         'section',
-        { class: `dp-row${r.thin ? ' dp-thin' : ''}`, 'aria-label': `${cap(POSITION_NAMES[r.pos])}${only ? `, ${only}` : ''}` },
-        h('h3', { class: 'dp-pos' }, h('span', { class: 'dp-abbr' }, POSITION_ABBR[r.pos]), only ? h('span', { class: 'dp-flag' }, `(${only})`) : null),
+        { class: `dp-row${r.thin ? ' dp-thin' : ''}`, 'aria-label': `${cap(POSITION_NAMES[r.pos])}${spoken ? `, ${spoken}` : ''}` },
+        h('h3', { class: 'dp-pos' }, h('span', { class: 'dp-abbr' }, POSITION_ABBR[r.pos]), tag ? h('span', { class: 'dp-flag' }, tag) : null),
         r.players.length
           ? h('ol', { class: 'dp-names' }, ...r.players.map((x) => h('li', {}, x.player.name, h('span', { class: 'dp-rank' }, ` ${RANK[x.rank] ?? ''}`))))
           : null,
@@ -36,7 +38,7 @@ export function openDepthChart(app: App): void {
   openSheet({
     title: 'Depth Chart',
     full: true,
-    body: [h('p', { class: 'sk-row-note' }, 'Who can play each position, from the positions on each player’s card. Red means one option or none.'), list],
+    body: [h('p', { class: 'sk-row-note' }, 'Who can play each position, from the positions on each player’s card. Positions tagged Only 1 or None need a backup.'), list],
     cancel: false,
   });
 }

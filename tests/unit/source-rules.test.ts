@@ -4,7 +4,7 @@ import { colorLiterals, pxFontSizes, read, rel, sourceFiles } from '../helpers/s
 const root = new URL('../..', import.meta.url).pathname;
 const src = `${root}src`;
 
-describe('text is never smaller than 12 points (Steve, Nov 13: easy on 47-year-old eyes)', () => {
+describe('text is never smaller than 12 points (Nov 13: easy on 47-year-old eyes)', () => {
   const small = (css: string) => [...css.matchAll(/font-size:[^;]*?calc\(([0-9.]+) \* var\(--u\)\)/g)].filter((m) => Number(m[1]) < 12).map((m) => m[0]);
   it('finds no font size below 12 in any stylesheet', () => {
     const bad = sourceFiles(src, ['.css']).flatMap((f) => small(read(f)).map((hit) => `${rel(root, f)}: ${hit}`));
@@ -58,7 +58,7 @@ describe('colors come only from tokens', () => {
   });
 });
 
-describe('no pinch-zoom (Steve, Nov 12: "the screen is what it is")', () => {
+describe('no pinch-zoom (Nov 12: "the screen is what it is")', () => {
   it('the viewport tag turns off pinch-zoom but keeps the device width', () => {
     const html = read(`${root}index.html`);
     const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1] ?? '';

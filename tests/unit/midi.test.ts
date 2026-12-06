@@ -1,4 +1,4 @@
-/* MIDI export (Steve, Nov 24): every Organ tune as a standard MIDI file, all in one zip. */
+/* MIDI export (Nov 24): every Organ tune as a standard MIDI file, all in one zip. */
 import { describe, expect, it } from 'vitest';
 import { crc32, hasNotes, midiName, tuneMidi, tunesZip, zip } from '../../src/sound/midi.ts';
 import { parseMelody } from '../../src/sound/notes.ts';

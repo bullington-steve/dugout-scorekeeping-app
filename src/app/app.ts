@@ -216,9 +216,9 @@ export class App {
       if (!team.seasons.some((x) => x.id === season.id)) team.seasons.push(season);
       team.currentSeasonId = season.id;
       team.games.push(game);
-      // The saved opponent: found by name, or made now (Steve, Nov 17).
+      // The saved opponent: found by name, or made now (Nov 17).
       linkOpponents(team, newId);
-      // The team remembers the rules it just started on (schema 4, Steve, Nov 24).
+      // The team remembers the rules it just started on (schema 4, Nov 24).
       team.league = { ruleSetId: game.ruleSetId ?? 'custom', rules: cloneRules(opts.rules) };
       team.currentGameId = game.id;
     });
@@ -227,7 +227,7 @@ export class App {
 
   /**
    * League rules picked outside a game (setup, New Game Defaults): the active team keeps them, and
-   * they become the starting rules for any team added later (Steve, Nov 24).
+   * they become the starting rules for any team added later (Nov 24).
    */
   setLeague(ruleSetId: string, rules: Rules): SaveResult {
     return this.commit((d) => {

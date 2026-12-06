@@ -4,7 +4,7 @@
  * switch tabs themselves and skip any step whose feature isn't on screen
  * (no game in progress, nothing scored yet); the count counts only the cards
  * that show. Finished tours get a ✓ in
- * Settings, Tutorials. A Sounds and Walk-Ups tour waits on Steve (BACKLOG).
+ * Settings, Tutorials. A Sounds and Walk-Ups tour is waiting (BACKLOG).
  */
 import type { App } from '../../app/app.ts';
 import { h } from '../dom.ts';
@@ -58,8 +58,8 @@ export const TOURS: Tour[] = [
     name: 'Scoring a Game',
     about: 'The buttons, runners, and fixing mistakes.',
     steps: [
-      { tab: 'game', target: '.gm-board', title: 'The Scoreboard', text: 'Bases light up yellow with a runner. Tap one to advance, score, or put out that runner.' },
-      { tab: 'game', target: '.gm-pad', title: 'Scoring Buttons', text: 'Green when the batter reaches, red when the batter’s out. The big code is what you’d write in the book.' },
+      { tab: 'game', target: '.gm-board', title: 'The Scoreboard', text: 'Bases light up gold with a runner. Tap one to advance, score, or put out that runner.' },
+      { tab: 'game', target: '.gm-pad', title: 'Scoring Buttons', text: 'Solid green when the batter reaches, outlined in red pen when the batter’s out. The big code is what you’d write in the book.' },
       { tab: 'game', target: '.gm-strip', title: 'Fixing Mistakes', text: 'Undo takes back the last tap. To change an older play, tap its box in the Book.' },
       { tab: 'game', target: '.gm-gear', title: 'Game Settings', text: 'Switch modes, turn the count or hit location on or off, or End Game Now. All Settings is the first row.' },
     ],
@@ -91,7 +91,7 @@ export function startTour(app: App, id: string, then: () => void = () => undefin
   const title = h('h2', { class: 'tr-title', tabindex: '-1' });
   const text = h('p', { class: 'tr-text' });
   const count = h('p', { class: 'tr-count' });
-  // Skip is a tool button like Back (Steve, Nov 25: no underlined links).
+  // Skip is a tool button like Back (Nov 25: no underlined links).
   const skip = h('button', { type: 'button', class: 'sk-key tr-skip' }, 'Skip');
   const back = h('button', { type: 'button', class: 'sk-key' }, 'Back');
   const next = h('button', { type: 'button', class: 'sk-key sk-primary' }, 'Next');
@@ -103,7 +103,7 @@ export function startTour(app: App, id: string, then: () => void = () => undefin
   let at = -1;
   let first = -1;
   const steps = tour.steps;
-  // The counter counts only the cards that will show (Steve, Nov 25): check every step's feature
+  // The counter counts only the cards that will show (Nov 25): check every step's feature
   // first, on its own tab, then come back to where the tour starts.
   const shows = steps.map((s) => {
     if (s.tab) goTo(s.tab);

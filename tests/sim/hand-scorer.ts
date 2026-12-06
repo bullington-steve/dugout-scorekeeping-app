@@ -517,7 +517,7 @@ export function simulateSeason(seed: number, gameCount = 5, opts: SimOptions = {
         const d = defenseAt(inning);
         spots = Object.values(d).filter((v): v is Pos => typeof v === 'number');
       } else spots = THREE_OF;
-      // Who plausibly fields each result (Steve, Nov 14: no doubles to the catcher, no grounders to
+      // Who plausibly fields each result (Nov 14: no doubles to the catcher, no grounders to
       // left field). Weights per position; anything can still be scored by hand, but the simulated
       // games and the sample season look like real ones.
       // Tappable: only the fielders the field screen shows (at bat, it assumes their outfield matches ours).
@@ -773,7 +773,7 @@ export function simulateSeason(seed: number, gameCount = 5, opts: SimOptions = {
     const legalResults = (): Result[] => {
       const on = occupied();
       const list: Result[] = ['1B', '1B', '1B', '1B', '2B', '2B', '3B', 'HR', 'HR', 'E', 'GO', 'GO', 'GO', 'F', 'F', 'L', 'P', 'K', 'KL', 'BB', 'FBO'];
-      // A home run out only happens once the team is over its home-run limit (Steve, Nov 2026).
+      // A home run out only happens once the team is over its home-run limit (Nov 2026).
       if (!hrAllowed()) list.push('HRO');
       if (on.length) list.push('FC', 'FC');
       if (bases[2] && outs < 2) list.push('SF', 'SF');

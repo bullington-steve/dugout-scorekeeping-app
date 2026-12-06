@@ -126,7 +126,7 @@ function attempt(seed: number) {
   if (cut === null) return null;
   const s = replay({ ...tonight, events: tonight.events.slice(0, cut) }, { now: tonight.events[cut - 1]!.at });
   if (s.score.away + s.score.home < 3) return null;
-  // Steve (Nov 13): tonight's game shows an inning where we bat around, so the Book's side-by-side boxes show.
+  // Nov 13: tonight's game shows an inning where we bat around, so the Book's side-by-side boxes show.
   if (!batsAround(tonight, cut)) return null;
   return { season, played, tonight, cut };
 }

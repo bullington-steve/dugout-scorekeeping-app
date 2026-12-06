@@ -1,7 +1,7 @@
 /*
- * Steve's own pen strokes for the Book's written marks (Steve, Nov 23: what the scorebook prints
+ * Hand-drawn pen strokes for the Book's written marks (Nov 23: what the scorebook prints
  * stays clean; what the scorer writes is in his hand). Outlines from his handwriting font
- * (tools/fonts/steve-hand-source.ttf), flipped to SVG's y-down and moved so each starts at 0,0;
+ * (tools/fonts/scorekept-hand-source.ttf), flipped to SVG's y-down and moved so each starts at 0,0;
  * w and h are each glyph's size. Regenerate with tools/make-hand-marks.py.
  */
 export interface HandMark {

@@ -1,10 +1,10 @@
 r"""
-Build the Book's handwriting font from Steve's Calligraphr export.
+Build the Book's handwriting font from the Calligraphr export.
 
     python3 tools/build-hand-font.py
 
-Reads tools/fonts/steve-hand-source.ttf and writes src/assets/fonts/steve-hand.woff2.
-Characters Steve hasn't drawn are assembled from strokes he did draw, the way
+Reads tools/fonts/scorekept-hand-source.ttf and writes src/assets/fonts/scorekept-hand.woff2.
+Characters not drawn by hand are assembled from strokes that were, the way
 font makers build accented letters: nothing here is drawn by a computer.
 
     ꓘ   his K, mirrored (strikeout looking)
@@ -23,7 +23,7 @@ font makers build accented letters: nothing here is drawn by a computer.
     *   three of his hyphens, crossed
     𝍷 𝍸  tally marks: his l, short; five is four of them with his slash across
 
-Anything Steve draws himself (in a new export) always wins over a built one.
+Anything drawn by hand (in a new export) always wins over a built one.
 CHARACTER_SOURCES below lists where every built character came from; the
 alphabet preview reads it.
 
@@ -40,9 +40,9 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "tools/fonts/steve-hand-source.ttf"
-OUT = ROOT / "src/assets/fonts/steve-hand.woff2"
-MANIFEST = ROOT / "tools/fonts/steve-hand-built.json"
+SOURCE = ROOT / "tools/fonts/scorekept-hand-source.ttf"
+OUT = ROOT / "src/assets/fonts/scorekept-hand.woff2"
+MANIFEST = ROOT / "tools/fonts/scorekept-hand-built.json"
 
 font = TTFont(SOURCE)
 glyf, hmtx = font["glyf"], font["hmtx"]
@@ -91,11 +91,11 @@ def about(center, m):
     return then(then(move(-cx, -cy), m), move(cx, cy))
 
 
-# ---- reading Steve's strokes ----------------------------------------------------------
+# ---- reading the strokes ----------------------------------------------------------
 
 
 def strokes(char, drop_top_contour=False):
-    """The outline of one of Steve's characters, as a list of contours."""
+    """The outline of one of the characters, as a list of contours."""
     rec = DecomposingRecordingPen(glyph_set)
     glyph_set[cmap[ord(char)]].draw(rec)
     contours, current = [], []
@@ -134,7 +134,7 @@ def advance(char):
 
 
 def add(name, char, parts, width, source, replace_source=False):
-    """Make a character from (contours, matrix) parts, unless Steve drew it himself."""
+    """Make a character from (contours, matrix) parts, unless it was drawn by hand."""
     codepoint = ord(char)
     if codepoint in SOURCE_CHARS and not replace_source:
         return
@@ -309,7 +309,7 @@ for name, char, base, mark in ACCENTED:
         f"your {base} with {MARK_WORDS[mark]}",
     )
 
-# ---- symbols Steve drew on his second sheet (traced by tools/trace-sheet.py) ----------------
+# ---- symbols drawn on the second sheet (traced by tools/trace-sheet.py) ----------------
 #
 # These replace anything built above, and his first-sheet curly quotes (he drew
 # better ones). Sizes: each symbol is scaled to a height that sits with his
@@ -754,7 +754,7 @@ if (SHEETS / "sheets.json").exists():
             if all(ord(ch) in cmap for ch in text):
                 WORD_LIGATURES.append((glyphs_for(text), gname))
         CHARACTER_SOURCES[f"[{piece}]"] = "you wrote the whole word (Nov 11 sheet)"
-    # -- the "no" sign (Steve: like the circle and line on the Ghostbusters logo) --
+    # -- the "no" sign (like the circle and line on the Ghostbusters logo) --
     # He drew the line from bottom left to top right; the sign runs top left to
     # bottom right, so 🚫 is his drawing mirrored. ⊘ keeps it as he drew it.
     def mirrored(contours):
@@ -773,7 +773,7 @@ if (SHEETS / "sheets.json").exists():
     put("u1F6AB.alt", mirrored(no_sign2), 790 / (ny1 - ny0), bottom=0)
     GLYPH_ALTS["u1F6AB"] = "u1F6AB.alt"
 
-    # -- symbols he didn't draw, built from pieces he did (Steve, Nov 2026: "generate them yourself") --
+    # -- symbols he didn't draw, built from pieces he did (Nov 2026: "generate them yourself") --
     def outline(glyph_name):
         rec = RecordingPen()
         glyf[glyph_name].draw(rec, glyf)

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { IPHONE_16 } from '../helpers/checks.ts';
 import { freshApp, key } from '../helpers/app.ts';
 
-// The unification pass (Steve, Nov 18): every scrolling screen's last row scrolls fully clear of
+// The unification pass (Nov 18): every scrolling screen's last row scrolls fully clear of
 // the floating tab bar, lists are ruled rows with no old boxes, and rows highlight instead of pressing.
 
 const TAPPABLE = 'button, a[href], select, summary, [role="radio"], [tabindex="0"]';
@@ -56,8 +56,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 // One test per screen, plain and with an iPhone 16 Home Screen app's 34-point Home indicator area
-// (the headless browsers have none, Steve's iPhone does), and 8 points to spare above the bar
-// (Steve, Nov 24: the Stats Games list especially).
+// (the headless browsers have none, a real iPhone does), and 8 points to spare above the bar
+// (Nov 24: the Stats Games list especially).
 const SCREENS: [string, string | null][] = [
   ['Game', null],
   ['Book', null],

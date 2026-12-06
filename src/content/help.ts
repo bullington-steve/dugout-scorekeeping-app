@@ -12,25 +12,25 @@ export interface HelpSection {
 /** Privacy (beta, Nov 15): what stays on the iPhone, and the only two times the app goes online. */
 export const PRIVACY: string[] = [
   'Everything you score stays on this iPhone: your team, games, stats, sounds, and settings. There’s no account, no sign-in, no ads, and no tracking. ScoreKept doesn’t collect anything about you or your team.',
-  'It goes online for two things, and only when you use them. Weather: once a game is under way, ScoreKept asks your iPhone for its location (you can say no), rounds it to about a kilometer, and asks Open-Meteo for the weather at the field. Discord: when you add a channel link in Settings and post a poll or a recap, that post goes to your channel. The links stay on this iPhone and are never in a backup. Directions in Parks & Fields opens Apple Maps with the park’s name, only when you tap it.',
+  'It goes online only when you use one of these. Weather: once a game is under way, ScoreKept asks your iPhone for its location (you can say no), rounds it to about a kilometer, and asks Open-Meteo for the weather at the field. Discord: a poll or recap you post goes to your channel. The links stay on this iPhone and are never in a backup. Directions: Apple Maps opens with the park’s name when you tap it.',
   'Backups are files you save yourself, in Files or iCloud Drive or wherever you choose. Send Feedback puts your note (and, if you leave it on, the error log) in an email to ScoreKeptApp@gmail.com or on the clipboard; nothing is sent until you tap Send yourself.',
   'Updates come from the same web address the app was installed from. Deleting ScoreKept from the Home Screen deletes everything it kept.',
 ];
 
-/** About (Steve, Nov 16): who made what, in plain words. Keep in step with the README's Credits. */
+/** About (Nov 16): who made what, in plain words. Keep in step with the README's Credits. */
 export const CREDITS: { title: string; lines: string[] }[] = [
   {
     title: 'Fonts',
     lines: [
       'Alfa Slab One, by The Alfa Slab One Project Authors (SIL Open Font License 1.1), for the ScoreKept name.',
       'Barlow Condensed, by The Barlow Project Authors (SIL Open Font License 1.1), for buttons, labels, and the scoreboard’s words.',
-      'The Book’s handwriting is Steve’s own, with Kalam by Indian Type Foundry (SIL Open Font License 1.1) for the few characters it doesn’t have.',
+      'The Book’s handwriting is a real scorekeeper’s hand, made into a font, with Kalam by Indian Type Foundry (SIL Open Font License 1.1) for the few characters it doesn’t have.',
     ],
   },
   {
     title: 'Music',
     lines: [
-      'Out of the box, their strikeouts get Three Strikes and our wins get The National Game finale; Settings, Sounds lets you pick the wah-wah, Victory Fanfare, or anything else for each moment.',
+      'Out of the box, their strikeouts get Three Strikes and our wins get The National Game finale; Settings, Sounds & Walk-Up Songs lets you pick the wah-wah, Victory Fanfare, or anything else for each moment.',
       'The Organ plays public-domain music from the original sheet music (IMSLP, the Library of Congress, the Levy Sheet Music Collection, and OpenScore), traditional ballpark tunes, and originals written for ScoreKept. Each tune names its composer in the Organ.',
     ],
   },
@@ -45,7 +45,7 @@ export const KNOWN_ISSUES: string[] = [
   'Your scores live on one iPhone. There’s no syncing between iPhones yet; to move to another one, save a backup and restore it there.',
   'Weather needs a signal and your OK to use location. Without either, the board just shows no weather.',
   'When ScoreKept plays a sound, music playing in another app pauses. Start your music again after the game, or turn game sounds off with the speaker on the Game tab.',
-  'Slowpitch only for now. Steals, wild pitches, and a pitch counter are planned for baseball and fastpitch later.',
+  'Built for slowpitch. Steals and wild pitches can be turned on in the rules, under Running Between Pitches. A pitch counter comes later.',
   'In Dugout Mode, the other team’s half-innings are kept as totals, so their page in the Book has no boxes for those innings.',
   'After an update, close the app fully and reopen it to pick it up.',
 ];
@@ -62,11 +62,11 @@ export const HELP: HelpSection[] = [
   {
     title: 'Setting Up Your Team',
     paragraphs: [
-      'On the Team tab, tap Edit Team for your team’s name, short name, and colors. One grid shows all 18 colors; tap Primary or Secondary above it to pick which one you’re choosing. The score bug at the top stays in view and shows them as you pick, and the Big League Colors menu fills in a city’s look in one tap. Everything saves as you go; tap ✕ when you’re finished.',
+      'On the Team tab, tap Edit Team for your team’s name, short name, and colors. One grid shows all 18 colors; tap Primary or Secondary above it to pick which one you’re choosing. The board at the top stays in view and shows them as you pick, and the Big League Colors menu fills in a city’s look in one tap. Everything saves as you go; tap ✕ when you’re finished.',
       'Your team’s mark is a felt pennant in your colors: the first color is the felt, the second runs down the staff and outlines the letters. Where there’s less room, a small patch with two sleeve stripes stands in. The teams you play are saved too: set their colors in Game Settings, Opponent Colors, and their pennant shows on the recap and in Scout. Both are trimmed in a thin outline, your second color when it shows against what’s behind it, otherwise cream on dark grounds and navy on the cream page.',
-      'The Team tab is your roster card: one row per player, with the jersey number in its block. Tap + at the top to add another team; with two or more, tap your team’s name to switch.',
+      'The Team tab is your roster card: one row per player, with the jersey number in its block.',
       'More than one team? Tap your team’s name or pennant on the Team tab to switch, or choose Add Team… at the bottom of that menu. Each team keeps its own roster, colors, games, and schedule.',
-      'Tap + Add Player for each player: name, number, up to three positions, and which side they bat from. Reserves go under + Add Reserve; add a phone number and the Text button beside their name sends them a message. With two or more seasons, tap the season under Season and Schedule to switch.',
+      'Tap + Add Player for each player: name, number, up to three positions, and which side they bat from. Reserves go under + Add Reserve; add a phone number and the Text button beside their name sends them a message. With two or more seasons, tap Change under Season and Schedule to switch.',
       'Add the season’s games with + Add a Game. The next one shows as Up Next on the Game tab, with Start This Game.',
     ],
   },
@@ -93,14 +93,14 @@ export const HELP: HelpSection[] = [
   {
     title: 'The Scoring Buttons',
     paragraphs: [
-      'The solid green buttons are for a batter who reaches base. The cream buttons outlined in red pen are for a batter who’s out. Ball, Strike, and Foul are cream with a navy outline, and Undo, Lineups, and Defense are the plain ones under them. A pressed scoring key sinks into its bottom edge. Every key keeps its place. Infield Fly, Sac Fly, Double Play, Triple Play, and HR Out are dimmed until they can happen (Infield Fly with runners on first and second and fewer than two outs, for example); tap a dimmed one to hear why. A dimmed key is its own color faded, the same amount for every kind of key, with its word still easy to read. With Increase Contrast on (Settings, Accessibility, Display & Text Size), a dimmed key is a plain muted fill instead. The Last Play strip at the bottom of the board says what you just scored, and Undo names what it will take back. When the next pitch would end the at-bat, its button says Out or Walk. Each shows the code you’d write in the book over a plain word: GO over Grounder, K over Swinging. Some are dimmed when they can’t happen, like Sac Fly with nobody on third, or HRO before your team is over its home-run limit; tap one to hear why.',
-      'The top of the scoreboard shows the batter: their spot in the order (3.), AT BAT, their name, then their jersey number and position (#9 · 1B). Under it is one line: SEASON (.329 AVG · 2 HR · 5 RBI) before their first trip to the plate today, then TODAY (hits for at-bats and each trip, like 1-for-2 · Foul Out, 2B). On Deck is the banner’s last row. The round music button plays the batter’s walk-up. The inning’s arrow is in the bulbs: up for the top, down for the bottom. Settings, Batter’s Name, can set the first name larger.',
+      'Solid green buttons are for a batter who reaches base. Cream buttons outlined in red pen are for a batter who’s out. Each shows the code you’d write in the book over a plain word: GO over Grounder, K over Swinging. Ball, Strike, and Foul are cream with a navy outline. Undo, Lineups, and Defense are the plain buttons in their own row, and Undo names what it will take back. Every key keeps its place. A key that can’t be used yet is dimmed, like Sac Fly with nobody on third; tap it to hear why. With Increase Contrast on (Settings, Accessibility, Display & Text Size), a dimmed key is a plain muted fill.',
+      'The top of the scoreboard shows the batter: their spot in the order (3.), AT BAT, their name, then their jersey number and position (#9 · 1B). Under it is one line: SEASON (.329 AVG · 2 HR · 5 RBI) before their first trip to the plate today, then TODAY (hits for at-bats and each trip, like 1-for-2 · Foul Out, 2B). On Deck is the banner’s last row. The round music button plays the batter’s walk-up. The inning’s arrow is in the bulbs: up for the top, down for the bottom. Settings, Scoreboard Names, First Name Big sets the first name larger.',
       'The Last Play strip along the bottom of the scoreboard says what you just scored, with runs and RBI in gold. A long play slides across so you can read it all.',
-      'The tab bar at the bottom stays put while you scroll, so every tab is always one tap away. The tab you’re on sits in a navy capsule with a gold icon and label.',
-      'With Balls and Strikes on, tap Ball, Strike, or Foul for each pitch; the B, S, and O lamps beside the inning keep the count. Ball turns green when it would be ball four, and Strike and Foul turn red when they’d make the out. Strike on the out pitch records a swinging strikeout; tap K Looking instead for a called one. BB stays for an intentional walk.',
+      'The tabs stay put while you scroll: along the bottom when your iPhone is upright, down the left side when it’s sideways. Every tab is always one tap away. The tab you’re on sits in a navy capsule with a gold icon and label.',
+      'With Balls and Strikes on, tap Ball, Strike, or Foul for each pitch; the B, S, and O lamps beside the inning keep the count. Ball turns green and says Walk when it would be ball four. Strike and Foul turn red and say Out when they’d end the at-bat. Strike on the out pitch records a swinging strikeout; tap K Looking instead for a called one. BB stays for an intentional walk.',
       'With Hit Location on, the field opens after a ball in play. Tap where the ball went, then Save. Skip records the play without a spot.',
       'In Dugout Mode, the other team’s half uses quick buttons: +1 Run, +1 Out, + Hit, + Our Error, and + Their HR.',
-      'The Game screen sizes itself to your iPhone or iPad. Upright, the buttons grow to fill the screen; turn it sideways and the scoreboard sits on the left with the buttons on the right. On an iPad, the last four plays show under the buttons when there’s room.',
+      'The Game screen sizes itself to your iPhone or iPad. Upright, the buttons grow to fill the screen; turn it sideways and the scoreboard sits on the left with the buttons on the right. On an iPad held upright, Last Plays under the buttons lists the last four.',
       'Sideways, every tab uses the width: the title shrinks to one slim bar, the iPhone’s scoring buttons grow to fill the height beside the scoreboard, the Book opens straight onto the scorebook with a small score plate beside the game menu, Stats sets the record beside Team Leaders, and Scout and Team show the list on the left with the chosen team or player on the right (tap another to swap).',
     ],
   },
@@ -115,7 +115,7 @@ export const HELP: HelpSection[] = [
   },
   {
     title: 'Fixing Mistakes',
-    paragraphs: ['Undo, under the scoring buttons, takes back the last tap. Tap it again to go back further.', 'For a play further back, tap its box in the Book to Edit Play.'],
+    paragraphs: ['Undo takes back the last tap. Tap it again to go back further.', 'For a play further back, tap its box in the Book to Edit Play.'],
   },
   {
     title: 'The Defense Card',
@@ -137,13 +137,13 @@ export const HELP: HelpSection[] = [
     title: 'Ending a Game',
     paragraphs: [
       'ScoreKept ends the game by your league’s rules: the last inning, the run rule, a walk-off, or the time limit. Then tap Save to Season.',
-      'To end early, tap Settings during the game, then End Game Now.',
+      'To end early, tap the gear on the Game tab, then End Game Now.',
     ],
   },
   {
     title: 'The Book',
     paragraphs: [
-      'Every at-bat goes in its box: the path around the bases in pencil, outs circled in red with which out it was, runs in yellow highlighter, and a thin line toward where the ball went. A run also gets a small solid ◆ in the box’s bottom-left corner, so you can spot runs without the highlighter’s color. Along the top are the pitches (a filled dot a strike, an open dot a ball, a dash a foul), and short strokes in the top-right corner count the RBI. A heavy pencil slash across the corner after a box marks where a half-inning ended, so you can see where the next inning picks up.',
+      'Every at-bat goes in its box: the path around the bases in your Book ink, outs circled in red with which out it was, runs in yellow highlighter, and a thin line toward where the ball went. A run also gets a small solid ◆ in the box’s bottom-left corner, so you can spot runs without the highlighter’s color. Along the top are the pitches in small printed boxes: a dot for a ball, a slash for a strike, a dash for a foul. Short strokes in the top-right corner count the RBI. A heavy pencil slash across the corner after a box marks where a half-inning ended, so you can see where the next inning picks up.',
       'The Book writes first names, the way a scorer does. When two players share a first name, both get an initial (Cody W. and Cody M.). For last names instead, go to Settings, Book, Book Names. The names column takes at most a quarter of the width, and the innings share the rest, so each box has room for big marks. Swipe the page sideways for other innings; the inning being played is underlined in gold. When an inning bats around, it gets a second full column, and its number stays at the left beside the names while you swipe through it. Tap the zoom button (a magnifier with a plus) for Page (every inning played across the screen), Normal, or Close-up (bigger boxes that follow the batter at the plate); the Book remembers your pick on this iPhone. As you scroll down, the inning numbers stay at the top and the names at the left. The scoreboard above the page fills its width; when extra innings won’t all fit, swipe it sideways and the team names stay put.',
       'Under each name, in your handwriting, is what a scorekeeper jots down: the jersey number, where the player played, each move with its inning (SS→P (5) means they went to pitcher in the 5th), and for a sub, the inning they came in. Names are sized by how many letters they have, so names of one length always match, and a long trail of moves wraps to a second line rather than being cut off. The left column is the batting order: 1., 2., and so on.',
       'The Scorekeeper section at the bottom shows, written in by hand, when the first pitch was thrown, when the game ended, and how long it took.',
@@ -153,7 +153,7 @@ export const HELP: HelpSection[] = [
     ],
   },
   {
-    // Our own words, compared with the standard paper method (Steve, Nov 23). The Little League page
+    // Our own words, compared with the standard paper method (Nov 23). The Little League page
     // is copyrighted: it's linked as further reading, never copied.
     title: 'How ScoreKept Scores',
     paragraphs: [
@@ -162,7 +162,7 @@ export const HELP: HelpSection[] = [
       'A ground out names the fielders in order: 6-3 is shortstop to first, and 3U is first base unassisted. F, L, and P are a fly ball, a line drive, and a pop-up, with the fielder who caught it (F7, L8, P4). K is a strikeout swinging and a backward K (ꓘ) is a called third strike. FC is a fielder’s choice, E an error, and SF a sacrifice fly.',
       'On paper, a run means filling in the diamond. ScoreKept shades it with yellow highlighter and adds a small solid diamond in the corner, so a run never depends on color alone.',
       'Like a paper book, each box has small printed squares for the pitches along the top, marked by hand: a dot for a ball, a slash for a strike, and a dash for a foul.',
-      'What the book prints stays clean: the grid, the faint diamond, and the pitch squares. What the scorer writes is in the scorer’s own hand, all with one pen: the out number looped in red, the runner’s path traced along the printed bases, the highlighter for a run, RBI strokes, the slash that ends a half-inning, and a small x at the batter who leads off each inning.',
+      'What the book prints stays clean: the grid, the faint diamond, and the pitch squares. What the scorer writes is in the scorer’s own hand, all with one pen: the out number looped in red, the runner’s path traced along the printed bases, the highlighter for a run, RBI strokes, and the slash that ends a half-inning.',
       'ITP marks an inside-the-park home run. ScoreKept doesn’t write IP, since a baseball scorer reads that as an illegal pitch.',
       'A correct book balances: every batter and any tiebreak runner ends a half-inning scored, put out, or left on base. ScoreKept checks every finished game this way, the same proof a paper scorer uses, and notes any half-inning that doesn’t add up at the bottom of the Book.',
     ],
@@ -171,7 +171,7 @@ export const HELP: HelpSection[] = [
   {
     title: 'Stats and Scout',
     paragraphs: [
-      'Stats is the back of your team’s baseball card. Tap the season in the navy band to pick another, or All Seasons. The calendar at the top opens the schedule, and ••• holds New Season and Export Batting or Export Games, a spreadsheet file (CSV) of the season shown for Numbers, Excel, or Google Sheets. In the schedule, Add to Calendar puts every game still to play on your iPhone’s Calendar; a single scheduled game has its own Add to Calendar. Overview has the stat line (G, W, L, RS for runs scored, RA for runs allowed), the team’s AVG, OBP, SLG, and OPS under it, the team leaders (tap a name for the player’s card), and every game with View and Delete. Batting has four tables; tap a column’s name to sort by it. Charts shows where every ball went; tap near one to see the play, move it, or View Game.',
+      'Stats is the back of your team’s baseball card. Tap the season in the navy band to pick another, or All Seasons. The calendar at the top opens the schedule, and ••• holds New Season and Export Batting or Export Games, a spreadsheet file (CSV) that any spreadsheet app opens. In the schedule, Add to Calendar puts every game still to play on your iPhone’s Calendar; a single scheduled game has its own Add to Calendar. Overview has the stat line (G, W, L, RS for runs scored, RA for runs allowed), the team’s AVG, OBP, SLG, and OPS under it, the team leaders (tap a name for the player’s card), and every game with View and Delete. Batting has four tables; tap a column’s name to sort by it. Charts shows where every ball went; tap near one to see the play, move it, or View Game. Lineups shows each player’s batting spot and positions, game by game; tap a date to open that game. Innings shows each player’s innings in the field next to a fair share.',
       'Tap any name for the player card: the name on a navy band with the jersey number, one row of headline numbers for the season (AB, AVG, HR, RBI, R, and OPS) and, once there are two seasons, the career, then every season in a table with OBP and OPS, the last three games (tap one to open it in the Book), recent form over the last 5 or 10 games when that’s shorter than the season so far, innings at each position, and a spray chart with its key under it (rings count the bases, a red circle is an out, E is an error; balls hit to the same spot sit side by side so none hides). Share Card sends the whole card as a picture through the share sheet.',
       'Scout lists every team you’ve played, each with its patch, on one clipboard sheet. Tap one for its clipboard: where they hit the ball, as a team and hitter by hitter, with the coach’s read written in by hand. On the chart a hit is a dot with one ring per base (four for a home run), an out is a red circle, and an error is an E.',
     ],
@@ -179,12 +179,12 @@ export const HELP: HelpSection[] = [
   {
     title: 'Sounds and Walk-Ups',
     paragraphs: [
-      'The music notes at the top of the Game tab open the Organ, ScoreKept’s own player with a wheel and albums for Rally, Celebrate, Pregame, Between Innings, Drama, Send-Offs, and Walk-Ups. Slide around the wheel to scroll, press the middle to open an album or play a tune, and MENU to go back. The arrows change tunes, and play and pause stops. With VoiceOver, the Organ is a plain list of tunes instead. The Organ plays even when game sounds are off. Settings, at the bottom of its menu, opens every sound setting. The Organ fills the whole screen; the Stretch button under its wheel plays Take Me Out to the Ball Game any time; once it plays, the stretch won’t play by itself again that game. Spin anywhere on the wheel’s ring, even starting over MENU or an arrow; a quick tap still works as a tap. Spin fast to move through a long list quicker. While a tune plays, Now Playing sits at the top of the menu, with the time left and what’s up next, and the top of the Organ’s screen keeps the inning and score in view.',
-      'The speaker next to it turns game sounds on and off. It shows sound waves and plays a short tune when sound comes on; off, the speaker is slashed. Key Clicks, in Sounds, adds a short click for each scoring key: leather, turf, clay, or aluminum.',
-      'Sounds play even when your iPhone is set to Silent, so the speaker button is the one way to quiet ScoreKept. The first sound pauses music playing in another app.',
-      'The speaker turns game sounds on and off. Each play gets its sound, then the next batter’s walk-up, then anything special, like taking the lead. Balls, strikes, and fouls are quiet unless they end the at-bat. Scoring the next play or tapping Undo fades whatever is playing.',
+      'The music notes at the top of the Game tab open the Organ, a player with a wheel and albums: Rally, Celebrate, Pregame, Between Innings, Drama, Send-Offs, and Walk-Ups. Slide around the wheel to scroll (spin fast for long lists), press the middle to open or play, and press MENU to go back. With VoiceOver, it’s a plain list of tunes.',
+      'Stretch, under the wheel, plays Take Me Out to the Ball Game anytime; after that, the stretch won’t play by itself again that game. Now Playing shows the time left and what’s up next, and the top of the Organ keeps the inning and score in view. The Organ plays even with game sounds off. Settings, at the bottom of its menu, has every sound setting.',
+      'The speaker next to it turns game sounds on and off: sound waves when on, slashed when off. Sounds play even with your iPhone set to Silent, so the speaker is the one way to quiet ScoreKept. The first sound pauses music in another app.',
+      'Each play gets its sound, then the next batter’s walk-up, then anything special, like taking the lead. Balls, strikes, and fouls are quiet unless they end the at-bat. Scoring the next play or tapping Undo fades whatever is playing.',
       'Pick each player’s walk-up on their card: one of eight originals, any organ tune, or their own song file, with where to start and how long to play. The round ♪ button on the scoreboard plays it anytime. On a player’s birthday, their first at-bat is Happy Birthday.',
-      'Settings, Sounds & Walk-Up Songs has the sound pack, Big Speaker Mode (the spinning swirl and a big echo, for a Bluetooth speaker at the field), the echo (from Off to Big Stadium), the crowd, the PA announcer, umpire calls (ball four and strike three only, never every pitch), music between innings, and a tune for each moment. Export as MIDI Files saves every Organ tune as a MIDI file, all in one zip, to open in GarageBand or any music app.',
+      'Settings, Sounds & Walk-Up Songs has the sound pack, Big Speaker Mode (the spinning swirl and a big echo, for a Bluetooth speaker at the field), the echo (from Off to Big Stadium), the crowd, key clicks (leather, turf, clay, or aluminum), the PA announcer, umpire calls (ball four and strike three only, never every pitch), music between innings, and a tune for each moment. Export as MIDI Files saves every Organ tune as a MIDI file, all in one zip, to open in any music app.',
     ],
   },
   {
@@ -202,7 +202,7 @@ export const HELP: HelpSection[] = [
     ],
   },
   {
-    title: 'Tutorials',
+    title: 'Tutorials and Feedback',
     paragraphs: [
       'Settings, Tutorials has short walk-throughs: The Basics, Starting a Game, Scoring a Game, and Stats and the Book. Each one lights up the real buttons and switches tabs for you. Skip anytime; finished ones get a ✓.',
       'To see the welcome screen and setup again, tap Settings, Run the Welcome Setup Again.',
@@ -222,7 +222,7 @@ export const HELP: HelpSection[] = [
     paragraphs: [
       'Everything stays on this iPhone. Save a backup often from Settings, Backup & Restore, and keep it in Files or iCloud Drive. The Safety Check there shows your last backup, whether your iPhone is protecting the app’s storage, and whether it works offline.',
       'If a week goes by without a backup, a reminder shows on the Book, Stats, Scout, and Team tabs. It never shows on Game.',
-      'Keep ScoreKept on your Home Screen. In a Safari tab, Safari can clear a website’s data after about a week without a visit; on the Home Screen it’s kept. Settings, Add to Home Screen shows how, with a drawing for each step, matched to your iPhone’s iOS version.',
+      'Keep ScoreKept on your Home Screen. In a Safari tab, Safari can clear a website’s data after about a week without a visit; on the Home Screen it’s kept. In a Safari tab, Settings has Add to Home Screen, with a drawing for each step, matched to your iPhone’s iOS version.',
       'Deleting the ScoreKept icon from the Home Screen deletes its data. Back up first. When the icon changes, your iPhone keeps the old one until you remove ScoreKept and add it again from Safari, so back up, re-add, then restore.',
     ],
   },

@@ -3,7 +3,7 @@
  * innings across, names pinned to the left. Tap a box for a position or
  * Sit (a taken position swaps the two); tap a name to pin it. Auto-Rotate
  * fills the innings not yet played; Reset clears them; Whiteboard draws the
- * card the way Steve writes it on the dugout whiteboard.
+ * card the way a manager writes it on the dugout whiteboard.
  */
 import type { App } from '../../app/app.ts';
 import { ordinalWord } from '../../app/view.ts';

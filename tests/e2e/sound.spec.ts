@@ -156,7 +156,7 @@ test('sound plays through Silent, but only once something plays (other apps’ m
   await expect.poll(type).toBe('playback');
 });
 
-// ---- The Organ in ScoreKept's colors (Steve, Nov 16) ----------------------------------------------
+// ---- The Organ in ScoreKept's colors (Nov 16) ----------------------------------------------
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [375, 430]) {
@@ -185,7 +185,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         return { whole: rows.every((r) => r.bottom <= view.bottom + 0.5), filled: Math.abs(rows[rows.length - 1]!.bottom - view.bottom) <= 1, compact: rows.every((r) => r.height >= 28 && r.height <= 34), wheel: o.querySelector('.cw-wheel')!.getBoundingClientRect().width, rows: rows.length, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), side: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       expect(look.whole).toBe(true);
-      // No dead strip under the last row (Steve, Nov 16).
+      // No dead strip under the last row (Nov 16).
       expect(look.filled).toBe(true);
       // The whole main menu on the first screen in compact rows (they're picked with the wheel,
       // never tapped), and the wheel at its full size, the same as before the eight-row change.
@@ -236,7 +236,7 @@ test('a fast spin moves more than one row a step', async ({ page }) => {
 });
 
 for (const width of [375, 430]) {
-  test(`the Organ fills the screen at ${width} points: green edge to edge, the frame inset and rounded, the ✕ and Stretch inside it (Steve, Nov 16)`, async ({ page }) => {
+  test(`the Organ fills the screen at ${width} points: green edge to edge, the frame inset and rounded, the ✕ and Stretch inside it (Nov 16)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 759 });
     await sample(page);
     await page.getByRole('button', { name: 'Organ', exact: true }).click();
@@ -267,7 +267,7 @@ for (const width of [375, 430]) {
   });
 }
 
-test('while the Organ is open the status bar is the Organ’s green, and it goes back on close (Steve, Nov 16)', async ({ page }) => {
+test('while the Organ is open the status bar is the Organ’s green, and it goes back on close (Nov 16)', async ({ page }) => {
   await sample(page);
   const colors = () => page.evaluate(() => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((m) => m.content));
   const before = await colors();
@@ -279,7 +279,7 @@ test('while the Organ is open the status bar is the Organ’s green, and it goes
   await expect(page.locator('html')).not.toHaveClass(/organ-open/);
 });
 
-test('a newly started game shows its live score in the Organ’s header, and it follows each run (Steve, Nov 16)', async ({ page }) => {
+test('a newly started game shows its live score in the Organ’s header, and it follows each run (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await startGame(page);
   await page.getByRole('button', { name: 'Organ', exact: true }).click();
@@ -295,7 +295,7 @@ test('a newly started game shows its live score in the Organ’s header, and it 
   await expect(organ.locator('.cw-live')).toHaveText(/^1 · \S+ (1 \S+ 0|0 \S+ 1)$/);
 });
 
-test('a spin can start on MENU or an arrow, and a still tap on a key is still a tap (Steve, Nov 17)', async ({ page }) => {
+test('a spin can start on MENU or an arrow, and a still tap on a key is still a tap (Nov 17)', async ({ page }) => {
   await sample(page);
   await page.getByRole('button', { name: 'Organ', exact: true }).click();
   const organ = page.getByRole('dialog', { name: 'Organ' });
@@ -322,7 +322,7 @@ test('a spin can start on MENU or an arrow, and a still tap on a key is still a 
 });
 
 
-test('Organ Tunes, Export as MIDI Files: one zip with a .mid for every Organ tune (Steve, Nov 24)', async ({ page }) => {
+test('Organ Tunes, Export as MIDI Files: one zip with a .mid for every Organ tune (Nov 24)', async ({ page }) => {
   await freshApp(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: /^Sounds & Walk-Up Songs/ }).click();

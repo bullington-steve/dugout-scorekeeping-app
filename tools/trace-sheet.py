@@ -1,5 +1,5 @@
 """
-Trace symbols Steve drew on a scanned Calligraphr sheet into outlines.
+Trace hand-drawn symbols on a scanned Calligraphr sheet into outlines.
 
     python3 tools/trace-sheet.py /path/to/scan.png
 
@@ -23,7 +23,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools/fonts/traced"
 
-# Sheet 2 (Nov 2026): Steve's letters sheet with symbols added around the edges.
+# Sheet 2 (Nov 2026): the letters sheet with symbols added around the edges.
 SYMBOLS = {
     "plus": (8, 95, 62, 165),
     "bullet": (8, 190, 62, 250),

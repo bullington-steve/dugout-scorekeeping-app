@@ -24,7 +24,7 @@ export const PACKS: { id: NonNullable<AudioPrefs['pack']>; name: string; about: 
   {
     id: 'classic',
     name: 'Classic Ballpark',
-    // Defaults (Steve, Nov 16): Three Strikes on their strikeouts and Sousa's finale for a win; the
+    // Defaults (Nov 16): Three Strikes on their strikeouts and Sousa's finale for a win; the
     // wah-wah and Victory Fanfare stay as choices. A moment someone picked keeps their pick.
     about: 'Stings, fanfares, Three Strikes on their strikeouts, and Sousa’s National Game for a win.',
     tunes: { hit: 'g-hit', walk: 'g-walk', run: 'g-run', homerun: 'charge', takeLead: 'take-the-lead', tie: 'g-tie', rally: 'here-we-go', strikeout: 'three-strikes', bigout: 'g-big-out', sideRetired: 'shave-haircut', win: 'national-game-win', otherOut: 'none' },
@@ -71,9 +71,9 @@ export function audioPrefs(d: AppData): ResolvedAudio {
     on: d.prefs.sound !== false,
     autoWalkup: a.autoWalkup ?? true,
     pack: a.pack ?? 'classic',
-    // Hammond only (Steve, Nov 12). A device that saved Calliope or Pipe Organ still plays the Hammond.
+    // Hammond only (Nov 12). A device that saved Calliope or Pipe Organ still plays the Hammond.
     voice: 'hammond',
-    // Standard sound (Steve, Nov 13): the plain organ with a short echo, best from the iPhone itself.
+    // Standard sound (Nov 13): the plain organ with a short echo, best from the iPhone itself.
     // Big Speaker Mode turns on the Leslie and the Ballpark echo.
     echo: a.echo ?? 'gym',
     leslie: a.leslie ?? false,

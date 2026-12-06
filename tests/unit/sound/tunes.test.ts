@@ -34,7 +34,7 @@ describe('every tune', () => {
     expect(ids.filter((id, n) => ids.indexOf(id) !== n)).toEqual([]);
   });
 
-  it('Take Me Out to the Ball Game is the whole 32-bar chorus, straight in, about 36 seconds (Steve, Nov 16: no pickup, just the song)', () => {
+  it('Take Me Out to the Ball Game is the whole 32-bar chorus, straight in, about 36 seconds (Nov 16: no pickup, just the song)', () => {
     const t = TUNES.find((x) => x.id === 'take-me-out')!;
     const { beats } = parseMelody(t.melody);
     expect(beats).toBe(96);
@@ -52,7 +52,7 @@ describe('every tune', () => {
     }
   });
 
-  it('classical walk-ups from Steve\u2019s scores stay under 20 seconds', () => {
+  it('classical walk-ups from the supplied scores stay under 20 seconds', () => {
     const w = TUNES.filter((t) => t.group === 'walkup' && t.artist !== 'ScoreKept Organ');
     expect(w.map((t) => t.id).sort()).toEqual(['wu-mars', 'wu-rex']);
     for (const t of w) expect((parseMelody(t.melody).beats * 60) / t.bpm, t.name).toBeLessThan(20);

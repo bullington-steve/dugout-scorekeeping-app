@@ -1,5 +1,5 @@
 /*
- * MIDI export (Steve, Nov 24): every Organ tune as a standard MIDI file, so it can be opened in
+ * MIDI export (Nov 24): every Organ tune as a standard MIDI file, so it can be opened in
  * GarageBand or any music app and checked against its sheet music note for note. The right hand
  * (melody) is channel 1 and the left hand (the chords, in the tune's own style) channel 2, both on
  * General MIDI's Drawbar Organ, at the tune's own tempo and meter. Drums and crowd stay out.

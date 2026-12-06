@@ -2,7 +2,7 @@
  * Edit Team (SPEC §9): the score bug pinned on top, name and short name, Primary and Secondary
  * colors (all 18 at once in a 6 × 3 grid, Nov 15), and Big League Colors. Changing a color by
  * hand drops the preset's label. Everything saves as it changes, so the red ✕ beside the title is
- * the only way out (Steve's merged spec, Nov 15). Team Name and Short Name share a row (about
+ * the only way out (the merged spec, Nov 15). Team Name and Short Name share a row (about
  * 70/30).
  */
 import type { App } from '../../app/app.ts';
@@ -16,7 +16,7 @@ import { openSheet } from '../sheet.ts';
 
 
 /**
- * The team's colors, shared by Edit Team and setup's Pick Your Colors (Steve, Nov 16): one grid of
+ * The team's colors, shared by Edit Team and setup's Pick Your Colors (Nov 16): one grid of
  * all 18 colors with a Primary / Secondary switch above it (each side names the color picked), then
  * Big League Colors as one menu, so the step fits one screen.
  */
@@ -87,11 +87,11 @@ export function colorGroups(app: App, onChange: () => void, _compact = true): HT
 }
 
 /**
- * The colors preview, like the first build's (Steve's v1 screenshots, Nov 14): a broadcast score
+ * The colors preview, like the first build's (the first build’s screenshots, Nov 14): a broadcast score
  * bug in the team's colors. Your badge over the other team's, each with its runs, the inning, the
  * bases with runners on first and third, and the outs. Live as the name and colors change.
  */
-/** A number in the scoreboard's LED bulbs, in the boards' housing (Steve, Nov 16: live numbers in bulbs). */
+/** A number in the scoreboard's LED bulbs, in the boards' housing (Nov 16: live numbers in bulbs). */
 function bulbs(text: string, className: string, template = '0'): HTMLElement {
   const b = new BulbText(template, `${className}-bulbs`);
   b.set(text);
@@ -106,7 +106,7 @@ export function scorebugPreview(app: App): { el: HTMLElement; draw: () => void }
     const row = (badge: HTMLElement, runs: string, up: boolean) =>
       h('div', { class: `tm-bug-row${up ? ' up' : ''}` }, h('span', { class: 'tm-bug-at', 'aria-hidden': 'true' }, up ? '▸' : ''), badge, bulbs(runs, 'tm-bug-runs'));
     // The other team, with no opponent set: the sleeve-stripe patch in the colors an opponent starts
-    // with, Silver and Navy (Steve, Nov 25: the rounded badge is retired).
+    // with, Silver and Navy (Nov 25: the rounded badge is retired).
     const them = patch('OPP', 'silver', 'navy', 52, 32, 'board') as unknown as HTMLElement;
     const bag = (on: boolean) => h('span', { class: `tm-bug-bag${on ? ' on' : ''}` });
     el.replaceChildren(
@@ -126,7 +126,7 @@ export function scorebugPreview(app: App): { el: HTMLElement; draw: () => void }
 
 export function openEditTeam(app: App): void {
   const team = app.ensureTeam();
-  // Like the first build's Edit Team and setup (Steve, Nov 14): the score bug on top, the color
+  // Like the first build's Edit Team and setup (Nov 14): the score bug on top, the color
   // circles, and Big League Colors as one menu instead of a long list.
   const bug = scorebugPreview(app);
   const preview = bug.el;

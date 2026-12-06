@@ -196,7 +196,7 @@ describe('fielding and playing time (Defense card)', () => {
 });
 
 import { spreadText } from '../../src/ui/scout/scout.ts';
-describe('Scout counts small samples (Steve, Nov 17)', () => {
+describe('Scout counts small samples (Nov 17)', () => {
   const sp = (left: number, center: number, right: number) => ({ balls: left + center + right, left, center, right, infield: 0, outfield: 0, ground: 0, line: 0, fly: 0, pop: 0 });
   it('counts under 8 balls, percents from 8', () => {
     expect(spreadText(sp(0, 0, 2))).toBe('2 balls in play, both to right');

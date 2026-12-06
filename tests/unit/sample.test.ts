@@ -49,7 +49,7 @@ describe('the sample season', () => {
     expect(s.deadline).toBeGreaterThan(NOW + 10 * 60_000);
   });
 
-  it('dates the past games on the Sundays before today, and two Sundays ahead on the schedule (Steve, Nov 23)', () => {
+  it('dates the past games on the Sundays before today, and two Sundays ahead on the schedule (Nov 23)', () => {
     const today = localDate(NOW);
     const played = team.games.filter((g) => g.saved).map((g) => g.date);
     // Rec leagues play on a fixed day, so the sample does too: every finished game on a Sunday, a week apart.

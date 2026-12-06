@@ -1,7 +1,7 @@
 /*
  * Every tune the ballpark organ knows (SPEC §13). Public-domain melodies are
  * played as written; each says where its notes came from. "From the sheet"
- * means Steve supplied the sheet music and the notes were read off it. "From
+ * means the sheet music was supplied and the notes were read off it. "From
  * memory" means it still needs checking against a sheet (BACKLOG). Originals
  * were written for ScoreKept and copy no one's hook.
  *
@@ -16,7 +16,7 @@ export interface Tune {
   id: string;
   name: string;
   /** Who wrote it, with the year when known: the Organ shows it under the title on Now Playing
-   *  (Steve, Nov 12: "make sure we're crediting artists"). ScoreKept's own tunes say ScoreKept Organ. */
+   *  (Nov 12: "make sure we're crediting artists"). ScoreKept's own tunes say ScoreKept Organ. */
   artist: string;
   group: TuneGroup;
   bpm: number;
@@ -35,7 +35,7 @@ export interface Tune {
   wah?: boolean;
   /** Where the notes came from. */
   source: string;
-  /** For a tune read from sheet music: who published it, where, and when (Steve, Nov 16: better attribution). */
+  /** For a tune read from sheet music: who published it, where, and when (Nov 16: better attribution). */
   published?: string;
   /** The library or archive that holds the scan it was read from. */
   library?: string;
@@ -46,7 +46,7 @@ export interface Tune {
 }
 
 export const TUNES: Tune[] = [
-  // ---- From Steve's sheet music, Nov 16: four more ballpark songs, each with its publisher and the
+  // ---- From supplied sheet music, Nov 16: four more ballpark songs, each with its publisher and the
   // library that holds the scan. Only the original melody and plain chords are used; the organ's
   // voicing is ScoreKept's own. ----
   {
@@ -152,7 +152,7 @@ export const TUNES: Tune[] = [
       'A4:0.5 A4:0.5 Bb4:0.5 A4:0.5 | A4:0.5 G4:0.5 G4:0.25 F#4:0.25 G4:0.5 | C4:0.5 C4:0.5 E4:0.5 D4:0.5 | D4:0.5 C4:0.5 C4:0.25 B3:0.25 C4:0.5 | ' +
       'A4:0.5 A4:0.5 Bb4:0.5 A4:0.5 | A4:0.5 G4:0.5 G4:0.25 F#4:0.25 G4:0.5 | E5:0.25 D5:0.25 C5:0.25 Bb4:0.25 A4:0.25 Bb4:0.25 D4:0.25 E4:0.25 | F4:0.5 F4:0.25 E4:0.25 F4:0.5 r:0.5',
     chords: 'C7 C7 F C7 C7 F F C7 C7 F F C7 C7 F F C7 C7 F',
-    source: 'From the sheet: "Base Ball Polka," J. R. Blodgett, 1858 (Levy Sheet Music Collection), introduction and first strain to Fine. Grace notes left off. Played an octave below the sheet (Steve, Nov 13): its high E is thin from an iPhone speaker.',
+    source: 'From the sheet: "Base Ball Polka," J. R. Blodgett, 1858 (Levy Sheet Music Collection), introduction and first strain to Fine. Grace notes left off. Played an octave below the sheet (Nov 13): its high E is thin from an iPhone speaker.',
   },
   {
     id: 'tally-one',
@@ -262,7 +262,7 @@ export const TUNES: Tune[] = [
     style: 'none',
     melody: 'G4:0.67 C5:0.66 E5:0.67 G5:1.5 E5:0.5 [C5,E5,G5]:2.5',
     crowd: 'cheer',
-    source: 'Traditional stadium fanfare (author unknown; kept at Steve’s call).',
+    source: 'Traditional stadium fanfare (author unknown; kept by request).',
   },
   {
     id: 'william-tell',
@@ -485,7 +485,7 @@ export const TUNES: Tune[] = [
     bpm: 168,
     beats: 5,
     style: 'hold',
-    // An octave above the score (Steve, Nov 13): G2 is below what an iPhone speaker can play.
+    // An octave above the score (Nov 13): G2 is below what an iPhone speaker can play.
     melody: Array.from({ length: 8 }, () => '[G3,G4]:0.333 [G3,G4]:0.333 [G3,G4]:0.334 [G3,G4] [G3,G4] [G3,G4]:0.5 [G3,G4]:0.5 [G3,G4]').join(' | '),
     chords: '. . G G G D Db Db',
     chordOctave: 1,

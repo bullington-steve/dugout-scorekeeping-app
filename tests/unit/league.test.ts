@@ -1,4 +1,4 @@
-/* Each team remembers its own league rules (schema 4, Steve, Nov 24). */
+/* Each team remembers its own league rules (schema 4, Nov 24). */
 import { describe, expect, it } from 'vitest';
 import { App } from '../../src/app/app.ts';
 import { ruleSetById } from '../../src/engine/rules.ts';

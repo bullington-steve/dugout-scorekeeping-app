@@ -212,7 +212,7 @@ test('Book: a bat-around inning gets side-by-side boxes, and scrolled boxes slid
   // The sample's bat-around inning: one inning's heading spans two columns, never two boxes stacked in one cell.
   await expect(page.locator('.bk-grid thead .bk-inning[colspan="2"]')).not.toHaveCount(0);
   expect(await page.locator('.bk-cell').evaluateAll((cells) => cells.filter((c) => c.querySelectorAll('.bk-box').length > 1).length)).toBe(0);
-  // Scroll the innings under the pinned names (Steve's screenshot, Nov 13): nothing paints over a name.
+  // Scroll the innings under the pinned names (the screenshot, Nov 13): nothing paints over a name.
   const wrap = page.locator('.bk-grid-wrap');
   // The box pictures let taps through to their buttons; let them answer here so the check sees what's painted on top.
   await page.addStyleTag({ content: '.bk-box-art, .bk-box-art * { pointer-events: auto !important; }' });
@@ -340,7 +340,7 @@ test('Game Replay steps through the sample game: score, words, runners, and the 
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
-test('Book: whatever a scorekeeper writes by hand is in Steve’s handwriting (Steve, Nov 16)', async ({ page }) => {
+test('Book: whatever a scorekeeper writes by hand is in handwriting (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('tab', { name: 'Book' }).click();
@@ -355,13 +355,13 @@ test('Book: whatever a scorekeeper writes by hand is in Steve’s handwriting (S
     ] as const) out[label] = [...new Set([...document.querySelectorAll(sel)].map((e) => getComputedStyle(e).fontFamily.split(',')[0]!.replace(/["']/g, '').trim()))];
     return out;
   });
-  for (const [label, families] of Object.entries(fonts)) expect(families, label).toEqual(['Steve Hand']);
+  for (const [label, families] of Object.entries(fonts)) expect(families, label).toEqual(['ScoreKept Hand']);
   await expect(page.locator('.bk-jersey').first()).toHaveText(/#\d+/);
-  // Rare Plays is gone from the Book (Steve, Nov 22).
+  // Rare Plays is gone from the Book (Nov 22).
   await expect(page.getByText('Rare Plays')).toHaveCount(0);
 });
 
-// ---- Book handoff (Steve, Nov 16) ----------------------------------------------------------------
+// ---- Book handoff (Nov 16) ----------------------------------------------------------------
 
 async function sampleBook(page: Page, width = 393): Promise<void> {
   await page.setViewportSize({ width, height: 759 });
@@ -480,7 +480,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('on iPhone the Book’s scoreboard runs edge to edge, like the Game board (Steve, Nov 16)', async ({ page }) => {
+test('on iPhone the Book’s scoreboard runs edge to edge, like the Game board (Nov 16)', async ({ page }) => {
   await sampleBook(page, 393);
   const book = await page.locator('.bk-board').evaluate((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
   expect(book).toEqual([0, 393]);
@@ -489,7 +489,7 @@ test('on iPhone the Book’s scoreboard runs edge to edge, like the Game board (
   expect(game).toEqual(book);
 });
 
-test('moving a ball from the player card redraws its spray chart right away (Steve, Nov 16)', async ({ page }) => {
+test('moving a ball from the player card redraws its spray chart right away (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('tab', { name: 'Stats' }).click();
@@ -512,9 +512,9 @@ test('moving a ball from the player card redraws its spray chart right away (Ste
   await expect.poll(spots).not.toBe(before);
 });
 
-// ---- Screens pass 1 (Steve, Nov 16) --------------------------------------------------------------
+// ---- Screens pass 1 (Nov 16) --------------------------------------------------------------
 
-test('at 375 points in the 4th, the whole 4th shows beside a Batter column a quarter wide, on a page edge to edge (Steve, Nov 20)', async ({ page }) => {
+test('at 375 points in the 4th, the whole 4th shows beside a Batter column a quarter wide, on a page edge to edge (Nov 20)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 759 });
   await freshApp(page);
   await startGame(page, { ruleSet: 'Basic Slowpitch', count: true });
@@ -557,7 +557,7 @@ test('at 375 points in the 4th, the whole 4th shows beside a Batter column a qua
   expect(at.dot).toBeGreaterThanOrEqual(8);
 });
 
-test('Stats is the back of a baseball card: the band holds the season menu, the record once, leaders on one line (Steve, Nov 16)', async ({ page }) => {
+test('Stats is the back of a baseball card: the band holds the season menu, the record once, leaders on one line (Nov 16)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('tab', { name: 'Stats' }).click();
@@ -598,7 +598,7 @@ test('Stats is the back of a baseball card: the band holds the season menu, the 
   await expect(game.getByRole('button', { name: 'Delete' })).toBeVisible();
 });
 
-// ---- Steve's answers (Nov 17) ---------------------------------------------------------------------
+// ---- the answers (Nov 17) ---------------------------------------------------------------------
 
 test('Book marks: out number 12, ITP 12, play code 16; every line at least 3:1 in both appearances', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
@@ -640,13 +640,13 @@ test('Book marks: out number 12, ITP 12, play code 16; every line at least 3:1 i
   }
 });
 
-test('the Book writes first names, and Edit Team’s Book Names switches the whole Book to last names (Steve, Nov 17)', async ({ page }) => {
+test('the Book writes first names, and Edit Team’s Book Names switches the whole Book to last names (Nov 17)', async ({ page }) => {
   await sampleBook(page, 375);
   const names = () => page.locator('.bk-grid tbody .bk-name:not(.bk-name-before)').allTextContents();
   const first = await names();
   expect(first).toContain('Travis');
   for (const n of first) expect(n).not.toMatch(/\bJr\.?$/);
-  // Book Names lives in Settings, Book (moved from Edit Team, Steve, Nov 17).
+  // Book Names lives in Settings, Book (moved from Edit Team, Nov 17).
   await page.getByRole('tab', { name: 'Game' }).click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'All Settings' }).click();
@@ -659,7 +659,7 @@ test('the Book writes first names, and Edit Team’s Book Names switches the who
   expect(last).not.toContain('Travis');
 });
 
-test('after batting around in the 3rd, the Book opens with the whole 4th in view at 375, its now-box gold (Steve, Nov 17)', async ({ page }) => {
+test('after batting around in the 3rd, the Book opens with the whole 4th in view at 375, its now-box gold (Nov 17)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 759 });
   await freshApp(page);
   await startGame(page, { ruleSet: 'Basic Slowpitch' });
@@ -698,7 +698,7 @@ test('after batting around in the 3rd, the Book opens with the whole 4th in view
   expect(at.due).toContain('rgb(242, 183, 40)');
 });
 
-test('the Batter column fits the longest Book name (capped at a quarter), and the picker needs no Game label (Steve, Nov 17)', async ({ page }) => {
+test('the Batter column fits the longest Book name (capped at a quarter), and the picker needs no Game label (Nov 17)', async ({ page }) => {
   await sampleBook(page, 375);
   const got = await page.evaluate(() => {
     const cell = document.querySelector<HTMLElement>('.bk-grid tbody td.bk-batter')!;
@@ -719,7 +719,7 @@ test('the Batter column fits the longest Book name (capped at a quarter), and th
   await expect(page.getByRole('combobox', { name: 'Game', exact: true })).toHaveCount(1);
 });
 
-test('Scout is a coach’s clipboard: one sheet, the read in handwriting, every hit mark one size, no colored dots (Steve, Nov 17)', async ({ page }) => {
+test('Scout is a coach’s clipboard: one sheet, the read in handwriting, every hit mark one size, no colored dots (Nov 17)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('tab', { name: 'Scout' }).click();
@@ -748,7 +748,7 @@ test('Scout is a coach’s clipboard: one sheet, the read in handwriting, every 
   expect(got.edge[0]).toBeLessThanOrEqual(got.edge[2]! + 0.5);
   expect(got.edge[1]).toBeGreaterThanOrEqual(got.edge[3]! - 0.5);
   expect(got.cards).toBe(0);
-  expect(got.read).toMatch(/Steve Hand/);
+  expect(got.read).toMatch(/ScoreKept Hand/);
   expect(got.summary).toMatch(/Barlow Condensed/);
   expect(got.name).toMatch(/Barlow Condensed/);
   for (const sizes of got.charts) expect(sizes.length).toBeLessThanOrEqual(1);
@@ -760,7 +760,7 @@ test('Scout is a coach’s clipboard: one sheet, the read in handwriting, every 
   await expect(sheet.locator('.sc-hitter .st-chart-line').first()).not.toContainText('%');
 });
 
-test('the batter at the plate gets a gold ribbon on their row, no fill, and the row comes into view (Steve, Nov 17)', async ({ page }) => {
+test('the batter at the plate gets a gold ribbon on their row, no fill, and the row comes into view (Nov 17)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await freshApp(page);
   await startGame(page, { ruleSet: 'Basic Slowpitch' });
@@ -798,7 +798,7 @@ test('the batter at the plate gets a gold ribbon on their row, no fill, and the 
   expect(at.bottom).toBeLessThanOrEqual(at.bar);
 });
 
-test('at 375 the boxes are wide: every inning column at least 70, batting around a full inning each, no mark within 4 of a column line, the inning underlined in gold (Steve, Nov 20)', async ({ page }) => {
+test('at 375 the boxes are wide: every inning column at least 70, batting around a full inning each, no mark within 4 of a column line, the inning underlined in gold (Nov 20)', async ({ page }) => {
   await sampleBook(page, 375);
   const got = await page.evaluate(() => {
     const cells = [...document.querySelectorAll<HTMLElement>('.bk-grid tbody tr:first-child td.bk-cell')].map((c) => c.getBoundingClientRect().width);
@@ -856,7 +856,7 @@ test('a batted-around inning keeps its number at the left of its wide column, in
 });
 
 for (const width of [375, 430]) {
-  test(`at ${width} names fill their column up to 28 points, and move lines wrap rather than cut off (Steve, Nov 22)`, async ({ page }) => {
+  test(`at ${width} names fill their column up to 28 points, and move lines wrap rather than cut off (Nov 22)`, async ({ page }) => {
     await sampleBook(page, width);
     const got = await page.evaluate(() => {
       const names = [...document.querySelectorAll<HTMLElement>('.bk-grid-wrap tbody .bk-name:not(.bk-name-before)')].map((el) => ({
@@ -880,7 +880,7 @@ for (const width of [375, 430]) {
       expect(n.size, n.text).toBeLessThanOrEqual(28.5);
       expect(n.size, n.text).toBeGreaterThanOrEqual(11.9);
     }
-    // Sizes come from letter count (Steve, Nov 22): every name of one length matches, Gus (a wrapped
+    // Sizes come from letter count (Nov 22): every name of one length matches, Gus (a wrapped
     // move line) is the same size as Dev, and longer names step down.
     const size = (t: string) => got.names.find((n) => n.text === t)!.size;
     const three = got.names.filter((n) => /^\p{L}{3}$/u.test(n.text)).map((n) => n.size);
@@ -904,7 +904,7 @@ for (const width of [375, 430]) {
   });
 }
 
-test('the Visitors/Home switcher never rests half under the top edge: the Book settles at the top or with the grid at the top (Steve, Nov 22)', async ({ page }) => {
+test('the Visitors/Home switcher never rests half under the top edge: the Book settles at the top or with the grid at the top (Nov 22)', async ({ page }) => {
   await sampleBook(page, 393);
   const switcher = page.locator('.bk-which');
   const rest = async (y: number) => {
@@ -925,7 +925,7 @@ test('the Visitors/Home switcher never rests half under the top edge: the Book s
   }
 });
 
-test('How ScoreKept Scores is in Help, in our words, with the Little League page linked; the sample books balance (Steve, Nov 23)', async ({ page }) => {
+test('How ScoreKept Scores is in Help, in our words, with the Little League page linked; the sample books balance (Nov 23)', async ({ page }) => {
   await sampleBook(page, 393);
   await page.getByRole('tab', { name: 'Game' }).click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -951,7 +951,7 @@ test('How ScoreKept Scores is in Help, in our words, with the Little League page
   }
 });
 
-test('written marks are in Steve’s hand, the same every time; pitch boxes are printed; every out number reads inside its loop; no leadoff x, the slashes show where innings start (Steve, Nov 23)', async ({ page }) => {
+test('written marks are in the scorer’s hand, the same every time; pitch boxes are printed; every out number reads inside its loop; no leadoff x, the slashes show where innings start (Nov 23)', async ({ page }) => {
   await sampleBook(page, 393);
   const art = () => page.locator('.bk-grid-wrap .bk-box svg').evaluateAll((els) => els.slice(0, 40).map((e) => e.outerHTML));
   const first = await art();
@@ -991,7 +991,7 @@ test('written marks are in Steve’s hand, the same every time; pitch boxes are 
   expect(got.leadoffs).toBe(0);
 });
 
-test('the Book board fills its width: plates about 27 by 34 with 22-point digits from the team names to E, the park small on top; when they can’t all fit the plates keep their size and the line scrolls with the names pinned (Steve, Nov 23)', async ({ page }) => {
+test('the Book board fills its width: plates about 27 by 34 with 22-point digits from the team names to E, the park small on top; when they can’t all fit the plates keep their size and the line scrolls with the names pinned (Nov 23)', async ({ page }) => {
   await sampleBook(page, 393);
   const measure = () =>
     page.evaluate(() => {
@@ -1039,7 +1039,7 @@ test('the Book board fills its width: plates about 27 by 34 with 22-point digits
   expect(pinned).toBeLessThan(1);
 });
 
-test('Stats at 375: the team’s AVG OBP SLG OPS under the record; leader numbers right-aligned 16 points from the edge with room for three digits; tied names with the same gap after every comma, only the name underlined (Steve, Nov 24)', async ({ page }) => {
+test('Stats at 375: the team’s AVG OBP SLG OPS under the record; leader numbers right-aligned 16 points from the edge with room for three digits; tied names with the same gap after every comma, only the name underlined (Nov 24)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 759 });
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
@@ -1092,7 +1092,7 @@ test('Stats at 375: the team’s AVG OBP SLG OPS under the record; leader number
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`Book highlighter, ${scheme}: play codes on it at 7:1, and runner paths and RBI strokes at 3:1 against whatever they cross, highlighter included (Steve, Nov 24)`, async ({ page }) => {
+  test(`Book highlighter, ${scheme}: play codes on it at 7:1, and runner paths and RBI strokes at 3:1 against whatever they cross, highlighter included (Nov 24)`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await sampleBook(page, 393);
     for (const ink of ['Pencil', 'Black Pen', 'Blue Pen']) {

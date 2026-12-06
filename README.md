@@ -40,7 +40,7 @@ Every line in the app is written ahead of time; recaps and play-by-play come onl
 
 Since parity, ScoreKept has grown past the first version: the gear on every tab, Send Feedback's **Email It** to ScoreKeptApp@gmail.com, the player card with Share Card, Suggest Order styles, Add to Calendar, Directions to each park, spreadsheet exports, and the team menu on the Team tab. Every tab shares one set of paper: surfaces run edge to edge, lists are ruled rows that shade when you tap them, and every screen's last row clears the tab bar. What's next is in [the rebuild plan](docs/BUILD_PLAN.md) and [the backlog](docs/BACKLOG.md).
 
-### Waiting on you (Steve)
+### Waiting on the owner
 
 Only things nobody else can do; everything already decided is built or in the backlog.
 
@@ -145,7 +145,7 @@ Where the notes came from:
 | Hallelujah Chorus, William Tell Galop, Toccata in D Minor, Mexican Hat Dance, The Irish Washerwoman | From memory, to check against sheet music |
 | Here We Go, Clap-Along Rally, Victory Fanfare, Take the Lead, Soul Organ Groove, Bullfighter, So Long, the game sounds, and the eight walk-ups | Originals written for ScoreKept |
 
-Still to come, from sheet music: The Infernal Dance (Stravinsky; Steve’s score is in). The Organ’s Now Playing shows each tune’s composer and year under its name, the time left, and what’s up next.
+Still to come, from sheet music: The Infernal Dance (Stravinsky; the score is in hand). The Organ’s Now Playing shows each tune’s composer and year under its name, the time left, and what’s up next.
 
 ## Bring your season over from the old app
 
@@ -168,7 +168,7 @@ The app shows these steps itself on the first visit in Safari, with a drawing fo
 
 ## For whoever works on the code
 
-Read [CLAUDE.md](CLAUDE.md) first, then the files in [docs](docs). The look follows Steve's Master Specification ([docs/MASTER_SPEC.md](docs/MASTER_SPEC.md)): "nothing the real object doesn't have," one locked color palette, and four fonts (the ScoreKept wordmark, the athletic condensed face for every control, the scoreboard bulbs, and Steve's handwriting in the Book only).
+Read [CLAUDE.md](CLAUDE.md) first, then the files in [docs](docs). The look follows the Master Specification ([docs/MASTER_SPEC.md](docs/MASTER_SPEC.md)): "nothing the real object doesn't have," one locked color palette, and four fonts (the ScoreKept wordmark, the athletic condensed face for every control, the scoreboard bulbs, and the handwriting in the Book only).
 
 - `src/engine`: the scoring engine (a game is a list of events, replayed into state)
 - `src/stats`: stats as pure functions of saved events
@@ -206,4 +206,4 @@ Everything you score stays on your iPhone: no account, no ads, no tracking. The 
 - Barlow Condensed by The Barlow Project Authors (SIL Open Font License 1.1), self-hosted in `src/assets/fonts`.
 - Weather data by Open-Meteo.com (CC BY 4.0).
 - The same credits are in the app: **Settings**, **About**.
-- The Book’s handwriting is Steve’s own, made with Calligraphr (`steve-hand.woff2`), with Kalam by Indian Type Foundry (SIL Open Font License 1.1) for the few characters it doesn’t have.
+- The Book’s handwriting is a real scorekeeper’s hand, made into a font with Calligraphr (`scorekept-hand.woff2`), with Kalam by Indian Type Foundry (SIL Open Font License 1.1) for the few characters it doesn’t have.

@@ -1,6 +1,6 @@
 /*
  * Spray charts (SPEC §7–8): every ball in play on the field, marked by shape
- * (Steve, Nov 17): a hit is a navy dot with a ring per base, an out a red-pen
+ * (Nov 17): a hit is a navy dot with a ring per base, an out a red-pen
  * circle, an error an E. Past
  * 60 balls the dots shrink. The whole chart is one tap target (the nearest
  * ball opens); the list under it reads every ball for VoiceOver.
@@ -20,7 +20,7 @@ import { dayText } from '../when.ts';
 const KIND_WORDS: Record<ScopedDot['kind'], string> = { '1B': 'single', '2B': 'double', '3B': 'triple', HR: 'home run', out: 'out', E: 'error' };
 
 /**
- * A ball in play, by shape, in house colors (Steve, Nov 17): a hit is a navy-ink dot with one ring
+ * A ball in play, by shape, in house colors (Nov 17): a hit is a navy-ink dot with one ring
  * per base (a home run has four), an out a red-pen circle, an error an E. Every mark sits on a
  * chalk-cream halo so it reads on the grass, and none depends on color.
  */
@@ -32,7 +32,7 @@ function dotMark(d: ScopedDot, r: number): SVGElement {
   const pen = PICTURE.markPen;
   const bases = d.kind === '1B' ? 1 : d.kind === '2B' ? 2 : d.kind === '3B' ? 3 : d.kind === 'HR' ? 4 : 0;
   if (bases) {
-    // Every hit mark is one size (Steve, Nov 17: they mustn't grow and cover each other); the rings
+    // Every hit mark is one size (Nov 17: they mustn't grow and cover each other); the rings
     // sit inside it, one per base, around a solid center.
     const outer = r * 0.8;
     const core = r * 0.26;
@@ -127,14 +127,14 @@ export interface ChartOptions {
   /** Shown above the field. */
   header?: Node;
   /** The chart's balls again after one moves, so a chart in a sheet (the player card) redraws
-   * right away (Steve, Nov 16: the change only showed after closing and reopening). */
+   * right away (Nov 16: the change only showed after closing and reopening). */
   redraw?: () => readonly ScopedDot[];
-  /** The key under the field (the player card, Steve, Nov 26; Scout shows one key for all its charts). */
+  /** The key under the field (the player card, Nov 26; Scout shows one key for all its charts). */
   key?: boolean;
 }
 
 /**
- * Marks that would sit on top of each other fan out (Steve, Nov 26: a card said 11 balls and showed
+ * Marks that would sit on top of each other fan out (Nov 26: a card said 11 balls and showed
  * about 10). Balls closer than `gap` join one cluster; a cluster of n sits evenly on a small circle
  * around its center, just far enough apart that no mark hides another. Lone balls stay exactly put.
  * Positions are in field units (loc.x right, loc.y out from home).

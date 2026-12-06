@@ -1,5 +1,5 @@
 /*
- * The Defense card as Steve writes it on the dugout whiteboard (SPEC §9):
+ * The Defense card as a manager writes it on the dugout whiteboard (SPEC §9):
  * positions down the side; innings 1 and 5, 2 and 6, 3 and 7 share a column,
  * and 4 stands alone. A picture to save or send to the team.
  */

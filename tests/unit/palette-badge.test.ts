@@ -12,7 +12,7 @@ describe('team badge contrast', () => {
 
 import { fitPennant, MARK_GROUNDS, markOutline } from '../../src/ui/teammark.ts';
 import { teamColor } from '../../src/ui/palette.ts';
-describe('the felt pennant and the patch (Steve, Nov 17)', () => {
+describe('the felt pennant and the patch (Nov 17)', () => {
   // A stand-in for the athletic face: each letter about half its size wide.
   const measure = (t: string, size: number) => t.length * size * 0.5;
   it('fits the lettering to the felt, shrinking for longer names, and gives way to the patch under 12 points', () => {
@@ -22,7 +22,7 @@ describe('the felt pennant and the patch (Steve, Nov 17)', () => {
     expect(six.size).toBeGreaterThanOrEqual(12);
     expect(fitPennant('THUNDR', 40, 20, measure)).toBeNull();
   });
-  it('every pennant and patch outline reaches 3:1 on every background, for all 18 × 18 color pairs (Steve, Nov 17)', () => {
+  it('every pennant and patch outline reaches 3:1 on every background, for all 18 × 18 color pairs (Nov 17)', () => {
     const problems: string[] = [];
     for (const p of PALETTE_NAMES) for (const s of PALETTE_NAMES) for (const [ground, colors] of Object.entries(MARK_GROUNDS)) {
       const edge = markOutline(s, ground as keyof typeof MARK_GROUNDS);

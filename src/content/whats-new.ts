@@ -10,6 +10,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.07-2',
+    headline: 'A Fresh Program Book',
+    lines: ['Help, the tours, and the messages got a careful read and now match the app as it plays: the scoring buttons, the Organ, the sounds, and what to do when a backup won’t open. On the Depth Chart, a thin spot now says Only 1 or None right beside the position.'],
+  },
+  {
     version: '2026.12.07-1',
     headline: 'Turn It Sideways',
     lines: [
@@ -52,7 +57,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     headline: 'Directions to the Ballpark',
     lines: [
       'Every park in Settings, Parks & Fields has Directions, straight into Apple Maps. No more guessing which field is which on the road.',
-      'For the stat keepers: the Stats ••• menu exports the season’s batting and the games list as spreadsheet files for Numbers, Excel, or Google Sheets.',
+      'For the stat keepers: the Stats ••• menu exports the season’s batting and the games list as spreadsheet files.',
     ],
   },
   {

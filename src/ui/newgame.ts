@@ -75,7 +75,7 @@ function run(app: App, prefill: NewGamePrefill): void {
     date: sched?.date ?? localDate(Date.now()),
     park: sched?.park ?? app.data.parks[0] ?? '',
     mode: d.mode,
-    // This team's own rules (schema 4, Steve, Nov 24).
+    // This team's own rules (schema 4, Nov 24).
     ruleSetId: app.leagueFor(team).ruleSetId,
     rules: app.leagueFor(team).rules,
     count: d.balls,
@@ -245,7 +245,7 @@ function run(app: App, prefill: NewGamePrefill): void {
         }
       }
       checks.replaceChildren(...problems.map((t) => h('li', {}, t)));
-      // With a cap on runs in an inning, stacking the big bats wastes runs past the cap (Steve, Nov 24).
+      // With a cap on runs in an inning, stacking the big bats wastes runs past the cap (Nov 24).
       const capped = choice.rules.runLimit > 0 && (team.lineupStyle ?? 'spread') !== 'spread';
       setText(suggestNote, `${strongLine(strong.size, order.length)}${capped ? ` Your rules cap runs at ${choice.rules.runLimit} an inning, which suits Spread.` : ''}`);
     };
@@ -313,7 +313,7 @@ function run(app: App, prefill: NewGamePrefill): void {
     });
     const suggest = h('button', { type: 'button', class: 'sk-key' }, 'Suggest Order');
     const suggestNote = h('p', { class: 'sk-row-note' });
-    // The style, in the iPhone's own menu beside Suggest Order, remembered per team (Steve, Nov 24).
+    // The style, in the iPhone's own menu beside Suggest Order, remembered per team (Nov 24).
     const styleMenu = h('select', { class: 'sk-input', 'aria-label': 'Order Style' }, ...ORDER_STYLES.map((o) => h('option', { value: o.value, selected: o.value === (team.lineupStyle ?? 'spread') }, o.label)));
     styleMenu.addEventListener('change', () => {
       app.updateTeam((t) => (t.lineupStyle = styleMenu.value as OrderStyle));
@@ -373,9 +373,9 @@ function run(app: App, prefill: NewGamePrefill): void {
     const parks = h('datalist', { id: 'ng-parks' }, ...app.data.parks.map((p) => h('option', { value: p })));
     const opponents = [...new Set(team.games.map((g) => g.opponent).filter(Boolean))];
     const oppList = h('datalist', { id: 'ng-opponents' }, ...opponents.map((o) => h('option', { value: o })));
-    const abbrField = textField('Short Name', choice.abbr, (v) => (choice.abbr = v.toUpperCase()), { maxlength: '6', autocapitalize: 'characters', placeholder: defaultAbbr(choice.opponent) || 'Up to 6 letters' });
+    const abbrField = textField('Short Name', choice.abbr, (v) => (choice.abbr = v.toUpperCase()), { maxlength: '6', autocapitalize: 'characters', placeholder: defaultAbbr(choice.opponent) || 'Up to six letters' });
     const abbrInput = abbrField.querySelector('input')!;
-    // Their batting order as numbered rows, like the first build (Steve's v1 screenshots, Nov 14):
+    // Their batting order as numbered rows, like the first build (the first build’s screenshots, Nov 14):
     // one name per row, + Add Batter for more, blank rows skipped, and a pasted list fills the rows.
     const theirRows = h('ol', { class: 'ng-their-rows', 'aria-label': 'Their Batting Order' });
     const readRows = () => {
@@ -448,7 +448,7 @@ function run(app: App, prefill: NewGamePrefill): void {
         'Game Details',
         textField('Opponent', choice.opponent, (v) => {
           choice.opponent = v;
-          abbrInput.placeholder = defaultAbbr(v) || 'Up to 6 letters';
+          abbrInput.placeholder = defaultAbbr(v) || 'Up to six letters';
         }, { list: 'ng-opponents', autocapitalize: 'words', placeholder: 'Oak Hollow Sluggers' }),
         abbrField,
         textField('Date', choice.date, (v) => (choice.date = v), { type: 'date' }),

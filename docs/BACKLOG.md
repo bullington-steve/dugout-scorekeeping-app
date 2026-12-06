@@ -77,7 +77,7 @@ These are now grouped into Phases 11–15 in BUILD_PLAN.md: the look (1, 2, 6, 1
 
 ## Waiting on Steve
 
-> The short list of what's truly waiting on Steve (Nov 27) is in the README, under Waiting on you. The notes below keep the detail for each item.
+> The short list of what's truly waiting on Steve (Nov 27) is in the README, under Waiting on the owner. The notes below keep the detail for each item.
 
 
 

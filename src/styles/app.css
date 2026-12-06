@@ -79,7 +79,7 @@ html.fits body {
   border: 0;
 }
 
-/* ---- keys: the button system (Steve, Nov 15) -----------------------------------------
+/* ---- keys: the button system (Nov 15) -----------------------------------------
  * Two shapes, four roles, one press:
  *  - Hits / reaches: solid dugout green, cream words, a bottom lip.
  *  - Outs: cream paper with one red-pen border and red-ink words, a lip (like the Book's red-pen circles).
@@ -171,7 +171,7 @@ html.fits body {
   border-bottom-width: 2px;
 }
 
-/* Dimmed (Steve, Nov 24): the same key in the same spot, its own role faded, tuned per role so every
+/* Dimmed (Nov 24): the same key in the same spot, its own role faded, tuned per role so every
    role looks equally faded in both appearances, with its words at least 3:1. A flat 40% left the
    green FC's words at 1.4:1 by day and nearly gone by night. It never moves or darkens. */
 /* :where keeps this at the weight of a plain dimmed key, so the hit and out rules below win. */
@@ -350,7 +350,7 @@ button.sk-row {
   border-top-right-radius: 0;
 }
 
-/* A row with an icon, like iOS Settings (Steve, Nov 24): the icon, a 12-point gap, then the title
+/* A row with an icon, like iOS Settings (Nov 24): the icon, a 12-point gap, then the title
    and its value; the chevron stays at the right. */
 .sk-row.sk-row-icon {
   justify-content: flex-start;
@@ -438,7 +438,7 @@ button.sk-row {
   color: var(--seg-on-ink);
 }
 
-/* ---- Apple's grouped-list rows (Steve, Nov 17): typed values in the row, pickers that tap through ---- */
+/* ---- Apple's grouped-list rows (Nov 17): typed values in the row, pickers that tap through ---- */
 
 .sk-row-edit {
   gap: 12px;
@@ -491,7 +491,7 @@ button.sk-row {
 }
 
 .sk-group-sub {
-  /* In line with the section title above it (Steve, Nov 24). */
+  /* In line with the section title above it (Nov 24). */
   margin: 16px 0 4px;
 }
 
@@ -547,7 +547,7 @@ button.sk-row {
 }
 
 /* What you type stays in the iPhone's font; a picker that shows a choice is in the athletic face
-   (Steve, Nov 16). */
+   (Nov 16). */
 select.sk-input {
   font-family: var(--font-board);
   font-weight: 600;
@@ -655,7 +655,7 @@ select.sk-input {
   flex: none;
 }
 
-/* ---- the sample season strip: one slim line under the title (Steve, Nov 17) ---------------- */
+/* ---- the sample season strip: one slim line under the title (Nov 17) ---------------- */
 
 .sk-sample {
   display: flex;
@@ -710,7 +710,7 @@ select.sk-input {
   max-width: 30rem;
   margin: 0 auto;
   padding: 4px;
-  /* Cream glass (Steve, Nov 16): a navy outline, a soft floating shadow, and the pill shape keep it
+  /* Cream glass (Nov 16): a navy outline, a soft floating shadow, and the pill shape keep it
      from reading as a fourth row of tool buttons (which are cream with a navy line too). */
   border: 1.5px solid var(--glass-edge);
   border-radius: var(--sk-radius-pill);
@@ -757,7 +757,7 @@ select.sk-input {
 }
 
 /* The tab you're on: a navy capsule behind it, its icon solid and gold, like Apple's own tab bars
-   (Steve's picks, Nov 13 and 16). */
+   (the picks, Nov 13 and 16). */
 .sk-tab[aria-selected='true'] {
   background-color: var(--tab-cap);
   box-shadow: inset 0 0 0 1px var(--tab-cap-edge);
@@ -855,7 +855,7 @@ select.sk-input {
   display: flex;
   align-items: center;
   gap: 8px;
-  /* The red ✕ on the 16-point margin, like the title on the left (Steve, Nov 26). */
+  /* The red ✕ on the 16-point margin, like the title on the left (Nov 26). */
   padding: 8px 16px;
   border-bottom: 1px solid var(--card-edge);
   border-radius: inherit;
@@ -1085,7 +1085,7 @@ select.sk-input {
   font-size: calc(17 * var(--u));
 }
 
-/* The team name and pennant are the iPhone's own menu: switch teams or Add Team… (Steve, Nov 26). */
+/* The team name and pennant are the iPhone's own menu: switch teams or Add Team… (Nov 26). */
 .tm-name-switch {
   position: relative;
   min-width: 0;
@@ -1107,7 +1107,7 @@ select.sk-input {
   transform: translateY(-3px);
 }
 
-/* A roster card (Steve, Nov 16): one sheet, edge to edge, a navy heading, ruled rows. */
+/* A roster card (Nov 16): one sheet, edge to edge, a navy heading, ruled rows. */
 .tm-sheet {
   margin: 0 calc(-1 * var(--gutter));
   background-color: var(--card);
@@ -1201,7 +1201,7 @@ select.sk-input {
 }
 
 .tm-sheet .tm-reserve {
-  /* The Text key's width, and the room the row keeps for it before its › (Steve, Nov 26). */
+  /* The Text key's width, and the room the row keeps for it before its › (Nov 26). */
   --tm-text-w: 64px;
   position: relative;
   border-bottom: 1px solid var(--card-edge);
@@ -1414,7 +1414,7 @@ select.sk-input {
   border-radius: 50%;
 }
 
-/* Edit Team's rhythm (Steve's merged spec): about 16 between fields, about 24 before a new section. */
+/* Edit Team's rhythm (the merged spec): about 16 between fields, about 24 before a new section. */
 .tm-edit .sh-body {
   gap: 16px;
 }
@@ -1571,7 +1571,7 @@ select.sk-input {
   gap: 6px;
 }
 
-/* Suggest Order and its style menu share a full row (Steve, Nov 24). */
+/* Suggest Order and its style menu share a full row (Nov 24). */
 .ng-suggest {
   grid-column: 1 / -1;
   display: grid;
@@ -1759,8 +1759,14 @@ select.sk-input {
   font-size: calc(20 * var(--u));
 }
 
+/* The word tag on a thin position (Only 1, None): a red-pen badge, so the meaning is in the word
+   as well as the color (Dec 6). */
 .dp-flag {
-  font-weight: 600;
+  padding: 1px 8px;
+  border: 1.5px solid var(--danger);
+  border-radius: var(--sk-radius-pill);
+  font-family: var(--font-board);
+  font-weight: 700;
   font-size: calc(14 * var(--u));
   color: var(--danger);
 }
@@ -1845,7 +1851,7 @@ select.sk-input {
   resize: vertical;
 }
 
-/* Send Feedback (Steve, Nov 25): Email It (the primary) and Copy side by side. */
+/* Send Feedback (Nov 25): Email It (the primary) and Copy side by side. */
 .fb-keys {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
@@ -1950,7 +1956,7 @@ a.ab-mail {
   margin-left: auto;
 }
 
-/* The preview's numbers are LED bulbs like every board's (Steve, Nov 16). */
+/* The preview's numbers are LED bulbs like every board's (Nov 16). */
 .tm-bug-runs-bulbs {
   height: 26px;
 }
@@ -2042,7 +2048,7 @@ a.ab-mail {
 
 /* Fonts (Master Spec, Nov 15): every button, tab, label, and title in the athletic face; the
    iPhone's own font stays only for paragraphs (Help, the notes under Settings rows, sheets'
-   explanations) and what you type. Steve's handwriting stays in the Book. */
+   explanations) and what you type. The handwriting stays in the Book. */
 .sk-key,
 .sk-seg,
 .sk-pill,
@@ -2053,7 +2059,7 @@ a.ab-mail {
   font-family: var(--font-board);
 }
 
-/* Shown values and short lines read at a glance are in the athletic face too (Steve, Nov 17): Settings
+/* Shown values and short lines read at a glance are in the athletic face too (Nov 17): Settings
    row values, Scout's team lines, and the player card's rows. Typed text and explanations stay the
    iPhone's font. */
 .sk-row-detail,
@@ -2072,7 +2078,7 @@ a.ab-mail {
 }
 
 
-/* ---- Unification (Steve, Nov 18) ---------------------------------------------------------
+/* ---- Unification (Nov 18) ---------------------------------------------------------
    On the tabs, paper surfaces run edge to edge with ruled edges instead of floating in rounded,
    bordered cards; lists are ruled rows; controls keep their 16-point margins. */
 .layout-phone .sk-panel .sk-card,
@@ -2184,7 +2190,7 @@ select.sk-input {
   text-underline-offset: 3px;
 }
 
-/* Parks & Fields (Steve, Nov 25): Directions opens Apple Maps; the name takes the room. */
+/* Parks & Fields (Nov 25): Directions opens Apple Maps; the name takes the room. */
 .pk-row > .sk-row-label {
   flex: 1 1 auto;
 }
@@ -2193,7 +2199,7 @@ a.pk-directions {
   text-decoration: none;
 }
 
-/* ---- Sideways layouts (Steve, Dec 5): use the width, spare the height ------------------------
+/* ---- Sideways layouts (Dec 5): use the width, spare the height ------------------------
    iPhone sideways (`layout-phone-wide`) and iPad sideways (`layout-wide`). */
 
 /* A compact title bar, the way Apple's apps shrink large titles: a small title, the sample season's

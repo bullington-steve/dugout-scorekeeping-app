@@ -20,7 +20,7 @@ import { PICTURE } from '../picture.ts';
 
 const TITLE = '"Alfa Slab One", Georgia, serif';
 const BOARD = '"Barlow Condensed", "Arial Narrow", sans-serif';
-const HAND = '"Steve Hand", "Kalam", cursive';
+const HAND = '"ScoreKept Hand", "Kalam", cursive';
 const BODY = '-apple-system, "Helvetica Neue", Helvetica, sans-serif';
 
 async function fontsReady(): Promise<void> {
@@ -109,7 +109,7 @@ export async function drawRecap(r: Recap, team: Team, when: string, scorer: stri
   ctx.fillText([when, r.park].filter(Boolean).join(' · '), W / 2, 162);
 
   // The two teams, ours in our colors.
-  // Our felt pennant on the night block (Steve, Nov 17): the primary felt, the secondary staff stripe,
+  // Our felt pennant on the night block (Nov 17): the primary felt, the secondary staff stripe,
   // jersey lettering outlined in the secondary, and the outline that always shows on the night.
   const flag = (x: number, y: number, w: number, h: number, abbr: string, colors: { primary: string; secondary: string }) => {
     const ours = badgeColors(colors.primary, colors.secondary);
@@ -123,7 +123,7 @@ export async function drawRecap(r: Recap, team: Team, when: string, scorer: stri
     ctx.fill();
     ctx.fillStyle = ours.ring;
     ctx.fillRect(x, y, stripe, h);
-    // The outline rule (Steve, Nov 17): the secondary when it reaches 3:1 on the navy night, else cream.
+    // The outline rule (Nov 17): the secondary when it reaches 3:1 on the navy night, else cream.
     ctx.strokeStyle = markOutline(colors.secondary, 'recap');
     ctx.lineWidth = 4;
     ctx.lineJoin = 'round';
@@ -143,7 +143,7 @@ export async function drawRecap(r: Recap, team: Team, when: string, scorer: stri
     ctx.fillStyle = ours.ink;
     ctx.fillText(abbr, cx, y + h / 2 + size * 0.35);
   };
-  // The two teams on the night's blocks, each with its pennant (Steve, Nov 17: opponents get their
+  // The two teams on the night's blocks, each with its pennant (Nov 17: opponents get their
   // colors too); an opponent never saved shows its short name instead.
   const block = (l: Recap['us'], y: number, mine: boolean) => {
     ctx.fillStyle = PICTURE.recapBlock;
@@ -260,7 +260,7 @@ export async function drawScorecard(r: Recap, game: SavedGame, team: Team, when:
   ['AB', 'R', 'H', 'RBI'].forEach((k, i) => ctx.fillText(k, x + 70 * (i + 0.5), gridTop));
   const pencil = PICTURE.bookPencil;
   const ends: [number, number][] = [];
-  // Names the way the Book writes them (Steve, Nov 17).
+  // Names the way the Book writes them (Nov 17).
   const labels = bookNames(new Map(team.players.map((p) => [p.id, p.name])), team.bookNames ?? 'first');
   page.rows.forEach((row, ri) => {
     const y = gridTop + 30 + ri * rowH;
@@ -338,7 +338,7 @@ export async function drawScorecard(r: Recap, game: SavedGame, team: Team, when:
   return c;
 }
 
-// ---- the player card (Steve, Nov 25) ----------------------------------------------------------
+// ---- the player card (Nov 25) ----------------------------------------------------------
 
 export interface CardPicture {
   name: string;

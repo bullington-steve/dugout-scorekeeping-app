@@ -1,5 +1,5 @@
 /*
- * The dugout simulator (Steve, Nov 15: "the top priority"). The hand scorer plays whole games using
+ * The dugout simulator (Nov 15: "the top priority"). The hand scorer plays whole games using
  * only plays the buttons can make (tappable mode), and this test scores each game in the real app by
  * tapping the screen: the pad's keys, Ball, Strike, and Foul, the runner menus on the bases, the "tap
  * which runner was out" banner, Lineups for subs, courtesy runners, Dugout Mode's quick buttons, and
@@ -291,7 +291,7 @@ for (const run of RUNS) {
       const s = replay(saved, { now });
       expect(s.score, `seed ${seed} game ${gi + 1}: score`).toEqual(sheet.score);
       expect(!!s.final, `seed ${seed} game ${gi + 1}: the game is over`).toBe(true);
-      // The book tapped into the app balances, half by half (Steve, Nov 23).
+      // The book tapped into the app balances, half by half (Nov 23).
       expect(bookBalance(saved), `seed ${seed} game ${gi + 1}: the book balances`).toEqual([]);
     }
     // Every batting stat, across the games tapped in, matches the hand scorer's sheet.

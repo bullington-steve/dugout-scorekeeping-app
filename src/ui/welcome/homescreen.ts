@@ -4,7 +4,7 @@
  * where it opens like an app and Safari can't clear it. Not shown on computers
  * or in the Home Screen app itself.
  *
- * Steve, Nov 25: one simple drawing per step, in ScoreKept's own lines (never
+ * Nov 25: one simple drawing per step, in ScoreKept's own lines (never
  * screenshots, which go stale with every Safari redesign), the button to tap
  * ringed in gold, and one short line under it. The steps follow the iPhone's
  * release, from Apple's iPhone guide: iOS 27 (the Page Menu button at the left
@@ -56,7 +56,7 @@ function firstDrawing(kind: Kind): SVGElement {
       S('rect', { class: 'hs-d-bar', x: 62, y: 236, width: 104, height: 40, rx: 20 }),
       S('path', { class: 'hs-d-ink', d: 'M76 248 h16 M76 256 h12 M76 264 h16' }),
       text(100, 260, 'scorekept…', 'hs-d-tiny'),
-      // Tabs: two overlapping squares in a circle, as on Steve's iPhone (Nov 25).
+      // Tabs: two overlapping squares in a circle, as on a real iPhone (Nov 25).
       S('circle', { class: 'hs-d-bar', cx: 186, cy: 256, r: 17 }),
       S('path', { class: 'hs-d-ink', d: 'M180 252 v-6 h10 v10 h-4 M178 252 h10 v10 h-10 z' }),
       ring(84, 256),
@@ -179,7 +179,7 @@ export function openHomeScreenGuide(then: () => void = () => undefined): void {
       'div',
       { class: 'hs-inner' },
       h('div', { class: 'hs-head' }, h('h1', { id: 'hs-title', class: 'sk-screen-title hs-title' }, 'Add ScoreKept to Your Home Screen'), close),
-      h('p', { class: 'hs-why' }, 'It opens like an app and keeps your season safe. Backups are available in the app. Deleting the Home Screen icon deletes all its data.'),
+      h('p', { class: 'hs-why' }, 'On your Home Screen, ScoreKept opens like an app, and Safari can’t clear your season. Deleting the icon later deletes everything in it, so save a backup first.'),
       h(
         'ol',
         { class: 'hs-steps' },

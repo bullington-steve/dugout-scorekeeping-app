@@ -93,7 +93,7 @@ export function contrastRatio(a: string, b: string): number {
 }
 
 /**
- * The team badge carries both team colors (Steve, Nov 16): filled with the
+ * The team badge carries both team colors (Nov 16): filled with the
  * primary, ringed in the secondary, text in whichever of white or navy reads
  * better on the fill. The app's own colors never stand in for a team color.
  */

@@ -16,11 +16,11 @@ export async function loadSample(app: App): Promise<void> {
   if (app.loadSample(sampleTeam(sample, Date.now()))) announce('Sample season loaded. The Diamond Dogs are in the fourth inning.');
 }
 
-// Hide lasts until the app is closed (Steve, Nov 17): kept in memory only, never saved.
+// Hide lasts until the app is closed (Nov 17): kept in memory only, never saved.
 let hiddenUntilClose = false;
 
 /**
- * The slim strip shown under each screen's title while the sample season is loaded (Steve, Nov 17):
+ * The slim strip shown under each screen's title while the sample season is loaded (Nov 17):
  * "Sample season · Clear", and Hide.
  */
 function sampleStrip(app: App, refresh: () => void): HTMLElement {
@@ -61,7 +61,7 @@ export function watchSampleStrip(app: App, screens: HTMLElement[]): () => void {
       existing?.remove();
       return;
     }
-    // Sideways (Steve, Dec 5): the strip rides in the compact title bar, between the title and the
+    // Sideways (Dec 5): the strip rides in the compact title bar, between the title and the
     // icons, so the screen starts higher; upright, it sits under the title.
     const title = head.querySelector<HTMLElement>(':scope > .sk-header-title');
     if (isSideways() && title) {

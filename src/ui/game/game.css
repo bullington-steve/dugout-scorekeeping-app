@@ -25,7 +25,7 @@
   container-type: inline-size;
   position: relative;
   overflow: hidden;
-  /* The painted-sign frame (Steve, Nov 16): green shows outside a cream stripe set in from the
+  /* The painted-sign frame (Nov 16): green shows outside a cream stripe set in from the
      edge. The stripe is an outline drawn over everything, so each divider meets it in a clean
      T-joint; square corners, no rivets. */
   padding: var(--sk-board-inset);
@@ -57,7 +57,7 @@
   text-transform: uppercase;
 }
 
-/* Batter banner (Master Spec §1; Steve's PSD layout, Nov 14): the spot badge, AT BAT in gold over
+/* Batter banner (Master Spec §1; the PSD layout, Nov 14): the spot badge, AT BAT in gold over
    the jersey number, then the name and position, with the stat lines lined up under the name and
    the round ♪ at the right edge. ON DECK is the banner's last row, arranged the same way. */
 .gm-card {
@@ -471,7 +471,7 @@
   gap: 4px;
 }
 
-/* B, S, O stacked beside the inning, like a broadcast score bug (Steve, Nov 13). */
+/* B, S, O stacked beside the inning, like a broadcast score bug (Nov 13). */
 .gm-count {
   display: flex;
   flex-direction: column;
@@ -555,7 +555,7 @@
 }
 
 /*
- * The diamond (Steve, Nov 14): smaller bases inside the board, second at the top, third and
+ * The diamond (Nov 14): smaller bases inside the board, second at the top, third and
  * first to the sides, home plate at the bottom, chalk lines between, and each runner's name
  * beside their base. Each base keeps a 44-point tap target.
  */
@@ -849,7 +849,7 @@
   min-height: 44px;
 }
 
-/* Ball, Strike, Foul (Steve's PSD, Nov 14): the word as big as the codes, in caps, with the OUT or
+/* Ball, Strike, Foul (the PSD, Nov 14): the word as big as the codes, in caps, with the OUT or
    WALK tag under it. The tag's space is always kept, so nothing moves when it appears. */
 .gm-key.gm-pitch {
   flex-direction: column;
@@ -1166,7 +1166,7 @@
 }
 
 .fd-type[aria-pressed='true'] {
-  /* A switch: navy by day, cream by night, never gold (Steve, Nov 17). */
+  /* A switch: navy by day, cream by night, never gold (Nov 17). */
   background-color: var(--seg-on-bg);
   color: var(--seg-on-ink);
   border-color: var(--seg-on-bg);
@@ -1446,7 +1446,7 @@
 }
 
 /* Organ, sound, and Settings, together at the right of the header: a matched set of
-   round keys, a little apart (Steve, Nov 12). */
+   round keys, a little apart (Nov 12). */
 .gm-head-keys {
   display: flex;
   flex: none;
@@ -1552,12 +1552,12 @@
 }
 
 /* iPhone upright: the board runs edge to edge, the way a broadcast bug fills the bottom of the
-   screen (Steve, Nov 13); the painted frame runs all the way around, inset (Nov 16). */
+   screen (Nov 13); the painted frame runs all the way around, inset (Nov 16). */
 .layout-phone .gm-board {
   margin-inline: calc(-1 * var(--gutter));
 }
 
-/* ---- the button system on the pad (Steve, Nov 15) ------------------------------------------
+/* ---- the button system on the pad (Nov 15) ------------------------------------------
  * Four roles (app.css has the details): reaching base is solid dugout green; outs are cream paper
  * with one red-pen border and red-ink words, like the Book's red-pen circles; Ball, Strike, and
  * Foul are cream with a thin navy border; Undo, Lineups, and Defense are tools, cream with a thin
@@ -1608,7 +1608,7 @@
   background-color: var(--sk-green-deep);
   color: var(--fb-label);
   font-family: var(--font-board);
-  /* One size whether the play sits still or slides (Steve, Nov 15: the sliding size, which iOS had
+  /* One size whether the play sits still or slides (Nov 15: the sliding size, which iOS had
      been enlarging on its own; text-size-adjust stops that, so both read the same). */
   font-size: min(calc(19 * var(--u)), 5.2cqi);
   -webkit-text-size-adjust: none;
@@ -1655,7 +1655,7 @@
 
 /* Sliding: soft edges, and a wait at each end (--last-hold percent of the loop). The left fade sits
    in a 6-point buffer after the badge, so the first letter is never faded or clipped at rest
-   (Steve, Nov 24: "Tasha" showed as "asha"); the text starts where it does when it sits still. */
+   (Nov 24: "Tasha" showed as "asha"); the text starts where it does when it sits still. */
 .gm-last-track.gm-last-scroll {
   margin-left: -6px;
   mask-image: linear-gradient(to right, transparent, var(--mask-solid) 6px, var(--mask-solid) calc(100% - 10px), transparent);
@@ -2042,7 +2042,7 @@ html.gm-tight .gm-last {
   color: var(--role-red-ink);
 }
 
-/* Dimmed: the same key, faded per role (app.css, Steve, Nov 24); no dashed outlines. */
+/* Dimmed: the same key, faded per role (app.css, Nov 24); no dashed outlines. */
 
 @media (prefers-contrast: more) {
   .gm-menu-key {
@@ -2158,7 +2158,7 @@ html.gm-tight .gm-last {
   }
 }
 
-/* iPhone sideways (Steve, Dec 5): the scoring keys grow to fill the height beside the board, and Undo,
+/* iPhone sideways (Dec 5): the scoring keys grow to fill the height beside the board, and Undo,
    Lineups, and Defense close the left column, with no empty band under either. The iPad keeps its
    natural sizes (stretched keys there ran 150 points tall). */
 .layout-phone-wide .gm-screen:has(> .gm-live:not([hidden])) {

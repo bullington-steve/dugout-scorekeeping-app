@@ -296,7 +296,7 @@ export function resetCard(game: GameRecord): DefenseInning[] {
 }
 
 /**
- * Steve's dugout whiteboard: innings 1 and 5, 2 and 6, 3 and 7 share a
+ * The dugout whiteboard: innings 1 and 5, 2 and 6, 3 and 7 share a
  * column; 4 stands alone. Extra innings (8, 9…) continue after 4.
  */
 export function whiteboardColumns(n: number): number[][] {

@@ -56,7 +56,7 @@ export function mountApp(root: HTMLElement, app: App): void {
     team: teamScreen.el,
   };
 
-  // The sample season's strip sits under each title but Game's (Steve, Nov 17).
+  // The sample season's strip sits under each title but Game's (Nov 17).
   const sample = watchSampleStrip(app, [book.el, stats.el, scout.el, teamScreen.el]);
   const nudge = backupNudge(app);
   const main = h('main', { class: 'sk-main' }, nudge.el);
@@ -151,7 +151,7 @@ function renderBanner(banner: HTMLElement, app: App): void {
   if (app.saveProblem) {
     text =
       app.saveProblem.error === 'full'
-        ? 'This iPhone is out of space for ScoreKept, so your last change wasn’t saved. Save a backup now.'
+        ? 'This iPhone is out of space, so your last change wasn’t saved. Save a backup now, then free up space in Settings, General, iPhone Storage.'
         : app.saveProblem.error === 'readonly'
           ? 'Your saved data is from a newer ScoreKept, so this one won’t change it. Close the app fully and reopen it to update.'
           : 'Your last change couldn’t be saved. Save a backup now to keep your season.';

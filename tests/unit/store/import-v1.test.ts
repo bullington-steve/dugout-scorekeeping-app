@@ -104,7 +104,7 @@ describe('importing a first-version backup', () => {
 });
 
 /*
- * Steve's real backup never goes in the repo (it's public). To check it,
+ * a real backup never goes in the repo (it's public). To check it,
  * point SCOREKEPT_PRIVATE_BACKUP at the file; CI skips this.
  */
 const privatePath = process.env.SCOREKEPT_PRIVATE_BACKUP;
@@ -122,7 +122,7 @@ describe.runIf(!!privatePath && existsSync(privatePath))('a real first-version b
 });
 
 describe('a real first-version backup (Oct 28, 2026, names replaced)', () => {
-  // Steve's own file, sent Nov 15: one fall game, 13–23 to MGN, over by the run rule after the
+  // the own file, sent Nov 15: one fall game, 13–23 to MGN, over by the run rule after the
   // top of the 5th. The names are swapped for Player A, B, C; every play is as he scored it.
   const file = JSON.parse(readFileSync(new URL('../../fixtures/v1-backup-real-game.json', import.meta.url), 'utf8')) as Record<string, unknown>;
   it('imports every play, with the score, the line, and the box he kept', () => {
@@ -149,7 +149,7 @@ describe('a real first-version backup (Oct 28, 2026, names replaced)', () => {
     expect(data.teams[0]!.seasons.map((x) => x.name)).toEqual(['Fall 2026']);
   });
 
-  // Steve sent the same file again Nov 23 ("do whatever you need test-wise with it"): checked
+  // The same file came again Nov 23 ("do whatever you need test-wise with it"): checked
   // against the real names on Nov 23, it differs from this copy only in names, the park, jersey
   // numbers, and walk-up songs, so every play here is his.
   it('balances like a proved paper book, and comes back the same from a new backup (Nov 23)', () => {
@@ -163,7 +163,7 @@ describe('a real first-version backup (Oct 28, 2026, names replaced)', () => {
   });
 });
 
-describe('first-version ball spots (Steve, Nov 16: every hit drew in foul ground)', () => {
+describe('first-version ball spots (Nov 16: every hit drew in foul ground)', () => {
   const real = JSON.parse(readFileSync('tests/fixtures/v1-backup-real-game.json', 'utf8'));
   const spots = (data: ReturnType<typeof importV1>['data']) =>
     data.teams.flatMap((t) => t.games.flatMap((g) => g.events.filter((e) => e.t === 'pa' && e.loc).map((e) => e as Extract<typeof e, { t: 'pa' }>)));

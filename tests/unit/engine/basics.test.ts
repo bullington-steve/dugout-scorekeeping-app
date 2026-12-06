@@ -175,7 +175,7 @@ describe('Book codes', () => {
   });
 });
 
-describe('play-by-play words stay short (Steve, Nov 16)', () => {
+describe('play-by-play words stay short (Nov 16)', () => {
   const words = (events: Parameters<typeof game>[1]) => {
     const s = replay(game({}, events));
     return describePlay(s.plays[s.plays.length - 1]!, (k) => k);

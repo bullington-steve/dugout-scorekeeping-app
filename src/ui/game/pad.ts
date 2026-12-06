@@ -54,10 +54,10 @@ const OUTS: KeyDef[] = [
 ];
 
 /**
- * The slim pitch row (Steve's Option B, Nov 13): Ball, Strike, Foul. No small words: the board's
+ * The slim pitch row (the Option B, Nov 13): Ball, Strike, Foul. No small words: the board's
  * B, S, O lamps say the count. A key takes on the color of what it would do: Ball turns green when
  * it's ball four, and Strike and Foul turn red when they'd make the out. Strike always works: at
- * the strikeout count it records a swinging strikeout (Steve: under 2 strikes = out, a dimmed
+ * the strikeout count it records a swinging strikeout (under 2 strikes = out, a dimmed
  * Strike after one strike looked broken); the backwards K is there for a called one.
  */
 const PITCHES: { p: PitchEvent['pitch']; word: 'ball' | 'strike' | 'foul'; label: string }[] = [
@@ -106,7 +106,7 @@ export class Pad {
       'div',
       { class: 'gm-row gm-count-row', role: 'group', 'aria-label': 'Count' },
       ...PITCHES.map((p) => {
-        // A tag in words when the pitch ends the at-bat, so the meaning never rests on color alone (Steve, Nov 13).
+        // A tag in words when the pitch ends the at-bat, so the meaning never rests on color alone (Nov 13).
         const tag = h('span', { class: 'gm-pitch-tag', 'aria-hidden': 'true' });
         const b = h('button', { type: 'button', class: 'sk-key gm-key gm-pitch', 'aria-label': p.label }, h('span', { class: 'gm-code' }, p.label), tag);
         this.pitchTags.set(p.word, tag);
@@ -126,7 +126,7 @@ export class Pad {
       'div',
       { class: 'gm-scoring' },
       this.countRow,
-      // The section names stay for VoiceOver; on screen, green and red say it (Steve, Nov 13).
+      // The section names stay for VoiceOver; on screen, green and red say it (Nov 13).
       h('h3', { id: 'gm-reaches-label', class: 'sk-visually-hidden' }, 'Batter Reaches'),
       this.reaches,
       h('h3', { id: 'gm-outs-label', class: 'sk-visually-hidden' }, 'Batter Out'),
@@ -161,7 +161,7 @@ export class Pad {
     this.final.hidden = v.mode !== 'final';
     setText(this.finalHeadline, finalHeadline);
     this.countRow.hidden = !v.countOn;
-    // BB stays on the pad either way: with the count on it's the intentional walk (Steve, Nov 13).
+    // BB stays on the pad either way: with the count on it's the intentional walk (Nov 13).
     this.reaches.classList.add('gm-seven');
     for (const [p, b] of this.pitchKeys) {
       const word = v.pitchWords[p];
@@ -178,7 +178,7 @@ export class Pad {
       tag.classList.toggle('gm-tag-on', walk || out);
     }
     for (const [r, b] of this.keys) setDimmed(b, v.dimmed[r]);
-    // Fixed slots (Steve, Nov 14): every key keeps its place. A play that can't happen right now
+    // Fixed slots (Nov 14): every key keeps its place. A play that can't happen right now
     // (Infield Fly, Sac Fly, Double Play, Triple Play, HR Out) is the same key, dimmed at 40%, and
     // VoiceOver hears why (button system, Nov 15: no dashed outlines, nothing hidden).
     const hr = this.keys.get('HR')!;

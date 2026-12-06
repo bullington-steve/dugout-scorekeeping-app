@@ -157,7 +157,7 @@ let betweenIndex = 0;
 /** Games whose stretch has played (by itself or the Stretch button): never twice. */
 const stretched = new Set<string>();
 
-/** The Stretch button (Steve, Nov 16): a time-limited game can end before the stretch inning. */
+/** The Stretch button (Nov 16): a time-limited game can end before the stretch inning. */
 export function playStretch(app: App): void {
   if (app.game) stretched.add(app.game.id);
   void playTune(app, STRETCH_TUNE);

@@ -1,4 +1,4 @@
-/* Add to Calendar (Steve, Nov 24): a standard calendar file the iPhone's Calendar opens. */
+/* Add to Calendar (Nov 24): a standard calendar file the iPhone's Calendar opens. */
 import { describe, expect, it } from 'vitest';
 import { calendarFile, gameTitle } from '../../src/share/calendar.ts';
 import type { ScheduledGame } from '../../src/store/model.ts';

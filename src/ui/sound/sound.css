@@ -216,13 +216,13 @@
   display: none;
 }
 
-/* ---- The Organ (Steve, Nov 16): ScoreKept's own player ------------------------------------
+/* ---- The Organ (Nov 16): ScoreKept's own player ------------------------------------
    Full screen with only the red ✕, floating at the top right; the player fills the space down to
    the Stretch button. Board-green body with the boards' painted frame; amber board-style screen. */
 
 .cw-sheet .sh-head {
   position: absolute;
-  /* Inside the frame's top-right corner (Steve, Nov 16), fully on screen, in the band above the
+  /* Inside the frame's top-right corner (Nov 16), fully on screen, in the band above the
      screen: the frame sits 4 inside the safe area, its stripe is 3, and the ✕ 8 to 10 inside that. */
   top: calc(var(--safe-top) + 4px + 3px + 8px);
   right: calc(env(safe-area-inset-right, 0px) + 4px + 3px + 10px);
@@ -246,7 +246,7 @@
 }
 
 /* The whole screen is the Organ's green body, edge to edge and under the Home indicator, with no
-   cream page around it (Steve, Nov 16). */
+   cream page around it (Nov 16). */
 .cw-sheet.sh-full {
   max-width: none;
   padding: 0;
@@ -270,7 +270,7 @@ html.organ-open body::before {
 }
 
 /* The painted frame follows the display: all four corners rounded alike, like the iPhone's screen
-   corners (Steve, Nov 16: top to match the bottom). */
+   corners (Nov 16: top to match the bottom). */
 .cw-frame {
   display: grid;
   grid-template-rows: 44px minmax(0, 1fr) auto;
@@ -284,7 +284,7 @@ html.organ-open body::before {
 
 .cw-player {
   /* The screen is exactly its header and eight compact rows; the wheel keeps its full size and
-     sits centered in what's left (Steve, Nov 16: the wheel never gives way). */
+     sits centered in what's left (Nov 16: the wheel never gives way). */
   display: grid;
   grid-row: 2;
   grid-template-rows: auto minmax(0, 1fr);
@@ -378,7 +378,7 @@ html.organ-open body::before {
   justify-content: space-between;
   gap: 8px;
   box-sizing: border-box;
-  /* Compact rows (Steve, Nov 16): they're picked with the wheel, never tapped, so they don't need
+  /* Compact rows (Nov 16): they're picked with the wheel, never tapped, so they don't need
      44 points. The screen is exactly as tall as its rows, so there's no strip under the last. */
   height: var(--cw-row, 31px);
   padding: 0 10px;
@@ -496,7 +496,7 @@ html.organ-open body::before {
   position: relative;
   justify-self: center;
   align-self: center;
-  /* Its full size, as before the eight-row change (Steve, Nov 16): it never shrinks for the rows. */
+  /* Its full size, as before the eight-row change (Nov 16): it never shrinks for the rows. */
   width: min(100%, 300px, 38dvh);
   min-width: 220px;
   aspect-ratio: 1;
@@ -547,7 +547,7 @@ html.organ-open body::before {
   transform: translateX(-50%);
 }
 
-/* The wheel presses like the button system (Steve, Nov 16): a key's mark drops 2 points, and the
+/* The wheel presses like the button system (Nov 16): a key's mark drops 2 points, and the
    gold center drops 2 points into its lip. Reduce Motion: no movement, a darker color. */
 .cw-key:active > *,
 .cw-key.cw-menu:active {
@@ -599,7 +599,7 @@ html.organ-open body::before {
   stroke-width: 2;
 }
 
-/* The Stretch button, a cream tool inside the body under the wheel (Steve, Nov 16). */
+/* The Stretch button, a cream tool inside the body under the wheel (Nov 16). */
 .cw-stretch {
   grid-row: 3;
   justify-self: center;

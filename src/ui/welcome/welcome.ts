@@ -47,7 +47,7 @@ function closeLayer(el: HTMLElement): void {
   if (!document.querySelector('.wl-layer, .sh-layer')) document.documentElement.classList.remove('sheet-open');
 }
 
-/** The app's own Home Screen icon, the Board Green diamond (Steve, Nov 25: it replaces the old book mark). */
+/** The app's own Home Screen icon, the Board Green diamond (Nov 25: it replaces the old book mark). */
 function appIcon(): HTMLElement {
   return h('img', { class: 'wl-icon', src: `${import.meta.env.BASE_URL}icons/icon-192.png`, alt: '', width: '104', height: '104', 'aria-hidden': 'true' });
 }
@@ -57,12 +57,12 @@ function appIcon(): HTMLElement {
 /**
  * PLAY BALL!: a tap (so iOS will play sound), the bat and the crowd, the runner rounding a little
  * scoreboard's bases, then the welcome. With Reduce Motion the same screen stands still, and the
- * tap plays the bat crack and goes straight to the welcome (Steve, Nov 25).
+ * tap plays the bat crack and goes straight to the welcome (Nov 25).
  */
 export function playIntro(app: App, then: () => void): void {
   const still = reduceMotion();
   const sounds = prepareIntroSounds();
-  // A little board in the painted-sign frame: the real bases, and R and H in bulbs (Steve, Nov 25).
+  // A little board in the painted-sign frame: the real bases, and R and H in bulbs (Nov 25).
   const base = (name: string) => h('span', { class: `gm-base wl-base wl-base-${name}`, 'aria-hidden': 'true' }, drawBase());
   const bases = { first: base('first'), second: base('second'), third: base('third'), home: base('home') };
   const runs = new BulbText('0', 'wl-bulbs');
@@ -126,11 +126,11 @@ export function playIntro(app: App, then: () => void): void {
 // ---- welcome ---------------------------------------------------------------------------------
 
 export function openWelcome(app: App, opts: { again?: boolean } = {}): void {
-  // One plain line instead of pills that looked tappable (Steve, Nov 25).
+  // One plain line instead of pills that looked tappable (Nov 25).
   const features = 'Live Scoring · The Book · Season Stats · Spray Charts · Walk-Up Songs · Defense Card';
   const setUp = h('button', { type: 'button', class: 'sk-key sk-primary wl-big' }, 'Set Up My Team');
   const look = h('button', { type: 'button', class: 'sk-key wl-big', hidden: !app.isEmpty }, 'Look Around with Sample Data First');
-  // Tool buttons, not underlined links (Steve, Nov 25).
+  // Tool buttons, not underlined links (Nov 25).
   const restore = h('button', { type: 'button', class: 'sk-key wl-big' }, 'Restore from Backup');
   const later = h('button', { type: 'button', class: 'sk-key wl-big', hidden: !opts.again }, 'Close');
   const note = h('p', { class: 'wl-note' }, 'Setup takes about a minute, or do it later. Change anything anytime in Settings ', h('span', { class: 'wl-gear', role: 'img', 'aria-label': 'Settings' }, icon('gear', 18)), '.');

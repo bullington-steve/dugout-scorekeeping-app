@@ -1,5 +1,5 @@
 /*
- * The team's marks (Steve, Nov 17), from real ballpark gear, both colors as real parts of the design:
+ * The team's marks (Nov 17), from real ballpark gear, both colors as real parts of the design:
  * - the felt pennant, for big places (the Team header, Edit Team's preview, the recap picture): the
  *   primary felt, a secondary stripe down the staff edge, and the short name as jersey lettering
  *   (white or navy, whichever reads better, outlined in the secondary when it's big enough);
@@ -13,7 +13,7 @@ import { badgeColors, contrastRatio, teamColor } from './palette.ts';
 
 const FONT = "'Barlow Condensed', 'Arial Narrow', sans-serif";
 /**
- * The backgrounds a mark sits on (Steve, Nov 17), each a set of colors it must stand out against:
+ * The backgrounds a mark sits on (Nov 17), each a set of colors it must stand out against:
  * the page and its cards by day and by night, the green board (Edit Team's preview), and the recap
  * picture's navy night.
  */
@@ -29,7 +29,7 @@ const CREAM = '#f3efe4';
 const NAVY = '#1b2a4a';
 
 /**
- * Every pennant and patch has a 1.5-point outline (Steve, Nov 17): the team's secondary color when it
+ * Every pennant and patch has a 1.5-point outline (Nov 17): the team's secondary color when it
  * reaches 3:1 against the background, otherwise cream on a dark background and navy on a light one.
  */
 export function markOutline(secondary: string, ground: MarkGround): string {

@@ -1,5 +1,5 @@
 /*
- * Directions (Steve, Nov 25): a park's name as an Apple Maps link. On iPhone it opens the Maps app
+ * Directions (Nov 25): a park's name as an Apple Maps link. On iPhone it opens the Maps app
  * (or the maps app the person picked as default, where iOS allows one) with directions from where
  * they are. Nothing is sent anywhere until they tap it, and then only the park's name.
  */

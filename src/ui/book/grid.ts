@@ -1,7 +1,7 @@
 /*
  * The scorebook grid (SPEC §6): a box per at-bat, # and Batter pinned while
  * the innings scroll sideways. Each box: a small diamond with the path the
- * batter ran in pencil, the play code in Steve's hand, a thin line toward
+ * batter ran in pencil, the play code in the scorer’s hand, a thin line toward
  * where the ball went, outs circled in red pen, runs in yellow highlighter
  * with a small solid pencil diamond (so a run never depends on color).
  */
@@ -19,12 +19,12 @@ export interface GridHandlers {
 }
 
 // Each box is drawn in units: the box's shorter side is 60 units (72 points at Normal, 1.2 points a
-// unit), and the long side gets the extra room (Steve, Nov 20: the boxes were width-limited, so the
+// unit), and the long side gets the extra room (Nov 20: the boxes were width-limited, so the
 // columns widened and the marks grew with them). The diamond sits in the middle; the pitch marks, RBI
 // tallies, and the out circle keep to the corners, at least 4 points from the column lines. Written
-// marks never go under 12 points, whatever the zoom (Page, Normal, Close-up; Steve, Nov 21).
+// marks never go under 12 points, whatever the zoom (Page, Normal, Close-up; Nov 21).
 
-/** Fit one of Steve's strokes into a box: `flip` mirrors it left to right, `turn` tilts it (degrees). */
+/** Fit one of the hand-drawn strokes into a box: `flip` mirrors it left to right, `turn` tilts it (degrees). */
 function hand(m: HandMark, x: number, y: number, w: number, h: number, cls: string, flip = false, turn = 0): SVGElement {
   const sx = w / m.w;
   const sy = h / m.h;
@@ -33,7 +33,7 @@ function hand(m: HandMark, x: number, y: number, w: number, h: number, cls: stri
 }
 
 /**
- * A small random source seeded from the play itself (Steve, Nov 23), so a written mark's wobble is
+ * A small random source seeded from the play itself (Nov 23), so a written mark's wobble is
  * the same on every redraw and in shared pictures.
  */
 function seeded(key: string): () => number {
@@ -51,9 +51,9 @@ function seeded(key: string): () => number {
 /**
  * The box art for one at-bat, `width` × `height` points (its column's width and its row's height).
  * What a scorebook prints stays clean (the faint diamond, the pitch boxes); what the scorer writes is
- * in Steve's hand (Steve, Nov 23): the out loop, the runner's path, the highlighter, the run mark,
+ * in the scorer’s hand (Nov 23): the out loop, the runner's path, the highlighter, the run mark,
  * RBI strokes, and the inning-end slash. No leadoff x: the inning-end slash already shows where
- * each inning starts (Steve, Nov 23).
+ * each inning starts (Nov 23).
  */
 export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
   const u = Math.min(width, height) / 60;
@@ -69,7 +69,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
   const wob = (n: number) => (rand() * 2 - 1) * n;
   // Text in points never under 12: a size in units for a base size, raised when the box is small.
   const text = (base: number) => Math.max(base, 12 / u);
-  // One pen (Steve, Nov 23): everything written shares the weight of the handwritten play code, about
+  // One pen (Nov 23): everything written shares the weight of the handwritten play code, about
   // 8% of the code's size, so nothing written is heavier than the writing.
   const pen = (text(16) * 0.08).toFixed(2);
   // A 38-unit diamond (about 46 points at Normal), printed faintly in every box.
@@ -95,7 +95,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
   }
   parts.push(svg('path', { d: diamond, class: 'bk-diamond' }));
   // The bases the batter ran, traced along each base path with the same pen that writes the play
-  // (Steve, Nov 23: pen weight, not marker): one stroke per path, slightly bowed and a little short
+  // (Nov 23: pen weight, not marker): one stroke per path, slightly bowed and a little short
   // or long at the ends, the way a hand traces a line.
   const leg = (a: { x: number; y: number }, c: { x: number; y: number }) => {
     const dx = c.x - a.x;
@@ -103,7 +103,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
     const len = Math.hypot(dx, dy) || 1;
     const nx = -dy / len;
     const ny = dx / len;
-    // Registered on the printed base path (Steve, Nov 23): the hand's wobble stays within about a point.
+    // Registered on the printed base path (Nov 23): the hand's wobble stays within about a point.
     const bow = wob(0.6);
     const x1 = a.x + wob(0.25);
     const y1 = a.y + wob(0.25);
@@ -125,7 +125,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
     for (let k = 0; k < legs; k++) leg(PATH[k]!, PATH[k + 1]!);
   }
   // Where a path crosses the highlighter, a thin edge of the page's own color runs under it, so the
-  // stroke keeps 3:1 on the yellow (Steve, Nov 24; transparent by day, when pencil already passes).
+  // stroke keeps 3:1 on the yellow (Nov 24; transparent by day, when pencil already passes).
   // Named from the play, so the same play draws the same every time (and stays unique on the page).
   const clipId = `bk-hl-${b.play}-${b.inning}-${b.batter.replace(/[^\w-]/g, '')}`;
   if (runShape) {
@@ -154,7 +154,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
     if (dx > 0) len = Math.min(len, (cx - edge - 2) / dx);
     const ex = HOME.x + (to.x / d) * len;
     const ey = HOME.y - (to.y / d) * len;
-    // The ball's line gets the same edge where it crosses the highlighter (Steve, Nov 24).
+    // The ball's line gets the same edge where it crosses the highlighter (Nov 24).
     if (runShape) parts.push(svg('line', { x1: HOME.x, y1: HOME.y, x2: ex, y2: ey, class: 'bk-halo', 'stroke-width': 3, 'clip-path': `url(#${clipId})` }));
     parts.push(svg('line', { x1: HOME.x, y1: HOME.y, x2: ex, y2: ey, class: 'bk-ball' }), svg('circle', { cx: ex, cy: ey, r: 1.6, class: 'bk-ball-end' }));
   }
@@ -165,7 +165,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
   parts.push(code);
   const noteSize = text(12);
   if (b.ip) {
-    // ITP, not IP: a baseball scorer reads IP as an illegal pitch (Steve, Nov 23).
+    // ITP, not IP: a baseball scorer reads IP as an illegal pitch (Nov 23).
     const ip = svg('text', { x: edge, y: top + noteSize - 1, 'font-size': noteSize, class: 'bk-note' });
     ip.textContent = 'ITP';
     parts.push(ip);
@@ -177,7 +177,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
       parts.push(svg('line', { x1: (x + wob(0.4)).toFixed(2), y1: (top + 2.6).toFixed(2), x2: (x - 0.8 + wob(0.5)).toFixed(2), y2: (top + 9.6).toFixed(2), class: 'bk-rbi-tally', 'stroke-width': pen }));
     }
   }
-  // The pitches: small printed boxes along the top, each marked by hand (Steve, Nov 23): a dot for
+  // The pitches: small printed boxes along the top, each marked by hand (Nov 23): a dot for
   // a ball, a slash for a strike, a dash for a foul.
   if (b.pitches?.length) {
     const marks = b.pitches.slice(0, 8);
@@ -194,14 +194,14 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
       else parts.push(hand(HAND.slash, x + d * 0.2, y + d * 0.12, d * 0.6, d * 0.76, 'bk-pitch bk-pitch-strike', false, wob(5)));
     });
   }
-  // End of the half-inning (Steve's sketch, Nov 12, and his note, Nov 13): his slash across the
+  // End of the half-inning (sketch, Nov 12, and note, Nov 13): a slash across the
   // box's bottom-right corner, reaching into the box below and the box to the right.
   if (b.halfEnd) {
     const bow = wob(0.8);
     parts.push(svg('path', { d: `M${(vw - 9).toFixed(2)} ${(bottom + 9).toFixed(2)} Q${(vw + bow).toFixed(2)} ${(bottom + bow).toFixed(2)} ${(vw + 9).toFixed(2)} ${(bottom - 9).toFixed(2)}`, class: 'bk-half-end', 'stroke-width': pen }));
   }
   if (b.out !== null) {
-    // The out number inside Steve's own O, looped around it in red pen, a little uneven.
+    // The out number inside a hand-drawn O, looped around it in red pen, a little uneven.
     const size = text(12);
     const r = Math.max(7.5, size * 0.62);
     const lw = r * 2 * (1.02 + rand() * 0.06);
@@ -223,7 +223,7 @@ export function boxPicture(b: BookBox, width = 72, height = 72): SVGSVGElement {
 }
 
 /**
- * The red-pen loop around an out number (Steve, Nov 23): drawn the way a hand circles a number, one
+ * The red-pen loop around an out number (Nov 23): drawn the way a hand circles a number, one
  * stroke a little uneven in its roundness that starts and ends near the top and doesn't quite meet
  * or overlaps a touch, at the pen's weight.
  */
@@ -352,7 +352,7 @@ export function drawGrid(page: BookPage, name: (key: string) => string, number: 
 }
 
 /**
- * A small, fixed lean for a hand-written name (Steve, Nov 22): about ±1° of tilt and ±1 point of
+ * A small, fixed lean for a hand-written name (Nov 22): about ±1° of tilt and ±1 point of
  * baseline, worked out from the name itself so it's the same every time.
  */
 function handLean(el: HTMLElement, label: string): void {

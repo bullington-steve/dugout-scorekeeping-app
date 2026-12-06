@@ -53,7 +53,7 @@ export interface PlanOptions {
 }
 
 /**
- * The stretch inning (Steve, Nov 16): two before the last scheduled one, so the
+ * The stretch inning (Nov 16): two before the last scheduled one, so the
  * 7th of nine, the 5th of seven, the 4th of six. Never before the 1st.
  */
 export function stretchInning(innings: number): number {
@@ -62,7 +62,7 @@ export function stretchInning(innings: number): number {
 
 /** The tune for the stretch: Take Me Out, the chorus with its lead-in. */
 export const STRETCH_TUNE = 'take-me-out';
-/** The tune for an HR Out, in place of the home run cue (Steve, Nov 16). */
+/** The tune for an HR Out, in place of the home run cue (Nov 16). */
 export const HR_OUT_TUNE = 'over-the-fence';
 
 /** What to play after one new event: prev is the state before it, next after. */
@@ -83,7 +83,7 @@ export function planFor(d: AppData, game: SavedGame, ev: GameEvent, prev: GameSt
   };
   const rules = game.setup.rules.count;
 
-  // The umpire speaks only when an at-bat ends (walk, strikeout). Steve, Nov 14: no sounds between
+  // The umpire speaks only when an at-bat ends (walk, strikeout). Nov 14: no sounds between
   // pitches for balls, strikes, and fouls; that's too much.
   if (a.umpire && game.setup.count) {
     const play = next.plays[next.plays.length - 1];
@@ -95,7 +95,7 @@ export function planFor(d: AppData, game: SavedGame, ev: GameEvent, prev: GameSt
 
   const play = next.plays.find((p) => p.i === game.events.length - 1);
   const result = play?.result;
-  // A ball, strike, or foul that doesn't end the at-bat makes no sound at all (Steve, Nov 14 and 15:
+  // A ball, strike, or foul that doesn't end the at-bat makes no sound at all (Nov 14 and 15:
   // "remove sounds for each ball & strike"). Before, each pitch replayed the batter's walk-up.
   if (ev.t === 'pitch' && !result && !next.final) return items;
   // The walk-up plays when a new batter comes up, never again for the same one (a runner moving,

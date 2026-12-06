@@ -1,6 +1,6 @@
 /*
  * The Book tab (SPEC §6): the hand-hung board, the scorebook page for either
- * team in Steve's handwriting, the play-by-play, and the scorekeeper's
+ * team in handwriting, the play-by-play, and the scorekeeper's
  * footer (signature, Complete Book). Draws only while showing.
  */
 import { settingsKey } from '../settings.ts';
@@ -44,7 +44,7 @@ export async function pickInk(app: App): Promise<void> {
   app.commit((d) => (d.prefs.bookInk = pick));
 }
 
-/** "Oct 17 vs Horsetooth Hackers · W 12–7", for the game menu: no weekday, so each fits one line (Steve, Nov 16). */
+/** "Oct 17 vs Horsetooth Hackers · W 12–7", for the game menu: no weekday, so each fits one line (Nov 16). */
 export function gameLabel(g: SavedGame): string {
   const s = stateOf(g);
   const us = s.score[g.setup.us];
@@ -57,7 +57,7 @@ export function gameLabel(g: SavedGame): string {
 
 /**
  * The Batter column is as wide as the longest Book name at full size, never more than its cap (a
- * quarter of the width, Steve, Nov 20) and never under 60 points: the rest goes to the innings.
+ * quarter of the width, Nov 20) and never under 60 points: the rest goes to the innings.
  */
 function sizeBatterColumn(root: HTMLElement): void {
   const grid = root.querySelector<HTMLElement>('.bk-grid');
@@ -82,7 +82,7 @@ function sizeBatterColumn(root: HTMLElement): void {
 }
 
 /**
- * The inning columns share the width left beside the names (Steve, Nov 20): as many whole columns
+ * The inning columns share the width left beside the names (Nov 20): as many whole columns
  * as fit at 72 points or more, widened to fill it exactly, so an inning never shows as a sliver.
  * A column made by batting around is the same full width. Then each box is redrawn to its width.
  */
@@ -115,7 +115,7 @@ function sizeColumns(root: HTMLElement, zoom: BookZoom): void {
 }
 
 /**
- * Names and the lines under them (Steve, Nov 22): a name's size comes from how many letters it has,
+ * Names and the lines under them (Nov 22): a name's size comes from how many letters it has,
  * so names of one length always match (3–4 letters 28 points, 5 letters 26, 6 letters 24, 7 or more
  * 22), shrinking only when it doesn't fit the column (never under 12). The move line shrinks to fit,
  * never under 12; when it still won't fit, it wraps to a second line (never cut off, never a wider
@@ -205,7 +205,7 @@ function showCurrentInning(wrap: HTMLElement): void {
   wrap.scrollLeft = Math.max(0, need <= 0 ? 0 : Math.ceil(Math.min(...(fit.length ? fit : [nowLeft - edge]))));
 }
 
-/** Scroll the page just enough that the current batter's row sits clear of the tab bar (Steve, Nov 17). */
+/** Scroll the page just enough that the current batter's row sits clear of the tab bar (Nov 17). */
 function showCurrentRow(root: HTMLElement): void {
   const row = root.querySelector<HTMLElement>('.bk-grid tr.bk-row-current');
   if (!row) return;
@@ -216,7 +216,7 @@ function showCurrentRow(root: HTMLElement): void {
   else if (r.top < 8) window.scrollBy(0, r.top - 8);
 }
 
-/** The Book's zoom (Steve, Nov 21): a button, never a pinch ("No pinch-zoom" stays). */
+/** The Book's zoom (Nov 21): a button, never a pinch ("No pinch-zoom" stays). */
 export type BookZoom = 'page' | 'normal' | 'closeup';
 export const ZOOM_NAMES: Record<BookZoom, string> = { page: 'Page', normal: 'Normal', closeup: 'Close-up' };
 const ZOOM_KEY = 'scorekept:book-zoom';
@@ -306,7 +306,7 @@ export class BookScreen {
   private settleTimer: number | undefined;
 
   /**
-   * The collapsing top comes to rest cleanly (Steve, Nov 22): on iOS 26 the page scrolls under the
+   * The collapsing top comes to rest cleanly (Nov 22): on iOS 26 the page scrolls under the
    * status bar, so when scrolling stops with the Visitors/Home switcher cut by the top edge, it
    * eases fully into view or fully away, whichever is nearer. Nothing else moves.
    */
@@ -361,7 +361,7 @@ export class BookScreen {
     this.syncFloat();
   }
 
-  /** The Book tab was tapped: show the inning being played (Steve, Nov 17). */
+  /** The Book tab was tapped: show the inning being played (Nov 17). */
   show(): void {
     this.reveal = true;
     this.update(true);
@@ -385,7 +385,7 @@ export class BookScreen {
     );
     inkMenu.addEventListener('change', () => app.commit((d) => (d.prefs.bookInk = inkMenu.value as BookInk)));
     const ink = h('span', { class: 'bk-icon-key bk-ink-key' }, icon('pen'), inkMenu);
-    // The zoom (Steve, Nov 21): a reading glass opening the iPhone's own menu of three sizes.
+    // The zoom (Nov 21): a reading glass opening the iPhone's own menu of three sizes.
     const zoomMenu = h(
       'select',
       { class: 'bk-menu-native', 'aria-label': `Book Zoom: ${ZOOM_NAMES[this.zoom]}` },
@@ -432,7 +432,7 @@ export class BookScreen {
     this.board.update(team, game, number);
 
     // Which team's page.
-    // Labeled like a scorebook's two pages (Steve, Nov 16): "Visitors · RAT" and "Home · DOGS".
+    // Labeled like a scorebook's two pages (Nov 16): "Visitors · RAT" and "Home · DOGS".
     const away = game.setup.us === 'away' ? { value: 'us' as const, label: `Visitors · ${team.abbr}` } : { value: 'them' as const, label: `Visitors · ${game.opponentAbbr}` };
     const home = game.setup.us === 'home' ? { value: 'us' as const, label: `Home · ${team.abbr}` } : { value: 'them' as const, label: `Home · ${game.opponentAbbr}` };
     const which = segmented('Book Page', [away, home], this.side, (v) => {
@@ -459,7 +459,7 @@ export class BookScreen {
       });
       return out.join('→');
     };
-    // Names the way a scorer writes them (Steve, Nov 17): first names by default, with initials on
+    // Names the way a scorer writes them (Nov 17): first names by default, with initials on
     // ties across the whole roster (our page) or their lineup (theirs).
     const full = new Map<string, string>();
     if (this.side === 'us') for (const p of team.players) full.set(p.id, p.name);
@@ -498,7 +498,7 @@ export class BookScreen {
 
     const bookPageEl = h('section', { class: 'bk-page', 'aria-label': 'Book Page' }, gridEl, note);
     if (isSideways()) {
-      // Sideways (Steve, Dec 5): the scorebook grid is the page. One row holds the game menu, a small
+      // Sideways (Dec 5): the scorebook grid is the page. One row holds the game menu, a small
       // score plate (iPhone only; the iPad keeps the full line score), and Visitors / Home.
       const abbrOf = (side: 'away' | 'home') => (game.setup.us === side ? team.abbr || defaultAbbr(team.name) : game.opponentAbbr);
       const nameOf = (side: 'away' | 'home') => (game.setup.us === side ? team.name : game.opponent);
@@ -515,7 +515,7 @@ export class BookScreen {
     const wrap = this.el.querySelector<HTMLElement>('.bk-grid-wrap');
     wrap?.addEventListener('scroll', () => this.syncFloat(), { passive: true });
     // A live game shows the inning being played whenever the Book is opened or the inning changes,
-    // however many columns batting around added before it (Steve, Nov 17); otherwise the page stays
+    // however many columns batting around added before it (Nov 17); otherwise the page stays
     // where you scrolled it.
     const inning = live ? (page.current?.inning ?? null) : null;
     // Close-up follows the at-bat on every draw of a live game.
@@ -584,7 +584,7 @@ export class BookScreen {
       ? h(
           'p',
           { class: 'bk-times' },
-          // Printed labels, with the times written in by hand (Steve, Nov 16).
+          // Printed labels, with the times written in by hand (Nov 16).
           'First pitch ',
           h('span', { class: 'bk-hand' }, clock(times.start)),
           ...(times.end === null
@@ -607,7 +607,7 @@ export class BookScreen {
 }
 
 /**
- * The box-score balance check (Steve, Nov 23), for a finished game: a quiet line in the footer, never
+ * The box-score balance check (Nov 23), for a finished game: a quiet line in the footer, never
  * an alert, naming each half where the batters to the plate don't match the runs, putouts, and
  * runners left on base.
  */

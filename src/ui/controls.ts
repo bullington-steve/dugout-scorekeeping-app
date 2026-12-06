@@ -83,7 +83,7 @@ export function shortDate(ms: number, now = Date.now()): string {
 }
 
 /**
- * Apple's grouped-list row with a typed value (Steve, Nov 17): the label on the left, the text on the
+ * Apple's grouped-list row with a typed value (Nov 17): the label on the left, the text on the
  * right, edited in place in the iPhone's font.
  */
 export function editRow(label: string, value: string, onInput: (v: string) => void, attrs: Record<string, string> = {}): HTMLElement {

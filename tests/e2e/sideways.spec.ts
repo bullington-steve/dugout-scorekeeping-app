@@ -1,5 +1,5 @@
 /*
- * Sideways layouts (Steve, Dec 5): iPhone 16 sideways (852 × 393) and an iPad sideways (1180 × 820).
+ * Sideways layouts (Dec 5): iPhone 16 sideways (852 × 393) and an iPad sideways (1180 × 820).
  * A compact title bar on every tab; on the iPhone the Game keys fill the height and the Book's grid is
  * the page; Stats side by side; Scout and Team as split views; the batter's name always whole.
  */
@@ -102,7 +102,7 @@ test('sideways iPhone: the Game keys fill the height beside the board, nothing s
   expect(await tapTargetProblems(page)).toEqual([]);
 });
 
-test('sideways iPad: the Game keeps its natural sizes (Steve, Dec 5)', async ({ page }) => {
+test('sideways iPad: the Game keeps its natural sizes (Dec 5)', async ({ page }) => {
   await sample(page, IPAD);
   const tallest = await page.evaluate(() => Math.max(...[...document.querySelectorAll<HTMLElement>('.gm-scoring .gm-key')].map((k) => k.getBoundingClientRect().height)));
   expect(tallest).toBeLessThanOrEqual(80);
@@ -133,7 +133,7 @@ test('sideways iPhone: the Book opens on the grid, with one top row and a score 
 });
 
 for (const size of [PHONE, { width: 667, height: 375 }, { width: 393, height: 852 }]) {
-  test(`the batter's longest name is never cut off at ${size.width} × ${size.height} (Steve, Dec 5)`, async ({ page }) => {
+  test(`the batter's longest name is never cut off at ${size.width} × ${size.height} (Dec 5)`, async ({ page }) => {
     await page.setViewportSize(size);
     await freshApp(page);
     await key(page, 'Look Around with Sample Data').click();

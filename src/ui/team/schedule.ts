@@ -14,7 +14,7 @@ import { dayText, timeText } from '../when.ts';
 import { calendarFile } from '../../share/calendar.ts';
 import { shareFile } from '../../store/share.ts';
 
-/** Add to Calendar (Steve, Nov 24): the games as a calendar file for the iPhone's Calendar. */
+/** Add to Calendar (Nov 24): the games as a calendar file for the iPhone's Calendar. */
 export function addToCalendar(app: App, games: readonly ScheduledGame[], what: 'game' | 'schedule'): Promise<unknown> {
   const team = app.team?.name ?? 'ScoreKept';
   const name = `scorekept-${what}-${localDate(Date.now())}.ics`;

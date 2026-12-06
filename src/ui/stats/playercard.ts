@@ -1,5 +1,5 @@
 /*
- * The player card (SPEC §9; Steve, Nov 23): a navy band with the jersey patch, the name, and
+ * The player card (SPEC §9; Nov 23): a navy band with the jersey patch, the name, and
  * positions and side; headline rows for the season and career; the season table with OBP and OPS;
  * Last 3 Games; recent form when shorter than the season; innings by position; a spray chart; Edit
  * Player. Opened from names on the Book, Stats, Overview leaders, and Team.
@@ -43,7 +43,7 @@ function gameLine(c: BattingCounts): string {
 }
 
 /**
- * The player card (Steve, Nov 23: the MLB player page's order in our card-back style): a navy band
+ * The player card (Nov 23: the MLB player page's order in our card-back style): a navy band
  * with the jersey patch and the name big, headline rows for the season and (with two or more
  * seasons) the career, then the card back's table, Last 3 Games, Recent Form, By Position, and the
  * spray chart.
@@ -105,7 +105,7 @@ export function openPlayerCard(app: App, player: Player, where: { pane?: HTMLEle
   );
 
   // Last 3 games.
-  // Each row opens that game in the Book (Steve, Nov 24).
+  // Each row opens that game in the Book (Nov 24).
   const last3 = mine.slice(0, 3).map((g) => {
     const gc = battingCounts([g]).get(player.id);
     const row = h(
@@ -121,7 +121,7 @@ export function openPlayerCard(app: App, player: Player, where: { pane?: HTMLEle
     });
     return h('li', { class: 'pc-game-row' }, row);
   });
-  // Recent Form: a window only when it's shorter than the season so far (Steve, Nov 23), so a
+  // Recent Form: a window only when it's shorter than the season so far (Nov 23), so a
   // six-game season shows Last 5, not a "Last 6" that's just the season again.
   const form = (n: number) => {
     const fc = battingCounts(mine.slice(0, n)).get(player.id);
@@ -152,7 +152,7 @@ export function openPlayerCard(app: App, player: Player, where: { pane?: HTMLEle
   const lead = player.number ? h('span', { class: 'pc-patch', 'aria-hidden': 'true' }, player.number) : avatar(player, 64);
   const line = [player.photo && player.number ? `#${player.number}` : '', positionsText(player), player.bats ? `Bats ${player.bats}` : ''].filter(Boolean).join(' · ') || 'No number or position yet';
   const spray = sprayChart(app, dots, { label: `${player.name} spray chart, this season`, key: true, redraw: () => scopedDots(scoped(app.data, app.team!, app.team!.currentSeasonId ?? 'career', false), 'us', 'all').filter((d) => d.who === player.id) });
-  // Share the card as a picture (Steve, Nov 25): the light card as shown, at 2×, through the share sheet.
+  // Share the card as a picture (Nov 25): the light card as shown, at 2×, through the share sheet.
   const shareCard = h('button', { type: 'button', class: 'sk-key' }, 'Share Card');
   shareCard.addEventListener('click', async () => {
     const cells = (k: BattingCounts): [string, string][] => {
@@ -196,7 +196,7 @@ export function openPlayerCard(app: App, player: Player, where: { pane?: HTMLEle
       h('div', { class: 'pc-keys' }, shareCard, edit),
     ),
     cancel: false,
-    // Sideways, beside the roster (Steve, Dec 5).
+    // Sideways, beside the roster (Dec 5).
     ...(where.pane ? { pane: where.pane, focus: where.focus } : {}),
   });
   edit.addEventListener('click', () => {

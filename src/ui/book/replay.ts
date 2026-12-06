@@ -1,5 +1,5 @@
 /*
- * Game Replay (Phase 15, Steve's idea): any saved game played back on the
+ * Game Replay (Phase 15, the owner’s idea): any saved game played back on the
  * field, built only from its saved plays, so every past game replays,
  * imported ones included. Each play draws the ball's line out to where it
  * landed, runners move around the bases (a run heads home, an out fades),

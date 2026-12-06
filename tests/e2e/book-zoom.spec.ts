@@ -1,5 +1,5 @@
 /*
- * The Book's collapsing top and zoom (Steve, Nov 21): the inning row stays pinned at the top and
+ * The Book's collapsing top and zoom (Nov 21): the inning row stays pinned at the top and
  * the names at the left while the page scrolls; a reading-glass menu picks Page, Normal, or
  * Close-up (a button, never a pinch, and never a double-tap); Close-up follows the at-bat; the
  * choice is remembered on this device.
@@ -52,7 +52,7 @@ async function levelProblems(page: Page): Promise<string[]> {
 }
 
 for (const width of [375, 430]) {
-  test(`at ${width} the inning row and the names stay pinned while the page scrolls (Steve, Nov 21)`, async ({ page }) => {
+  test(`at ${width} the inning row and the names stay pinned while the page scrolls (Nov 21)`, async ({ page }) => {
     await sampleBook(page, width);
     const float = page.locator('.bk-float');
     await expect(float).toBeHidden();
@@ -84,7 +84,7 @@ for (const width of [375, 430]) {
     await expect(page.locator('.bk-which')).toBeInViewport();
   });
 
-  test(`at ${width} Page shows every inning played, and each level keeps names, taps, margins, and 12-point text (Steve, Nov 21)`, async ({ page }) => {
+  test(`at ${width} Page shows every inning played, and each level keeps names, taps, margins, and 12-point text (Nov 21)`, async ({ page }) => {
     await sampleBook(page, width);
     for (const level of ['Page', 'Normal', 'Close-up'] as const) {
       await setZoom(page, level);
@@ -108,7 +108,7 @@ for (const width of [375, 430]) {
     }
   });
 
-  test(`at ${width} Close-up keeps the current at-bat in view after each play (Steve, Nov 21)`, async ({ page }) => {
+  test(`at ${width} Close-up keeps the current at-bat in view after each play (Nov 21)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 759 });
     await freshApp(page);
     await startGame(page, { ruleSet: 'Basic Slowpitch' });
@@ -139,7 +139,7 @@ for (const width of [375, 430]) {
   });
 }
 
-test('the zoom is remembered on this device, changes only from the menu, and a tap opens Edit Play right away (Steve, Nov 21)', async ({ page }) => {
+test('the zoom is remembered on this device, changes only from the menu, and a tap opens Edit Play right away (Nov 21)', async ({ page }) => {
   await sampleBook(page, 393);
   await expect(zoomMenu(page)).toHaveAccessibleName('Book Zoom: Normal');
   await setZoom(page, 'Close-up');

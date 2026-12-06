@@ -1,5 +1,5 @@
 /*
- * Add to Calendar (Steve, Nov 24): scheduled games as a standard calendar file (.ics, RFC 5545) that
+ * Add to Calendar (Nov 24): scheduled games as a standard calendar file (.ics, RFC 5545) that
  * the iPhone's Calendar opens. No account and no server: the file is made on this iPhone. Times are
  * "floating" (the wall-clock time at the park), which is what a rec league schedule means.
  */

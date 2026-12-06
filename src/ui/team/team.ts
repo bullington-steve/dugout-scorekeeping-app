@@ -45,7 +45,7 @@ export class TeamScreen {
     const reserves = team.players.filter((p) => p.reserve);
     const edit = h('button', { type: 'button', class: 'sk-key' }, 'Edit Team');
     edit.addEventListener('click', () => openEditTeam(app));
-    // A roster card. The team name and pennant open the iPhone's own menu (Steve, Nov 26): the teams
+    // A roster card. The team name and pennant open the iPhone's own menu (Nov 26): the teams
     // with a ✓, then Add Team… as plain text in its own group; the header keeps only the gear.
     const addTeam = () => {
       let name = '';
@@ -82,7 +82,7 @@ export class TeamScreen {
       { class: 'tm-head', 'aria-label': team.name },
       // The pennant and the name together are one tap for the menu.
       h('div', { class: 'tm-head-top tm-name-switch' }, pennant(team.abbr || defaultAbbr(team.name), team.colors.primary, team.colors.secondary, 96, 48), nameEl, menu),
-      // The pennant shows both colors, so the line says just the roster size (Steve, Nov 17).
+      // The pennant shows both colors, so the line says just the roster size (Nov 17).
       h('p', { class: 'tm-head-line' }, `${roster.length} ${roster.length === 1 ? 'player' : 'players'}`),
       h('div', { class: 'tm-head-actions' }, edit),
     );
@@ -91,7 +91,7 @@ export class TeamScreen {
     // there's no number), the name, and positions and bats under it.
     const block = (p: Player) => (p.number ? h('span', { class: 'tm-num', 'aria-hidden': 'true' }, p.number) : avatar(p));
     // `room`: a reserve with a phone keeps space before its › for the Text key, which sits over the
-    // row, so every row's › stays in one column at the right edge (Steve, Nov 26).
+    // row, so every row's › stays in one column at the right edge (Nov 26).
     const row = (p: Player, room = false) => {
       const b = h(
         'button',
@@ -102,7 +102,7 @@ export class TeamScreen {
       );
       b.addEventListener('click', () => {
         if (!split) return openPlayerCard(app, p);
-        // Sideways: the card swaps on the right, beside the roster (Steve, Dec 5).
+        // Sideways: the card swaps on the right, beside the roster (Dec 5).
         this.chosen = p.id;
         markChosen(playerRows, b);
         openPlayerCard(app, p, { pane: split.pane, focus: true });
@@ -132,7 +132,7 @@ export class TeamScreen {
     };
 
     const season = team.seasons.find((s) => s.id === team.currentSeasonId);
-    // A picker only when there's a choice (Steve, Nov 26): one season is a plain row; two or more
+    // A picker only when there's a choice (Nov 26): one season is a plain row; two or more
     // tap through with Change ›.
     const choice = team.seasons.length > 1;
     const seasonBtn = choice
@@ -166,7 +166,7 @@ export class TeamScreen {
         h('div', { class: 'tm-sheet-foot sk-stack' }, addGame, newSeason),
       ),
     ];
-    // Sideways (Steve, Dec 5): the roster on the left and the chosen player's card on the right, the
+    // Sideways (Dec 5): the roster on the left and the chosen player's card on the right, the
     // first player chosen when the screen opens, so the right side is never empty.
     split = isSideways() && playerRows.length ? splitView('Player', content) : null;
     this.el.replaceChildren(header2, ...(split ? [split.el] : content));

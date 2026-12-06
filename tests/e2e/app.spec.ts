@@ -56,7 +56,7 @@ test('beta: Send Feedback offers the error log, and Privacy says what goes onlin
   await expect(sheet.getByRole('switch', { name: 'Include Error Log' })).toHaveAttribute('aria-checked', 'true');
   await sheet.getByText('Show the Error Log').click();
   await expect(sheet.locator('.fb-log li')).toContainText('Sample problem for the test');
-  // Email It (Steve, Nov 25): Mail opens addressed to ScoreKept, with the note, version, and log.
+  // Email It (Nov 25): Mail opens addressed to ScoreKept, with the note, version, and log.
   await sheet.locator('#fb-note').fill('The walk-up song cut out.');
   const email = sheet.getByRole('link', { name: 'Email It' });
   await email.focus();
@@ -74,14 +74,14 @@ test('beta: Send Feedback offers the error log, and Privacy says what goes onlin
   await expect(privacy).toContainText('Open-Meteo');
   expect(wordProblems(await privacy.innerText())).toEqual([]);
   await privacy.getByRole('button', { name: 'Close' }).click();
-  // About: the version and the credits (Steve, Nov 16), with no Pixabay line (no Stadium Sounds).
+  // About: the version and the credits (Nov 16), with no Pixabay line (no Stadium Sounds).
   await page.getByRole('button', { name: /^About/ }).click();
   const about = page.getByRole('dialog', { name: 'About' });
   await expect(about).toContainText(APP_VERSION);
   await expect(about.getByRole('link', { name: 'ScoreKeptApp@gmail.com' })).toHaveAttribute('href', /^mailto:ScoreKeptApp@gmail\.com/);
   for (const credit of ['Alfa Slab One', 'Barlow Condensed', 'Kalam', 'Open-Meteo.com']) await expect(about).toContainText(credit);
   await expect(about).not.toContainText('Pixabay');
-  // From the Sheet Music (Steve, Nov 16): each tune read from a scan names its publisher and library.
+  // From the Sheet Music (Nov 16): each tune read from a scan names its publisher and library.
   await expect(about).toContainText('From the Sheet Music');
   for (const credit of ['Over the Fence Is Out!', 'Petrie Music Co.', 'Library of Congress', 'Lester S. Levy', 'Sam Fox Publishing Co.', 'Leo Feist', 'IMSLP']) await expect(about).toContainText(credit);
   await expect(about).not.toContainText(/hold that tiger/i);
@@ -183,7 +183,7 @@ for (const colorScheme of appearances) {
       expect(wordProblems(await page.locator('body').innerText())).toEqual([]);
     });
 
-    test('the glass tab bar stays 7:1 over white, black, paper, gold, and the green board (LESSONS 28; Steve, Nov 16)', async ({ page }) => {
+    test('the glass tab bar stays 7:1 over white, black, paper, gold, and the green board (LESSONS 28; Nov 16)', async ({ page }) => {
       await freshApp(page);
       const worst = await page.evaluate(() => {
         const probe = document.createElement('canvas').getContext('2d')!;
@@ -256,7 +256,7 @@ test('no pinch-zoom, and no bounce on a screen that fits', async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY)).toBe('none');
 });
 
-// The tab bar stays put (Steve, Nov 15, like App Store, Games, News, Books, and TV on iOS 26): it never
+// The tab bar stays put (Nov 15, like App Store, Games, News, Books, and TV on iOS 26): it never
 // tucks, hides, moves, or resizes on scroll, and every screen's last row scrolls fully above it.
 test.describe('the tab bar is always there', () => {
   test.use({ viewport: { width: 393, height: 759 } });
@@ -320,7 +320,7 @@ test.describe('the tab bar is always there', () => {
   });
 });
 
-test('text can’t be selected or copied, except in fields you type in (Steve, Nov 16)', async ({ page }) => {
+test('text can’t be selected or copied, except in fields you type in (Nov 16)', async ({ page }) => {
   await freshApp(page);
   const sel = (el: string) => page.locator(el).first().evaluate((e) => { const cs = getComputedStyle(e); return (cs as unknown as { webkitUserSelect?: string }).webkitUserSelect || cs.userSelect; });
   expect(await sel('body')).toBe('none');
@@ -334,7 +334,7 @@ test('text can’t be selected or copied, except in fields you type in (Steve, N
 });
 
 
-test('the status bar matches the top of each screen and follows sheets (Steve, Nov 17)', async ({ page }) => {
+test('the status bar matches the top of each screen and follows sheets (Nov 17)', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await freshApp(page);
@@ -356,7 +356,7 @@ test('the status bar matches the top of each screen and follows sheets (Steve, N
   }
 });
 
-test('Settings is a grouped list by screen: Team, Games, Book, Help; Book Names and Ink live in Book (Steve, Nov 17)', async ({ page }) => {
+test('Settings is a grouped list by screen: Team, Games, Book, Help; Book Names and Ink live in Book (Nov 17)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -380,7 +380,7 @@ test('Settings is a grouped list by screen: Team, Games, Book, Help; Book Names 
   await expect(page.getByRole('dialog', { name: 'Edit Team' }).getByRole('group', { name: 'Book Names' })).toHaveCount(0);
 });
 
-test('every segmented switch shows its choice in navy by day and cream by night, never gold (Steve, Nov 17)', async ({ page }) => {
+test('every segmented switch shows its choice in navy by day and cream by night, never gold (Nov 17)', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await freshApp(page);
@@ -402,7 +402,7 @@ test('every segmented switch shows its choice in navy by day and cream by night,
   }
 });
 
-test('Game Settings: grouped rows, the date as “Tue, Nov 17”, the clock without seconds (Steve, Nov 17)', async ({ page }) => {
+test('Game Settings: grouped rows, the date as “Tue, Nov 17”, the clock without seconds (Nov 17)', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -418,7 +418,7 @@ test('Game Settings: grouped rows, the date as “Tue, Nov 17”, the clock with
   await expect(page.getByRole('dialog', { name: 'Park & Field' })).toBeVisible();
 });
 
-test('Settings rows line up like iOS (Steve, Nov 24): Your Team’s patch is a row icon with its title right after it, Discord shows its status, the small labels sit under the section titles; Game Settings has no Screen Layout row', async ({ page }) => {
+test('Settings rows line up like iOS (Nov 24): Your Team’s patch is a row icon with its title right after it, Discord shows its status, the small labels sit under the section titles; Game Settings has no Screen Layout row', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -454,7 +454,7 @@ test('Settings rows line up like iOS (Steve, Nov 24): Your Team’s patch is a r
   await expect(sheet.getByRole('button', { name: /^Discord/ })).toContainText('Connected');
 });
 
-test('Settings on every tab (Steve, Nov 26): one gear in one spot, All Settings first in Game Settings, the League Rules row, the ✕ on 16 points', async ({ page }) => {
+test('Settings on every tab (Nov 26): one gear in one spot, All Settings first in Game Settings, the League Rules row, the ✕ on 16 points', async ({ page }) => {
   await freshApp(page);
   await key(page, 'Look Around with Sample Data').click();
   const gearAt = async () =>

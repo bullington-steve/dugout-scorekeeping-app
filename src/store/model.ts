@@ -95,7 +95,7 @@ export interface GameWeather {
 }
 
 /**
- * A team we play, saved with its colors (schema 3, Steve, Nov 17: the first building block of league
+ * A team we play, saved with its colors (schema 3, Nov 17: the first building block of league
  * parity). Games keep their own copy of the name and short name, as written that day.
  */
 export interface Opponent {
@@ -177,18 +177,18 @@ export interface Team {
   /** Dues by season id ("" with no season). */
   dues?: Record<string, Dues>;
   /**
-   * How the Book names players (schema 2, Steve, Nov 17): 'first' (softball, "Cody") or 'last'
+   * How the Book names players (schema 2, Nov 17): 'first' (softball, "Cody") or 'last'
    * (a baseball scorebook's "Wendt"). Every team since schema 2 has it; softball teams start on 'first'.
    */
   bookNames: 'first' | 'last';
   /** The teams we play, with their colors (schema 3). */
   opponents: Opponent[];
   /**
-   * The league rules this team plays by (schema 4, Steve, Nov 24): each team remembers its own, so a
+   * The league rules this team plays by (schema 4, Nov 24): each team remembers its own, so a
    * Summer team and a Fall team each start a New Game on the right rules. Updated when a game starts.
    */
   league: TeamLeague;
-  /** Suggest Order's style, the last one picked for this team (schema 5, Steve, Nov 24). */
+  /** Suggest Order's style, the last one picked for this team (schema 5, Nov 24). */
   lineupStyle: 'spread' | 'traditional' | 'bestFirst';
 }
 
@@ -292,7 +292,7 @@ export function newTeam(id: string, name: string, league: TeamLeague = { ruleSet
   };
 }
 
-/** Colors an opponent starts with until set: plain and neutral (Steve, Nov 17). */
+/** Colors an opponent starts with until set: plain and neutral (Nov 17). */
 export const OPPONENT_COLORS = { primary: 'silver', secondary: 'navy' } as const;
 
 const norm = (name: string) => name.trim().replace(/\s+/g, ' ').toLowerCase();

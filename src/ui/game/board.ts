@@ -1,5 +1,5 @@
 /*
- * The field scoreboard (SPEC §5), after Steve's scorebug passes (Nov 13):
+ * The field scoreboard (SPEC §5), after the scorebug passes (Nov 13):
  * a batter card (big name, position, today, and On Deck under it), the
  * score row with bulb runs in dark housings and HR lamps, the clock and
  * inning in the middle with B, S, O lamps beside them, and thick 3D bases
@@ -16,7 +16,7 @@ import { icon } from '../icons.ts';
 const BASE_NAMES = ['First base', 'Second base', 'Third base'] as const;
 
 /**
- * A base seen from the stands, after Steve's photo of real ones (Nov 13): a
+ * A base seen from the stands, after photos of real ones (Nov 13): a
  * low, thin bag with rounded edges, two sides in shade, light along the
  * near top edges, and a diamond-shaped shadow cast down and to the right.
  * The top is plain rubber (cleanup pass, Nov 14: the molded grip read as a
@@ -28,7 +28,7 @@ const SIDE = 6;
 let bagCount = 0;
 
 /**
- * A base after Steve's photos (Nov 13): light falling across the top from
+ * A base after photos (Nov 13): light falling across the top from
  * the upper left (brighter near third, a touch grayer toward first), and the
  * near top edges rounding off in a soft band. Plain rubber, nothing more.
  */
@@ -112,7 +112,7 @@ export class Board {
   private readonly tag = h('span', { class: 'gm-tag-stack' }, this.atBatLabel);
   /** The name, then "#9 · 1B"; the name shrinks to stay on one line, never cut off. */
   private readonly nameLine = h('span', { class: 'gm-name-line' }, this.batter, h('span', { class: 'gm-numpos' }, this.jersey, this.numSep, this.pos));
-  /** One stat line (Steve, Nov 15): SEASON ".329 AVG · 2 HR" at the first at-bat, TODAY "1-for-2 · Foul Out, 2B"
+  /** One stat line (Nov 15): SEASON ".329 AVG · 2 HR" at the first at-bat, TODAY "1-for-2 · Foul Out, 2B"
    *  after that, so the name gets the room. */
   private readonly todayLabel = h('span', { class: 'gm-stat-label' }, 'Today');
   private readonly todayText = h('span', { class: 'gm-today-text' });
@@ -120,7 +120,7 @@ export class Board {
   /** [3.] AT BAT NAME #9 · 1B, with the stat lines lined up under the name. */
   private readonly who = h('div', { class: 'gm-who' }, this.spot, this.tag, this.nameLine, this.detail);
   private readonly teams: Record<'away' | 'home', { box: HTMLElement; name: HTMLElement; runs: BulbText; hr: HTMLElement; lamps: HTMLElement }>;
-  /** The inning in the bulbs, with the half as a bulb arrow in its own cell (Steve, Nov 15): ▲ high in
+  /** The inning in the bulbs, with the half as a bulb arrow in its own cell (Nov 15): ▲ high in
    *  the cell for the top, ▼ low for the bottom, the rest of the cell unlit like a real board. */
   private readonly inning = new BulbText('^00', 'gm-inning-bulbs');
   /** What just went in, in words (Nov 14): every tap confirmed without opening the Book. */
@@ -153,7 +153,7 @@ export class Board {
   /** Show ♪ while we bat; it shows ■ (Stop) while that song plays, and turns gold on the batter's birthday. */
   setWalkup(show: boolean, playing: boolean, birthday = false): void {
     if (this.walkup.hidden !== !show) this.walkup.hidden = !show;
-    // The Organ's music icon at the header icons' size (Steve, Nov 15); ■ while the song plays.
+    // The Organ's music icon at the header icons' size (Nov 15); ■ while the song plays.
     if (playing !== (this.walkup.textContent === '■')) this.walkup.replaceChildren(playing ? '■' : icon('organ', 26));
     setAttr(this.walkup, 'aria-label', playing ? 'Stop Walk-Up' : birthday ? 'Walk-Up, Happy Birthday' : 'Walk-Up');
     this.walkup.classList.toggle('gm-walkup-bday', birthday);
@@ -286,7 +286,7 @@ export class Board {
 
     this.clockHousing = housing(this.clock, 'gm-clock-housing');
     this.clockBox = h('div', { class: 'gm-time' }, this.timeCap, this.clockHousing);
-    // B, S, O beside the inning, like a broadcast score bug (Steve, Nov 13): a letter, then its lamps.
+    // B, S, O beside the inning, like a broadcast score bug (Nov 13): a letter, then its lamps.
     const lampSet = (kind: 'ball' | 'strike' | 'out', cap: string) => {
       const lamps = h('span', { class: 'gm-lampset-lamps' });
       const box = h('div', { class: `gm-lampset gm-lampset-${kind}` }, h('span', { class: 'gm-bso' }, cap), lamps);
@@ -325,7 +325,7 @@ export class Board {
       this.spoken,
       h('div', { class: 'gm-card' }, h('div', { class: 'gm-card-main' }, this.who), this.walkup, this.deck),
       h('div', { class: 'gm-score', 'aria-hidden': 'true' }, this.teams.away.box, mid, this.teams.home.box),
-      // A diamond inside the board (Steve, Nov 14): second at the top, third and first to the sides,
+      // A diamond inside the board (Nov 14): second at the top, third and first to the sides,
       // home plate at the bottom, chalk lines between, and each runner's name beside their base.
       // VoiceOver order: first, second, third.
       h(
@@ -367,7 +367,7 @@ export class Board {
     // A play that fits sits still.
     if (over <= 1) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Shrink a little (never under 85%), then cut with an ellipsis (Steve, Nov 24).
+      // Shrink a little (never under 85%), then cut with an ellipsis (Nov 24).
       this.lastText.style.setProperty('--fit', Math.max(0.85, track.clientWidth / this.lastText.scrollWidth).toFixed(3));
       if (this.lastText.scrollWidth > track.clientWidth + 1) this.lastText.classList.add('gm-last-cut');
       return;
@@ -456,7 +456,7 @@ export class Board {
     setText(this.deckPos, v.next.pos);
     setText(this.deckJersey, v.next.jersey ? `#${v.next.jersey}` : '');
     this.deckSep.hidden = !v.next.jersey || !v.next.pos;
-    // Names come through whole (Steve, Nov 13): a long one shrinks to fit before it would be cut off.
+    // Names come through whole (Nov 13): a long one shrinks to fit before it would be cut off.
     fitName(this.nameLine, this.batter);
     // On Deck never drops under 12 points.
     fitText(this.deck, this.deckName, 0.8);
@@ -464,7 +464,7 @@ export class Board {
 }
 
 /**
- * The batter's name, whole on any screen (Steve, Dec 5: "TRAVIS PRUITT JF" sideways): shrink to the
+ * The batter's name, whole on any screen (Dec 5: "TRAVIS PRUITT JF" sideways): shrink to the
  * floor; if it still doesn't fit, the number and position move to the next line so the name has the
  * whole width; past that, the name wraps rather than being cut off.
  */
