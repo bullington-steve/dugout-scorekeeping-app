@@ -10,6 +10,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.09-2',
+    headline: 'Seventh-Inning Update',
+    lines: ['When a new version arrives while ScoreKept is open, the version on the field keeps everything it needs, the handwriting included, until you close it. Close it fully and reopen it, and the new one is warmed up and ready.'],
+  },
+  {
     version: '2026.12.09-1',
     headline: 'Room to Spare',
     lines: ['On an iPad held sideways, the scoreboard runs top to bottom with bigger bases and Last Plays fills in under the keys; held upright, Scout and Team set the list beside the team or player. Turn an iPhone sideways and the Organ puts its menu beside the wheel, and Stats lines up the record and the rates one row each.'],

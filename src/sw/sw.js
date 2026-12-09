@@ -8,7 +8,10 @@
  *   answered in 4 seconds (or there's no signal), open the saved copy.
  * - Everything else: the saved copy first (file names change with every build,
  *   so a saved file is never stale), then the network.
- * - Activate: clear copies from older versions.
+ * - Activate: clear copies from older versions, but keep the one just before
+ *   this, so an app left open when a new version lands (Dec 9) can still load
+ *   the files it hasn't fetched yet, like the handwriting before the Book opens.
+ *   The opening page always comes from this version's copy.
  */
 const CACHE = '__CACHE__';
 const FILES = __FILES__;
@@ -22,7 +25,11 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('scorekept-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => {
+        // Oldest first; keep the newest older copy and clear the rest.
+        const old = keys.filter((k) => k.startsWith('scorekept-') && k !== CACHE);
+        return Promise.all(old.slice(0, -1).map((k) => caches.delete(k)));
+      })
       .then(() => self.clients.claim()),
   );
 });
@@ -55,7 +62,12 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put('./', copy));
           return response;
         })
-        .catch(() => caches.match('./', { ignoreVary: true }).then((saved) => saved || fetch(request))),
+        .catch(() =>
+          caches
+            .open(CACHE)
+            .then((cache) => cache.match('./', { ignoreVary: true }))
+            .then((saved) => saved || fetch(request)),
+        ),
     );
     return;
   }

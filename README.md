@@ -3,7 +3,7 @@
 **The scorebook for your rec softball team, on your iPhone.** Score every pitch from the dugout, read the game back in a handwritten scorebook, and keep the whole season's stats, with a real ballpark organ playing along.
 
 - **No sign-up.** Open it in Safari, add it to your Home Screen, and start scoring. There's no account to make and nothing to log in to.
-- **Works with no signal.** Once it's on your Home Screen, the whole app runs on your iPhone, so a dead zone at the field doesn't matter.
+- **Works with no signal.** Once it's on your Home Screen, the whole app runs on your iPhone, so a dead zone at the field doesn't matter. A new version arrives when you close the app fully and reopen it; until then, the one you have open keeps working.
 - **Your season stays on your iPhone.** Games, players, and stats are saved on your device, never on someone else's server. Back them up to a file whenever you like.
 - **Free.** No ads, no subscription, no tracking.
 - **Built for a rec league.** Fort Collins rules are built in (home run limits, run limits, the time limit, courtesy runners, mixed lineups), along with your own. Each team keeps its own rules, so a Summer and a Fall team each start right.

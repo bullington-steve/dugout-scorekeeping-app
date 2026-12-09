@@ -212,7 +212,7 @@ export const HELP: HelpSection[] = [
   {
     title: 'No Signal at the Field',
     paragraphs: [
-      'After you’ve opened ScoreKept once with a connection, it keeps a full copy on your iPhone and opens with no signal. A small Offline note shows at the top while you’re offline; everything still works and saves.',
+      'After you’ve opened ScoreKept once with a connection, it keeps a full copy on your iPhone and opens with no signal. A small Offline note shows at the top while you’re offline; everything still works and saves. A new version arrives the next time you close the app fully and reopen it; until then, the one you have open keeps working.',
       'With a connection, it checks for a newer version each time it opens. Close the app fully and reopen it to pick up an update.',
       'During a game the screen stays on, so it doesn’t lock between pitches. Turn it off in Settings, New Game Defaults.',
     ],
