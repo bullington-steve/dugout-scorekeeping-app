@@ -13,6 +13,14 @@ export function isSideways(): boolean {
   return l === 'phone-wide' || l === 'wide';
 }
 
+/**
+ * Room for a split view (Dec 9): any screen held sideways, or an iPad held upright, where a single
+ * column of rows leaves most of the screen empty.
+ */
+export function hasSplitRoom(): boolean {
+  return isSideways() || currentLayout() === 'tablet';
+}
+
 export interface Split {
   el: HTMLElement;
   list: HTMLElement;

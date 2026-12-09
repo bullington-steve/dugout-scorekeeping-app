@@ -3,7 +3,7 @@
  * count, Edit Team, Switch Team, Add Team), the roster, reserves with Text,
  * and the season's schedule.
  */
-import { isSideways, markChosen, splitView, type Split } from '../split.ts';
+import { hasSplitRoom, markChosen, splitView, type Split } from '../split.ts';
 import { settingsKey } from '../settings.ts';
 import type { App } from '../../app/app.ts';
 import { defaultAbbr } from '../../store/model.ts';
@@ -168,7 +168,7 @@ export class TeamScreen {
     ];
     // Sideways (Dec 5): the roster on the left and the chosen player's card on the right, the
     // first player chosen when the screen opens, so the right side is never empty.
-    split = isSideways() && playerRows.length ? splitView('Player', content) : null;
+    split = hasSplitRoom() && playerRows.length ? splitView('Player', content) : null;
     this.el.replaceChildren(header2, ...(split ? [split.el] : content));
     if (split) {
       const chosen = playerRows.find((r) => byRow.get(r)!.id === this.chosen) ?? playerRows[0]!;

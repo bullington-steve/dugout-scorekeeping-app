@@ -102,11 +102,74 @@ test('sideways iPhone: the Game keys fill the height beside the board, nothing s
   expect(await tapTargetProblems(page)).toEqual([]);
 });
 
-test('sideways iPad: the Game keeps its natural sizes (Dec 5)', async ({ page }) => {
+test('sideways iPad (Dec 9): the board fills the height on the left, Last Plays fills under the keys, every key 44 points', async ({ page }) => {
   await sample(page, IPAD);
-  const tallest = await page.evaluate(() => Math.max(...[...document.querySelectorAll<HTMLElement>('.gm-scoring .gm-key')].map((k) => k.getBoundingClientRect().height)));
-  expect(tallest).toBeLessThanOrEqual(80);
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.evaluate(() => document.scrollingElement!.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
+  await expect(page.locator('.gm-last')).toBeVisible();
+  await expect(page.locator('.gm-last li').first()).toBeVisible();
+  const got = await page.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const keys = [...document.querySelectorAll<HTMLElement>('.gm-scoring .gm-key')].filter((k) => k.getBoundingClientRect().width > 0).map((k) => k.getBoundingClientRect());
+    return { board: r('.gm-board'), strip: r('.gm-strip'), pad: r('.gm-pad'), last: r('.gm-last'), h: innerHeight, minKey: Math.min(...keys.map((k) => Math.min(k.width, k.height))) };
+  });
+  // The board and the strip under it run to the foot of the screen; Last Plays sits under the keys and ends there too.
+  expect(got.h - got.strip.bottom).toBeLessThanOrEqual(40);
+  expect(got.strip.top - got.board.bottom).toBeLessThanOrEqual(16);
+  expect(got.last.top).toBeGreaterThanOrEqual(got.pad.bottom - 1);
+  expect(Math.abs(got.last.bottom - got.strip.bottom)).toBeLessThanOrEqual(4);
+  expect(got.board.height).toBeGreaterThan(got.h * 0.6);
+  expect(got.minKey).toBeGreaterThanOrEqual(44);
+  expect(await tapTargetProblems(page)).toEqual([]);
 });
+
+test('the Organ on iPhone sideways (Dec 9): the menu on the left, the whole wheel on the right, Stretch in the top row, nothing off screen or overlapping', async ({ page }) => {
+  await sample(page, PHONE);
+  await page.getByRole('button', { name: 'Organ' }).click();
+  await page.waitForTimeout(400);
+  const got = await page.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    return { screen: r('.cw-screen'), wheel: r('.cw-wheel'), play: r('.cw-play'), stretch: r('.cw-stretch'), w: innerWidth, h: innerHeight };
+  });
+  const on = (b: DOMRect) => b.top >= -0.5 && b.left >= -0.5 && b.bottom <= got.h + 0.5 && b.right <= got.w + 0.5;
+  for (const [k, b] of Object.entries({ wheel: got.wheel, play: got.play, stretch: got.stretch })) expect(on(b as DOMRect), k).toBe(true);
+  const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
+  expect(apart(got.wheel, got.screen)).toBe(true);
+  expect(apart(got.stretch, got.screen)).toBe(true);
+  expect(apart(got.stretch, got.wheel)).toBe(true);
+  // The menu screen on the left, the wheel on the right; Stretch up in the top row.
+  expect(got.screen.right).toBeLessThanOrEqual(got.wheel.left + 0.5);
+  expect(got.stretch.bottom).toBeLessThanOrEqual(got.screen.top + 1);
+});
+
+test('sideways iPad (Dec 9): the Book’s innings widen so the grid ends flush with the card', async ({ page }) => {
+  await sample(page, IPAD);
+  await tab(page, 'Book');
+  await page.waitForTimeout(400);
+  const got = await page.evaluate(() => ({ grid: document.querySelector('.bk-grid')!.getBoundingClientRect().right, wrap: document.querySelector('.bk-grid-wrap')!.getBoundingClientRect(), client: (document.querySelector('.bk-grid-wrap') as HTMLElement).clientWidth }));
+  expect(Math.abs(got.wrap.left + got.client - got.grid)).toBeLessThanOrEqual(2);
+});
+
+for (const [device, size] of [['iPhone', PHONE], ['iPad', IPAD]] as const) {
+  test(`sideways ${device} (Dec 9): Stats shows the record on one row and the rates on one row`, async ({ page }) => {
+    await sample(page, size);
+    await tab(page, 'Stats');
+    const rows = await page.evaluate(() => [...document.querySelectorAll('.st-summary > .st-rec')].map((r) => new Set([...r.querySelectorAll('.st-rec-cell')].map((c) => Math.round(c.getBoundingClientRect().top))).size));
+    expect(rows).toEqual([1, 1]);
+  });
+}
+
+for (const screen of ['Scout', 'Team'] as const) {
+  test(`iPad upright (Dec 9): ${screen} is a split view with the first row chosen and no ✕`, async ({ page }) => {
+    await sample(page, { width: 820, height: 1180 });
+    await tab(page, screen);
+    const pane = page.locator('.sk-split-pane:visible');
+    await expect(pane).toBeVisible();
+    await expect(page.locator(`.sk-split-list:visible ${screen === 'Scout' ? '.sc-team' : '.tm-player'}`).first()).toHaveAttribute('aria-current', 'true');
+    await expect(pane.locator('.sh-close')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+}
 
 test('sideways iPhone: the Book opens on the grid, with one top row and a score plate; the iPad keeps the line score', async ({ page }) => {
   await sample(page, PHONE);

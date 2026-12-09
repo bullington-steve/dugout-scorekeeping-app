@@ -2211,3 +2211,71 @@ html.gm-tight .gm-last {
   height: 100%;
   min-height: 44px;
 }
+
+/* ---- iPad sideways Game (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* 1. Game, iPad sideways: fill the screen. The board grows down the left with Undo / Lineups /
+   Defense under it; the keys take a comfortable fixed height on the right and Last Plays (today
+   iPad-upright only) fills the space under them, so half the screen is no longer empty. */
+.layout-wide .gm-screen:has(> .gm-live:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);
+}
+
+.layout-wide .gm-live:not([hidden]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  row-gap: 10px;
+  padding-bottom: 8px;
+}
+
+.layout-wide .gm-board {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The field gets the extra height: bigger bases, centered in the green, with the Last Play line
+   at the board's foot. */
+.layout-wide .gm-board {
+  --bag: clamp(64px, 17cqi, 100px);
+}
+
+.layout-wide .gm-board > .gm-bases {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: calc(var(--rise) * 2 + var(--face) + var(--bag) * 0.12 + 8px);
+  container-type: size;
+}
+
+.layout-wide .gm-board > .gm-bases > * {
+  translate: 0 calc((100cqh - (var(--rise) * 2 + var(--face) + var(--bag) * 0.12 + 8px)) / 2);
+}
+
+.layout-wide .gm-strip {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+}
+
+.layout-wide .gm-pad {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.layout-wide .gm-key {
+  min-height: 76px;
+}
+
+.layout-wide .gm-last {
+  display: block;
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  min-height: 0;
+  margin: 0;
+  overflow-y: auto;
+}

@@ -616,3 +616,33 @@ html.organ-open body::before {
 .cw-sheet .sh-done {
   min-width: 88px;
 }
+
+/* ---- Organ on iPhone sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* 2. Organ, iPhone sideways: the wheel no longer sits on top of the menu and off the bottom of the
+   screen. The screen on the left, the wheel on the right, Stretch up in the top row beside ✕. */
+.layout-phone-wide .cw-frame {
+  grid-template-rows: 44px minmax(0, 1fr);
+}
+
+.layout-phone-wide .cw-player {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  max-width: 760px;
+  gap: 20px;
+}
+
+.layout-phone-wide .cw-screen {
+  align-self: stretch;
+}
+
+.layout-phone-wide .cw-wheel {
+  width: min(260px, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 96px));
+  min-width: 0;
+}
+
+.layout-phone-wide .cw-stretch {
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+}

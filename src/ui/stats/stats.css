@@ -1072,3 +1072,45 @@
   display: block;
   border-left: 1px solid var(--card-edge);
 }
+
+/* ---- Stats sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* 3. Stats sideways: the record reads in one line (G W L RS RA) and the rates in one line
+   (AVG OBP SLG OPS), each centered in half the column with bigger numbers, instead of wrapping
+   three-and-two. */
+.layout-phone-wide .st-summary > .st-rec,
+.layout-wide .st-summary > .st-rec {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: center;
+}
+
+.layout-phone-wide .st-summary > .st-rec-rates,
+.layout-wide .st-summary > .st-rec-rates {
+  flex: 1 1 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+}
+
+.layout-wide .st-summary .st-rec-v {
+  font-size: calc(40 * var(--u));
+}
+
+.layout-wide .st-summary .st-rec-rates .st-rec-v {
+  font-size: calc(30 * var(--u));
+}
+
+/* 6. Stats, iPhone sideways: the record and the rates sit together at the top of their column at a
+   larger size, so both lines are whole on the first screen (stretched to the leaders' height, the
+   rates ran off the bottom). */
+.layout-phone-wide .st-summary > .st-rec,
+.layout-phone-wide .st-summary > .st-rec-rates {
+  flex: none;
+  padding-block: 14px;
+}
+
+.layout-phone-wide .st-summary .st-rec-v {
+  font-size: calc(34 * var(--u));
+}
+
+.layout-phone-wide .st-summary .st-rec-rates .st-rec-v {
+  font-size: calc(26 * var(--u));
+}

@@ -2266,3 +2266,35 @@ a.pk-directions {
   background-color: var(--paper-rule) !important;
   box-shadow: inset 4px 0 0 var(--seg-on-bg);
 }
+
+/* ---- Team and Scout sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* 4. Team sideways: the team header takes one compact block (smaller pennant, players count and
+   Edit Team on one line), so the roster starts higher in the list column. */
+.layout-phone-wide .tm-head,
+.layout-wide .tm-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.layout-phone-wide .tm-head-top,
+.layout-wide .tm-head-top {
+  grid-column: 1 / -1;
+}
+
+.layout-phone-wide .tm-head-top svg {
+  width: 64px;
+  height: auto;
+}
+
+.layout-phone-wide .tm-head-actions,
+.layout-wide .tm-head-actions {
+  justify-self: end;
+}
+
+/* 5. Scout, iPhone sideways: the explainer (three lines in the narrow list column) steps aside so all
+   five opponents fit; it stays upright, on iPad, and whenever there are no opponents yet. */
+.layout-phone-wide .sk-split-list > .sk-row-note {
+  display: none;
+}

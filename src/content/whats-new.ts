@@ -10,6 +10,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.09-1',
+    headline: 'Room to Spare',
+    lines: ['On an iPad held sideways, the scoreboard runs top to bottom with bigger bases and Last Plays fills in under the keys; held upright, Scout and Team set the list beside the team or player. Turn an iPhone sideways and the Organ puts its menu beside the wheel, and Stats lines up the record and the rates one row each.'],
+  },
+  {
     version: '2026.12.07-2',
     headline: 'A Fresh Program Book',
     lines: ['Help, the tours, and the messages got a careful read and now match the app as it plays: the scoring buttons, the Organ, the sounds, and what to do when a backup won’t open. On the Depth Chart, a thin spot now says Only 1 or None right beside the position.'],

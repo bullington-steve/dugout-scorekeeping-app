@@ -16,7 +16,7 @@ import { patch, pennant } from '../teammark.ts';
 import { findOpponent } from '../../store/model.ts';
 import { openSheet } from '../sheet.ts';
 import { legend, pct, splits, sprayChart, type Splits } from '../stats/spray.ts';
-import { isSideways, markChosen, splitView } from '../split.ts';
+import { hasSplitRoom, markChosen, splitView } from '../split.ts';
 
 /** The fielding hint for where a team or hitter hits it. */
 export function sideHint(sp: Splits): string {
@@ -108,7 +108,7 @@ export class ScoutScreen {
     ];
     // Sideways (Dec 5): the list on the left and the chosen team's clipboard on the right,
     // the first team chosen when the screen opens.
-    const split = isSideways() && rows.length ? splitView('Opponent', content) : null;
+    const split = hasSplitRoom() && rows.length ? splitView('Opponent', content) : null;
     this.el.replaceChildren(header, ...(split ? [split.el] : content));
     if (split) {
       const at = Math.max(0, names.indexOf(this.chosen ?? ''));

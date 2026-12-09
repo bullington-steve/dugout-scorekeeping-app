@@ -107,6 +107,13 @@ function sizeColumns(root: HTMLElement, zoom: BookZoom): void {
     col = Math.max(min, Math.floor((avail / n) * 100) / 100);
   }
   grid.style.setProperty('--bk-col', `${col}px`);
+  // Dec 9: when every inning there is fits with room left over (iPad sideways), widen the innings
+  // so the page ends flush with the card instead of leaving a blank strip on the right.
+  if (zoom !== 'page') {
+    const left = wrap.clientWidth - grid.getBoundingClientRect().width;
+    const inns = grid.querySelector('tbody tr')?.querySelectorAll('.bk-cell').length ?? 0;
+    if (left > 1 && inns) grid.style.setProperty('--bk-col', `${Math.floor((col + left / inns) * 100) / 100}px`);
+  }
   // Where the names' columns end: a wide inning's number sticks just right of them.
   grid.style.setProperty('--bk-pin', `${num.getBoundingClientRect().width + batter.getBoundingClientRect().width}px`);
   grid.style.setProperty('--bk-row', `${row}px`);
