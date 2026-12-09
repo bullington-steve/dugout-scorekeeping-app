@@ -1,6 +1,6 @@
 # Order: the handoff branch becomes the way work arrives
 
-**Status:** Ready. Steve's yes, Dec 9 (Head Architect chat: "rather than code handoffs, can we just structure a living document… that the coding bot can access as well as any bots in this project?").
+**Status:** Done, `e6e8b2e`, version 2026.12.09-2 (Steve's yes, Dec 9: "rather than code handoffs, can we just structure a living document… that the coding bot can access as well as any bots in this project?"). Report: [reports/2026-12-09-handoff-setup.md](../reports/2026-12-09-handoff-setup.md). One step left for Steve: deleting `scout-mockup` (see the report).
 **Written by:** Head Architect, Dec 9.
 **Saved data:** none. **App version bump:** no (docs only, unless step 5 touches the app).
 
