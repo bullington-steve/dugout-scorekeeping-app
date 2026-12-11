@@ -2,13 +2,13 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 9, 2026, by the Head Architect. **Live version:** 2026.12.09-1 (`3938559`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 11, 2026, by the Head Architect. **Live version:** 2026.12.09-2 (`e6e8b2e`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
 Steve said yes. Build in this order, then report.
 
-1. [Handoff setup](orders/2026-12-09-handoff-setup.md): record this branch in CLAUDE.md, finish the carry-overs, tidy `scout-mockup`.
+1. [Hardening before strangers](orders/2026-12-11-going-public-hardening.md): a Content Security Policy, backups that can only show text, Steve's name out of four code comments, and the address decision recorded in BACKLOG.
 
 ## Building now
 
@@ -22,9 +22,13 @@ Nothing.
 
 Things only Steve can do on his iPhone or in person. Building doesn't wait on these.
 
+- [ ] **GitHub sign-in:** two-factor sign-in (passkey or authenticator app), a strong unique password, recovery codes saved. A must before strangers install, since whoever controls the account controls every installed copy's next update.
+- [ ] **Delete `scout-mockup`:** fully merged; the bot's access can't delete branches. The repo's **Branches** page, then the trash can beside it.
+- [ ] **Web address:** stays on github.io for now (Dec 11). Decide on a paid domain before inviting strangers, not after.
 - [ ] **Install guide** on his iPhone 16: does each drawn step match what Safari shows?
 - [ ] **Taps land right** on the Game keys (Show Where Taps Land helps).
 - [ ] **Offline:** close the app, turn on Airplane Mode, open it.
+- [ ] **Update while open** (shipped Dec 9): with the app open, wait for a push to go live, then open the Book and check the handwriting still shows.
 - [ ] **Sound:** organ, PA voice, the intro's bat and cheer, sound through Silent.
 - [ ] **VoiceOver:** about ten minutes, before any claim about blind scorekeepers.
 - [ ] **Backup round trip:** save a backup, remove the Home Screen app, add it again, restore.
@@ -44,6 +48,7 @@ Pulled from BACKLOG when Steve picks the next batch. Nothing here gets built unt
 
 | Date | Version | What |
 | --- | --- | --- |
+| Dec 9 | 2026.12.09-2 | Handoff branch in CLAUDE.md; an app left open keeps its offline copy when a new version lands; BACKLOG duplicates removed |
 | Dec 9 | 2026.12.09-1 | Sideways and iPad cleanup: iPad Game fills the screen, Organ beside its wheel, Stats one row each, compact Team header, flush Book, split views on iPad upright |
 | Dec 7 | 2026.12.07-2 | The writer's words batch: Help, tours, settings notes, errors, install note; Depth Chart word tags |
 | Dec 7 | 2026.12.07-1 | Sideways layouts on every tab |
