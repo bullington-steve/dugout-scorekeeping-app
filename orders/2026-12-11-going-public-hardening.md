@@ -1,6 +1,6 @@
 # Order: hardening before strangers use ScoreKept
 
-**Status:** Ready. Steve's yes, Dec 11 (Head Architect chat: "Put the orders on the board.", answering the three hardening items).
+**Status:** Done, `43ce9f4` and `8f957da`, version 2026.12.14-1 (Steve's yes, Dec 11: "Put the orders on the board."). Report: [reports/2026-12-11-going-public-hardening.md](../reports/2026-12-11-going-public-hardening.md). One question for Steve in the report (CSV formulas).
 **Written by:** Head Architect, Dec 11.
 **Saved data:** none expected. If any step would change what's saved, stop and list it in the report. **App version bump:** yes (steps 1 and 2 change the app), with README, Help if it mentions the change, and What's New per CLAUDE.md.
 
