@@ -617,7 +617,7 @@ html.organ-open body::before {
   min-width: 88px;
 }
 
-/* ---- Organ on iPhone sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* ---- Organ on iPhone sideways (Dec 9, from the Head Architect's proposal) ---- */
 /* 2. Organ, iPhone sideways: the wheel no longer sits on top of the menu and off the bottom of the
    screen. The screen on the left, the wheel on the right, Stretch up in the top row beside ✕. */
 .layout-phone-wide .cw-frame {

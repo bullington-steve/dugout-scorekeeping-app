@@ -12,6 +12,16 @@ import { migrate, validate, withDefaults } from './storage.ts';
 
 export const BACKUP_FORMAT = 'scorekept-backup';
 
+/**
+ * Far bigger than any real backup (Dec 11): a whole team's walk-up songs as full tracks come to
+ * about 150 MB. A bigger file isn't a ScoreKept backup, and reading it could stall the iPhone.
+ */
+export const MAX_BACKUP_BYTES = 250 * 1024 * 1024;
+
+export function backupTooBig(bytes: number): boolean {
+  return bytes > MAX_BACKUP_BYTES;
+}
+
 interface BackupFile {
   format: typeof BACKUP_FORMAT;
   /** Bump if the wrapper itself changes. */

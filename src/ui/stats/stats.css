@@ -1073,7 +1073,7 @@
   border-left: 1px solid var(--card-edge);
 }
 
-/* ---- Stats sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* ---- Stats sideways (Dec 9, from the Head Architect's proposal) ---- */
 /* 3. Stats sideways: the record reads in one line (G W L RS RA) and the rates in one line
    (AVG OBP SLG OPS), each centered in half the column with bigger numbers, instead of wrapping
    three-and-two. */

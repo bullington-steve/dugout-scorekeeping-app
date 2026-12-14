@@ -2267,7 +2267,7 @@ a.pk-directions {
   box-shadow: inset 4px 0 0 var(--seg-on-bg);
 }
 
-/* ---- Team and Scout sideways (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* ---- Team and Scout sideways (Dec 9, from the Head Architect's proposal) ---- */
 /* 4. Team sideways: the team header takes one compact block (smaller pennant, players count and
    Edit Team on one line), so the roster starts higher in the list column. */
 .layout-phone-wide .tm-head,

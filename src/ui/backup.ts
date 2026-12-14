@@ -4,7 +4,7 @@
  * Restoring replaces everything on this iPhone, so it asks first.
  */
 import type { App } from '../app/app.ts';
-import { makeBackup, readBackup } from '../store/backup.ts';
+import { backupTooBig, makeBackup, readBackup } from '../store/backup.ts';
 import { shareFile } from '../store/share.ts';
 import { SoundStore } from '../store/sounds.ts';
 import { QUARANTINE_PREFIX } from '../store/storage.ts';
@@ -52,7 +52,8 @@ export function openBackup(app: App): void {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
-    const result = readBackup(await file.text());
+    // Too big to be a backup: the plain message, without reading it (Dec 11).
+    const result: ReturnType<typeof readBackup> = backupTooBig(file.size) ? { ok: false, why: 'not-a-backup' } : readBackup(await file.text());
     if (!result.ok) {
       const why = {
         'not-json': 'That file isn’t a ScoreKept backup. Pick one named scorekept-backup with a date.',

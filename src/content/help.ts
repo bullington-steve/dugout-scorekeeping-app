@@ -14,7 +14,7 @@ export const PRIVACY: string[] = [
   'Everything you score stays on this iPhone: your team, games, stats, sounds, and settings. There’s no account, no sign-in, no ads, and no tracking. ScoreKept doesn’t collect anything about you or your team.',
   'It goes online only when you use one of these. Weather: once a game is under way, ScoreKept asks your iPhone for its location (you can say no), rounds it to about a kilometer, and asks Open-Meteo for the weather at the field. Discord: a poll or recap you post goes to your channel. The links stay on this iPhone and are never in a backup. Directions: Apple Maps opens with the park’s name when you tap it.',
   'Backups are files you save yourself, in Files or iCloud Drive or wherever you choose. Send Feedback puts your note (and, if you leave it on, the error log) in an email to ScoreKeptApp@gmail.com or on the clipboard; nothing is sent until you tap Send yourself.',
-  'Updates come from the same web address the app was installed from. Deleting ScoreKept from the Home Screen deletes everything it kept.',
+  'Updates come from the same web address the app was installed from, and the app loads only its own files: nothing from anywhere else can run inside it. A backup someone else sends you can only fill in names and games, never do anything. Deleting ScoreKept from the Home Screen deletes everything it kept.',
 ];
 
 /** About (Nov 16): who made what, in plain words. Keep in step with the README's Credits. */

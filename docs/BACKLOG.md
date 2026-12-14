@@ -13,6 +13,12 @@ After the Game polish (2026.11.15-1), in this order. Mock up visual changes befo
 
 Then from the Master Spec, for slowpitch: the spatial Defense field view (a second view of the Defense card, never replacing the inning grid), Lineups with Active and Bench, Scout batter cards (AVG, HR, RBI, spray tendencies), the rules matrix for the league's own rule sets. (iPad split view: built Dec 5 and Dec 9.)
 
+## Going public (Steve, Dec 11)
+
+- **The address stays `bullington-steve.github.io/dugout-scorekeeping-app/` for now.** Before strangers are invited, Steve decides whether to buy a domain (paid, so ask first).
+- **Moving later** means each user saves a backup, installs from the new address, and restores, since a Home Screen app's data belongs to its address. A later idea: a guided **Move to New Address** step that makes the backup and shows the new link.
+- **Built (2026.12.14-1):** the Content Security Policy and text-only backups (MASTER_SPEC, Hardening).
+
 ## Later: baseball and App Store only
 
 Behind a future baseball (or fastpitch) rule set, not next: Bullpen, Throws handedness, steal threats in Scout, the PITCHES counter, the fastpitch and baseball scoreboard modules, and simulator steals. CS, PO, WP, and PB are already built and already hidden unless a rule set turns stealing or wild-pitch advances on. Core Haptics needs an App Store app (Apple's paid developer program): ask Steve first. The scoreboard power-on splash is dropped (static launch image only).

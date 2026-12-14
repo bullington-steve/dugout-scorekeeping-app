@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Content Security Policy (Dec 11): the page may load only its own files and talk only to the weather and Discord.
+         GitHub Pages can't send headers, so it lives here; vite.config.ts loosens it for the developer preview only. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://discord.com https://canary.discord.com https://ptb.discord.com https://discordapp.com https://canary.discordapp.com https://ptb.discordapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f3efe4" media="(prefers-color-scheme: light)" />

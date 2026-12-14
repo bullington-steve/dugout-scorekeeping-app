@@ -66,3 +66,16 @@ describe('no pinch-zoom (Nov 12: "the screen is what it is")', () => {
     expect(viewport).toMatch(/user-scalable=no/);
   });
 });
+
+describe('the owner’s name stays out of the app’s code (Dec 6, Dec 11)', () => {
+  const hits = (text: string) => [...text.matchAll(/\bSteve\b/gi)].map((m) => m[0]);
+  it('no file under src, comments included, carries the name', () => {
+    const bad = sourceFiles(src, ['.ts', '.css', '.js', '.json', '.txt', '.html']).filter((f) => hits(read(f)).length).map((f) => rel(root, f));
+    expect(bad).toEqual([]);
+  });
+  it('bites: catches the name in code and in comments', () => {
+    expect(hits('/* approved by Steve */')).toHaveLength(1);
+    expect(hits("const who = 'steve';")).toHaveLength(1);
+    expect(hits('/* approved by the Head Architect */')).toHaveLength(0);
+  });
+});

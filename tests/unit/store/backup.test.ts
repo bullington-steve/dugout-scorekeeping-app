@@ -1,7 +1,9 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_BACKUP_BYTES,
   SoundStore,
+  backupTooBig,
   backupFileName,
   base64ToBytes,
   bytesToBase64,
@@ -182,5 +184,15 @@ describe('song files in IndexedDB', () => {
     const big = new Uint8Array(5 * 1024 * 1024).fill(9);
     await store.put({ id: 'big', name: 'Big.mp3', type: 'audio/mpeg', bytes: big });
     expect((await store.get('big'))?.bytes.length).toBe(big.length);
+  });
+});
+
+describe('a file far too big to be a backup (Dec 11)', () => {
+  it('is turned away above 250 MB and let through below it', () => {
+    expect(MAX_BACKUP_BYTES).toBe(250 * 1024 * 1024);
+    expect(backupTooBig(MAX_BACKUP_BYTES + 1)).toBe(true);
+    expect(backupTooBig(MAX_BACKUP_BYTES)).toBe(false);
+    // The biggest real one: a dozen and a half full-length walk-up songs.
+    expect(backupTooBig(150 * 1024 * 1024)).toBe(false);
   });
 });

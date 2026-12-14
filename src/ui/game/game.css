@@ -2212,7 +2212,7 @@ html.gm-tight .gm-last {
   min-height: 44px;
 }
 
-/* ---- iPad sideways Game (Dec 9, from the Head Architect's proposal, approved by Steve) ---- */
+/* ---- iPad sideways Game (Dec 9, from the Head Architect's proposal) ---- */
 /* 1. Game, iPad sideways: fill the screen. The board grows down the left with Undo / Lineups /
    Defense under it; the keys take a comfortable fixed height on the right and Last Plays (today
    iPad-upright only) fills the space under them, so half the screen is no longer empty. */

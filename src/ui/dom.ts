@@ -14,6 +14,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   for (const [k, v] of Object.entries(attrs)) {
     if (v === undefined || v === null || v === false) continue;
     if (k === 'text') el.textContent = String(v);
+    // Through the style object, never a style attribute: the Content Security Policy
+    // (index.html, Dec 11) blocks style attributes written as text.
+    else if (k === 'style') el.style.cssText = String(v);
     else el.setAttribute(k, v === true ? '' : String(v));
   }
   for (const c of children) if (c !== null && c !== undefined && c !== false) el.append(c);
@@ -26,7 +29,8 @@ export function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs =
   const el = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v === undefined || v === null || v === false) continue;
-    el.setAttribute(k, String(v));
+    if (k === 'style') el.style.cssText = String(v);
+    else el.setAttribute(k, String(v));
   }
   el.append(...children);
   return el;

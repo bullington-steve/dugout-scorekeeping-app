@@ -37,11 +37,28 @@ function offlineCopy(): Plugin {
   };
 }
 
+/**
+ * The developer preview server injects styles and keeps a live-reload connection, which the
+ * Content Security Policy in index.html and sounds.html (Dec 11) would block. Loosen it there
+ * only; the published build keeps the policy exactly as written.
+ */
+function devPolicy(): Plugin {
+  return {
+    name: 'scorekept-dev-policy',
+    apply: 'serve',
+    transformIndexHtml(html) {
+      return html
+        .replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")
+        .replace("connect-src 'self'", "connect-src 'self' ws: wss:");
+    },
+  };
+}
+
 export default defineConfig({
   // Relative paths, so the app works at any GitHub Pages address
   // (a repo rename changes the address but not the build).
   base: './',
-  plugins: [offlineCopy()],
+  plugins: [offlineCopy(), devPolicy()],
   build: {
     target: ['safari16'],
     outDir: 'dist',

@@ -198,7 +198,7 @@ Questions, ideas, or something broken: **ScoreKeptApp@gmail.com**. In the app, *
 
 ## Privacy
 
-Everything you score stays on your iPhone: no account, no ads, no tracking. The app goes online for two things, only when you use them: the weather at the field (your location rounded to about a kilometer, sent to Open-Meteo, only if you allow it) and Discord posts to channels you set up. **Directions** in Parks & Fields opens Apple Maps with the park's name, only when you tap it. Send Feedback opens Mail with your note to ScoreKeptApp@gmail.com (or copies it), with a short error log if something broke; nothing is sent until you tap Send. The same words are in the app: **Settings**, **Privacy**.
+Everything you score stays on your iPhone: no account, no ads, no tracking. The app goes online for two things, only when you use them: the weather at the field (your location rounded to about a kilometer, sent to Open-Meteo, only if you allow it) and Discord posts to channels you set up. **Directions** in Parks & Fields opens Apple Maps with the park's name, only when you tap it. Send Feedback opens Mail with your note to ScoreKeptApp@gmail.com (or copies it), with a short error log if something broke; nothing is sent until you tap Send. The app loads only its own files and talks only to Open-Meteo and Discord (a Content Security Policy in `index.html`), and a backup from someone else can only ever show its names as text. The same words are in the app: **Settings**, **Privacy**.
 
 ## Credits
 

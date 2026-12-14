@@ -10,6 +10,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.14-1',
+    headline: 'Security at the Gate',
+    lines: ['ScoreKept now checks every ticket at the gate: it loads only its own files and talks only to the weather and your Discord channels. And a backup from another team shows its names as written, odd characters and all, and does nothing else.'],
+  },
+  {
     version: '2026.12.09-2',
     headline: 'Seventh-Inning Update',
     lines: ['When a new version arrives while ScoreKept is open, the version on the field keeps everything it needs, the handwriting included, until you close it. Close it fully and reopen it, and the new one is warmed up and ready.'],
