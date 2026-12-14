@@ -27,7 +27,7 @@
 
 ## Words to fix to match
 
-Help's Privacy and troubleshooting lines, About's Open-Meteo credit, README's Privacy section, MASTER_SPEC (Weather, Privacy), and BACKLOG (Gameday data: weather built; Stats by conditions stays an idea). Correct the Dec 14 What's New, or have the new entry say plainly that weather is back. In the house voice, for example: "Weather's back in the book: first-pitch conditions in the Scorekeeper section and on the Recap, and ScoreKept asks before it looks."
+Help's Privacy and troubleshooting lines, About's Open-Meteo credit, README's Privacy section, MASTER_SPEC (Weather, Privacy), and BACKLOG (Gameday data: weather built; Stats by conditions stays an idea). While in Help's Privacy section, change "stays on this iPhone" to wording that is right on an iPad too (the writer's Nov 27 item 23). Correct the Dec 14 What's New, or have the new entry say plainly that weather is back. In the house voice, for example: "Weather's back in the book: first-pitch conditions in the Scorekeeper section and on the Recap, and ScoreKept asks before it looks."
 
 ## Tests
 
