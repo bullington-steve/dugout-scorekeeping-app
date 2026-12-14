@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { IPHONE_16 } from '../helpers/checks.ts';
-import { freshApp, key } from '../helpers/app.ts';
+import { freshApp, key, testStyle } from '../helpers/app.ts';
 
 // The unification pass (Nov 18): every scrolling screen's last row scrolls fully clear of
 // the floating tab bar, lists are ruled rows with no old boxes, and rows highlight instead of pressing.
@@ -72,7 +72,7 @@ const SCREENS: [string, string | null][] = [
 for (const inset of [0, 34]) {
   for (const [tab, section] of SCREENS) {
     test(`${section ? `Stats, ${section}` : tab}: the last row scrolls fully clear of the tab bar${inset ? ', with the Home indicator area' : ''}`, async ({ page }) => {
-      if (inset) await page.addStyleTag({ content: `:root { --safe-bottom: ${inset}px !important; } body { padding-bottom: ${inset}px !important; }` });
+      if (inset) await testStyle(page, `:root { --safe-bottom: ${inset}px !important; } body { padding-bottom: ${inset}px !important; }`);
       await page.getByRole('tab', { name: tab }).click();
       if (section) await page.getByRole('group', { name: 'Stats Sections' }).getByRole('button', { name: section, exact: true }).click();
       const m = await lastRowClear(page, `#tab-${tab.toLowerCase()}`);

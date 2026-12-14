@@ -76,3 +76,16 @@ export async function restoreFile(page: Page, name: string, text: string): Promi
   await page.getByRole('dialog', { name: 'Replace Everything?' }).getByRole('button', { name: 'Restore This Backup' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Restored.' })).toBeVisible();
 }
+
+/**
+ * Test-only styles (a fake notch or Home indicator, the largest text). The Content Security
+ * Policy (Dec 11) refuses `page.addStyleTag`, as it should for anything inline; a constructed
+ * stylesheet is allowed, so the policy stays on in every test.
+ */
+export async function testStyle(page: Page, css: string): Promise<void> {
+  await page.evaluate((text) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  }, css);
+}

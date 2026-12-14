@@ -7,7 +7,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { simulateSeason, sheetRates, type Season, type SheetLine } from '../sim/hand-scorer.ts';
 import { contrastProblems, sideScroll, tapTargetProblems, wordProblems } from '../helpers/checks.ts';
-import { freshApp, key, startGame } from '../helpers/app.ts';
+import { freshApp, key, startGame, testStyle } from '../helpers/app.ts';
 import { emptyData } from '../../src/store/model.ts';
 
 const name = (id: string) => `Player ${id.slice(1)}`;
@@ -215,7 +215,7 @@ test('Book: a bat-around inning gets side-by-side boxes, and scrolled boxes slid
   // Scroll the innings under the pinned names (the screenshot, Nov 13): nothing paints over a name.
   const wrap = page.locator('.bk-grid-wrap');
   // The box pictures let taps through to their buttons; let them answer here so the check sees what's painted on top.
-  await page.addStyleTag({ content: '.bk-box-art, .bk-box-art * { pointer-events: auto !important; }' });
+  await testStyle(page, '.bk-box-art, .bk-box-art * { pointer-events: auto !important; }');
   await wrap.evaluate((el) => el.scrollIntoView({ block: 'start' }));
   for (const x of [40, 90, 140, 200, 260]) {
     await wrap.evaluate((el, left) => (el.scrollLeft = left), x);

@@ -7,7 +7,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { contrastProblems, sideScroll, tapTargetProblems, wordProblems } from '../helpers/checks.ts';
-import { freshApp, key } from '../helpers/app.ts';
+import { freshApp, key, testStyle } from '../helpers/app.ts';
 
 test.use({ reducedMotion: 'reduce', serviceWorkers: 'block' });
 
@@ -67,7 +67,7 @@ async function sweep(page: Page, s: Setting, scheme: string): Promise<string[]> 
   const tab = (name: string) => page.getByRole('tab', { name, exact: true }).click();
 
   await freshApp(page);
-  if (s.text) await page.addStyleTag({ content: `html { font-size: ${s.text * 106.25}% !important; }` });
+  if (s.text) await testStyle(page, `html { font-size: ${s.text * 106.25}% !important; }`);
   await key(page, 'Look Around with Sample Data').click();
   await expect(page.getByRole('region', { name: 'Scoreboard' })).toBeVisible();
   await check('Game');
@@ -128,7 +128,7 @@ test('welcome and setup at the largest text and sideways', async ({ browser }) =
   for (const s of [SETTINGS[4]!, SETTINGS[3]!]) {
     const page = await browser.newPage({ viewport: s.viewport, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await freshApp(page, { welcome: true });
-    if (s.text) await page.addStyleTag({ content: `html { font-size: ${s.text * 106.25}% !important; }` });
+    if (s.text) await testStyle(page, `html { font-size: ${s.text * 106.25}% !important; }`);
     const problems: string[] = [];
     const where = async (w: string) => {
       const side = await sideScroll(page);

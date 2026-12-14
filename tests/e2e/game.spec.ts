@@ -5,7 +5,7 @@ import { emptyData, newTeam } from '../../src/store/model.ts';
 import { rules as ruleSet, OURS } from '../helpers/game.ts';
 import type { GameEvent } from '../../src/engine/types.ts';
 import { FIT_HEADROOM, IPHONE_16, contrastProblems, fontsReady, sideScroll, tapTargetProblems, wordProblems } from '../helpers/checks.ts';
-import { boardWords, freshApp, key, restoreFile, startGame } from '../helpers/app.ts';
+import { boardWords, freshApp, key, restoreFile, startGame, testStyle } from '../helpers/app.ts';
 
 const live = (page: Page) => page.locator('.sk-live');
 
@@ -301,7 +301,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ width: 393, height: 852 });
     await gameInProgress(page, true, true);
-    await page.addStyleTag({ content: ':root { --safe-top: 59px !important; --safe-bottom: 34px !important; }' });
+    await testStyle(page, ':root { --safe-top: 59px !important; --safe-bottom: 34px !important; }');
     // A real iPhone has its safe areas from the first frame; tell the page its shape changed, as iOS does.
     await page.evaluate(() => window.dispatchEvent(new Event('resize')));
     const plays = ['Single', 'Strikeout Swinging', 'Single', 'Strikeout Swinging', 'Strikeout Swinging'];
@@ -559,7 +559,7 @@ for (const [name, width, height, top, bottom] of DEVICES) {
   test(`fits ${name} (${width} × ${height}) with no scrolling`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await gameInProgress(page, true, true);
-    await page.addStyleTag({ content: `:root { --safe-top: ${top}px !important; --safe-bottom: ${bottom}px !important; }` });
+    await testStyle(page, `:root { --safe-top: ${top}px !important; --safe-bottom: ${bottom}px !important; }`);
     await page.evaluate(() => window.dispatchEvent(new Event('resize')));
     await expect(page.locator('.gm-pad')).toBeVisible();
     const m = await page.evaluate(() => {
@@ -583,7 +583,7 @@ for (const [name, width, height, top, bottom] of DEVICES) {
 test('the pad refits when the tab bar moves after launch, without a tab change', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await gameInProgress(page, true, true);
-  await page.addStyleTag({ content: ':root { --safe-top: 59px !important; --safe-bottom: 34px !important; }' });
+  await testStyle(page, ':root { --safe-top: 59px !important; --safe-bottom: 34px !important; }');
   // No resize event: wait for the Game screen's own check.
   const gap = () => page.evaluate(() => ({
     scroll: document.documentElement.scrollHeight - innerHeight,
