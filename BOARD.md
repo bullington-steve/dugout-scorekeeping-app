@@ -17,6 +17,8 @@ Nothing.
 ## Held (needs Steve's yes before building)
 
 - **CSV export guard** (from the Dec 14 report): a name starting with `=`, `+`, `-`, or `@` goes into Export Batting and Export Games as is, and a spreadsheet would treat it as a formula. The fix puts a `'` in front so it shows as text. Head Architect recommends yes.
+- **Weather words** (found Dec 14): weather has been off since Nov 14 (Steve's call, MASTER_SPEC), but Help's Privacy and troubleshooting lines, About's credit, MASTER_SPEC's Privacy line, and the Dec 14 What's New still say the app uses it. Fix the words to match; the policy can keep allowing Open-Meteo so weather can come back. Head Architect recommends yes.
+- **A home for weather** (BACKLOG, Gameday data): bring it back somewhere other than the live board: the Book's game header, the Recap picture, or Stats. Steve's pick, or leave it parked.
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
@@ -29,7 +31,7 @@ Things only Steve can do on his iPhone or in person. Building doesn't wait on th
 - [ ] **Install guide** on his iPhone 16: does each drawn step match what Safari shows?
 - [ ] **Taps land right** on the Game keys (Show Where Taps Land helps).
 - [ ] **Offline:** close the app, turn on Airplane Mode, open it.
-- [ ] **With the new security lock** (shipped Dec 14): the app installs, opens offline, plays sounds, shares a picture, loads the weather, and a Discord post goes through.
+- [ ] **With the new security lock** (shipped Dec 14): the app installs, opens offline, plays sounds, shares a picture, and a Discord post goes through. (No weather check: weather has been turned off since Nov 14.)
 - [ ] **Update while open** (shipped Dec 9): with the app open, wait for a push to go live, then open the Book and check the handwriting still shows.
 - [ ] **Sound:** organ, PA voice, the intro's bat and cheer, sound through Silent.
 - [ ] **VoiceOver:** about ten minutes, before any claim about blind scorekeepers.
