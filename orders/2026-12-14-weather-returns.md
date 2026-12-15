@@ -16,18 +16,22 @@
 
 1. **One explanation, once.** At the coin toss of the first real game (never the sample), before iOS's own prompt, show a ScoreKept sheet in the house's alert layout:
    - Title: **Weather for the Book**
-   - Body: "ScoreKept can write the weather at first pitch into the Book and onto the Recap picture. It asks your iPhone where the field is once per game, rounds it to about a kilometer, and sends only that to Open-Meteo for the weather. Nothing else leaves your iPhone."
-   - **Allow Location** (the primary action) and **Not Now** (a tool button). A line under them: "You can change this anytime in Settings, Book."
+   - Body: "ScoreKept can write the weather at first pitch into the Book and onto the Recap picture. Once a game, it asks where the field is, rounds that to about a kilometer, and sends only that to Open-Meteo for the weather."
+   - **Allow Location** (the primary action) and **Not Now** (a tool button). A line under them: "Change it anytime in Settings, Book."
 
-   Run the words past the house style. The writer may polish them later; the meaning stays.
+   (Writer's polish, Dec 14, `claude/writer-2026-12-14.md` Step 3; Steve's yes the same day.)
 2. **Allow Location** calls the iPhone's location then, so iOS shows its own prompt right after our explanation. **Not Now** saves "off" and never asks again on its own.
-3. **Settings, Book: a Weather at First Pitch switch**, with the explanation's second sentence under it. Turning it on asks iOS the same way. If iOS says no, the switch turns itself off, and the note under it says how to allow location for ScoreKept in the iPhone's Settings. Don't ask again.
+3. **Settings, Book: a Weather at First Pitch switch** with the note "Writes the weather at first pitch in the Book and on the Recap picture. Once a game, ScoreKept asks where the field is and rounds it to about a kilometer." Turning it on asks iOS the same way. If iOS says no, the switch turns itself off and the note reads: "Location is off for ScoreKept. Turn it on in Settings, Privacy & Security, Location Services." (The path is unconfirmed: say in the report that Steve checks it on his iPhone 16.) Don't ask again.
 4. **Ask iOS only when there's a reason:** only for a real game, only when the choice is "on", and at most once per game, at the coin toss. Check `navigator.permissions.query({ name: 'geolocation' })` first where it's supported, and never call the location API when it reports "denied". Keep the old rules: no high accuracy, a 15-second limit, two decimals, and nothing with no signal. If the weather can't be had at the coin toss, retry quietly through the first inning only (no location prompt beyond the first), then give up for that game.
 5. **Existing data:** a game that already has weather keeps it, and the Book shows it.
 
-## Words to fix to match
+## Words to fix to match (the writer's Dec 14 wording, Steve's yes)
 
-Help's Privacy and troubleshooting lines, About's Open-Meteo credit, README's Privacy section, MASTER_SPEC (Weather, Privacy), and BACKLOG (Gameday data: weather built; Stats by conditions stays an idea). While in Help's Privacy section, change "stays on this iPhone" to wording that is right on an iPad too (the writer's Nov 27 item 23). Correct the Dec 14 What's New, or have the new entry say plainly that weather is back. In the house voice, for example: "Weather's back in the book: first-pitch conditions in the Scorekeeper section and on the Recap, and ScoreKept asks before it looks."
+- **Help, Privacy, the Weather sentence:** "Weather: only with Weather at First Pitch on. At the coin toss, ScoreKept asks where the field is, rounds it to about a kilometer, and asks Open-Meteo for the weather."
+- **Help, Known Issues** (help.ts:46): "Weather needs a signal and location turned on for ScoreKept. Without either, the Book has no weather line for that game."
+- **Help, Privacy, iPhone-only lines** (help.ts:14–15): "Everything you score stays on your iPhone or iPad…" and "The links stay on this device…". (If the words order's device word lands first, use it here instead.)
+- **About:** the Open-Meteo credit stays. **README, Privacy**, **MASTER_SPEC** (Weather, Privacy), and **BACKLOG** (Gameday data: weather built; Stats by conditions stays an idea) to match.
+- **What's New:** "Weather is back in the Book: the conditions at first pitch, in the Scorekeeper section and on the Recap picture. ScoreKept asks before it looks." The Dec 14 entry ("…talks only to the weather and your Discord channels") becomes true again, so leave it.
 
 ## Tests
 

@@ -2,13 +2,15 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 14, 2026, by the Head Architect. **Live version:** 2026.12.14-1 (`8f957da`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 14, 2026 (evening), by the Head Architect. **Live version:** 2026.12.14-1 (`8f957da`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
 Steve said yes. Build in this order, then report.
 
 1. [Weather returns](orders/2026-12-14-weather-returns.md): the weather at first pitch in the Book's Scorekeeper section and on the Recap picture, never the live board; one explanation before iOS asks for location, a Settings switch, and the words fixed to match.
+2. [Writer's Dec 14 fixes and iPhone or iPad by device](orders/2026-12-14-words-and-device-name.md): five wording fixes, and the app says "iPad" on an iPad.
+3. [Handheld sound pack](orders/2026-12-14-handheld-sounds.md): a fifth pack of square-wave beeps, inspired by the old LED handheld games.
 
 ## Building now
 
@@ -16,6 +18,7 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
+- **Game Replay as a handheld, and a home-run blip on the board** (Dec 14 idea): needs a mockup first.
 - **CSV export guard** (from the Dec 14 report): a name starting with `=`, `+`, `-`, or `@` goes into Export Batting and Export Games as is, and a spreadsheet would treat it as a formula. The fix puts a `'` in front so it shows as text. Head Architect recommends yes.
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
