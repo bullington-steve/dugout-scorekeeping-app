@@ -38,7 +38,7 @@ export function openDepthChart(app: App): void {
   openSheet({
     title: 'Depth Chart',
     full: true,
-    body: [h('p', { class: 'sk-row-note' }, 'Who can play each position, from the positions on each player’s card. Positions tagged Only 1 or None need a backup.'), list],
+    body: [h('p', { class: 'sk-row-note' }, 'Who can play each position, from the positions on each player’s card. A position tagged Only 1 or None needs someone else who can play it.'), list],
     cancel: false,
   });
 }

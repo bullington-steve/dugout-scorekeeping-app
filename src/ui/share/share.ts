@@ -5,12 +5,13 @@
  */
 import type { App } from '../../app/app.ts';
 import { discordLinks, isWebhook, markPollPosted, pollPosted, postPicture, postPoll, postText, saveDiscordLinks } from '../../share/discord.ts';
-import { recapOf, recapText } from '../../share/recap.ts';
+import { recapOf, recapText, weatherWords } from '../../share/recap.ts';
 import type { SavedGame, ScheduledGame } from '../../store/model.ts';
 import { shareFile } from '../../store/share.ts';
 import { segmented, textField } from '../controls.ts';
 import { h, setText } from '../dom.ts';
 import { openSheet } from '../sheet.ts';
+import { deviceName } from '../platform.ts';
 import { dayText, whenText } from '../when.ts';
 import { drawRecap, drawScorecard } from './pictures.ts';
 
@@ -43,7 +44,7 @@ export function openShare(app: App, game: SavedGame): void {
     img.src = picture.toDataURL('image/png');
     img.alt =
       kind === 'recap'
-        ? `Recap picture: ${r.status}, ${r.us.name} ${r.us.r}, ${r.them.name} ${r.them.r}${r.stars[0] ? `. Game MVP ${r.stars[0].name}, ${r.stars[0].line}` : ''}.`
+        ? `Recap picture: ${r.status}, ${r.us.name} ${r.us.r}, ${r.them.name} ${r.them.r}${r.stars[0] ? `. Game MVP ${r.stars[0].name}, ${r.stars[0].line}` : ''}.${r.weather ? ` Weather at first pitch: ${weatherWords(r)}.` : ''}`
         : `Scorecard picture: the line score and ${team.name}’s Book page.`;
   };
   void draw();
@@ -161,7 +162,7 @@ export function openDiscord(onClose?: () => void): void {
       textField('Game Updates Channel', game, (v) => (game = v), { inputmode: 'url', autocapitalize: 'off', placeholder: 'https://discord.com/api/webhooks/…' }),
       test,
       status,
-      h('p', { class: 'sk-row-note' }, 'These links stay on this iPhone. They’re never in a backup, so add them again on a new device.'),
+      h('p', { class: 'sk-row-note' }, `These links stay on this ${deviceName()}. They’re never in a backup, so add them again on a new device.`),
     ],
     done: { label: 'Done', onClick: () => saveDiscordLinks({ polls, game }) },
     cancel: false,

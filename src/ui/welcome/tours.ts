@@ -32,7 +32,7 @@ export const TOURS: Tour[] = [
     name: 'The Basics',
     about: 'The five tabs and where everything lives.',
     steps: [
-      { tab: 'game', target: '#tabbtn-game', title: 'Game', text: 'Score the game here: the scoreboard on top, the scoring buttons under it.' },
+      { tab: 'game', target: '#tabbtn-game', title: 'Game', text: 'Score the game here, with the scoreboard and the scoring buttons.' },
       { tab: 'game', target: '.gm-new', title: 'New Game', text: 'Start a game: who’s here, the batting order, and your league’s rules.' },
       { tab: 'game', target: '.gm-board', title: 'The Scoreboard', text: 'The score, the inning, the outs, and who’s up. Tap a lit base to move a runner.' },
       { tab: 'game', target: '.gm-strip', title: 'Undo, Lineups, Defense', text: 'Undo takes back the last tap. Lineups handles subs; Defense is the whole field, inning by inning.' },

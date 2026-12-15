@@ -1,12 +1,24 @@
 /*
  * CSV export (Nov 25): season batting and the games list as spreadsheet files that open in
- * Numbers, Excel, or Google Sheets. Made on this iPhone from what was scored; nothing goes online.
+ * Numbers, Excel, or Google Sheets. Made on the device from what was scored; nothing goes online.
  */
 import { battingRates, type BattingCounts } from '../stats/batting.ts';
 
-/** One field: quoted when it holds a comma, quote, or line break (RFC 4180). */
+/**
+ * A text cell a spreadsheet could read as a formula (Dec 14): one that starts with =, +, -, @, a
+ * tab, or a carriage return gets a leading ' so it opens as plain text. Numbers stay numbers:
+ * the counts and scores are numbers in code (-3 included) and are never touched; only text is
+ * guarded (names, parks, opponents, jersey numbers as typed, and the rates, which never start
+ * with one of those characters).
+ */
+export function guard(v: string | number): string {
+  if (typeof v === 'number') return String(v);
+  return /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+}
+
+/** One field: guarded, then quoted when it holds a comma, quote, or line break (RFC 4180). */
 function field(v: string | number): string {
-  const s = String(v);
+  const s = guard(v);
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

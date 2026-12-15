@@ -30,6 +30,8 @@ export interface Recap {
   status: string;
   date: string;
   park: string;
+  /** Weather at First Pitch (Dec 14): the temperature and the sky, when the game has it. */
+  weather?: { temp: string; sky: string };
   us: RecapLine;
   them: RecapLine;
   /** Away first, as a line score is written. */
@@ -90,6 +92,7 @@ export function recapOf(game: SavedGame, team: Team, s: GameState = replay(game)
     status: s.final ? (innings !== game.setup.rules.innings ? `Final, ${innings} innings` : 'Final') : `${half} ${ORD(s.inning)}`,
     date: game.date,
     park: game.park,
+    ...(game.weather ? { weather: { temp: `${game.weather.tempF}°`, sky: game.weather.sky } } : {}),
     us: ours,
     them: theirs,
     lines: us === 'away' ? [ours, theirs] : [theirs, ours],
@@ -116,7 +119,7 @@ export function lineScoreText(r: Recap): string {
 export function recapText(r: Recap, when: string): string {
   const score = `${r.us.name} ${r.us.r}, ${r.them.name} ${r.them.r}`;
   const head = r.final ? `**${r.status.toUpperCase()}: ${score}**${r.result === 'W' ? ' (W)' : r.result === 'L' ? ' (L)' : ' (T)'}` : `**${score}** · ${r.status}`;
-  const lines = [head, [when, r.park].filter(Boolean).join(' · '), '```', lineScoreText(r), '```'];
+  const lines = [head, [when, r.park, weatherWords(r)].filter(Boolean).join(' · '), '```', lineScoreText(r), '```'];
   if (r.stars[0]) lines.push(`🏆 Game MVP: ${r.stars[0].name}, ${r.stars[0].line}`);
   if (r.stars.length > 1) lines.push(`Stars: ${r.stars.slice(1).map((s) => `${s.name}, ${s.line}`).join('; ')}`);
   const box = r.box.map((b) => `${b.name}: ${b.line}`);
@@ -129,4 +132,24 @@ export function recapText(r: Recap, when: string): string {
     }
   }
   return text.trim();
+}
+
+/** "68° Clear", or "68°" when the sky is left off to fit (Dec 14). */
+export function weatherWords(r: Recap, withSky = true): string {
+  if (!r.weather) return '';
+  return [r.weather.temp, withSky ? r.weather.sky : ''].filter(Boolean).join(' ');
+}
+
+/**
+ * The date · park · weather line, shortened until it fits: the sky goes first, then the park
+ * (Dec 14). `fits` measures a candidate line.
+ */
+export function placeLine(r: Recap, when: string, fits: (line: string) => boolean): string {
+  const tries = [
+    [when, r.park, weatherWords(r)],
+    [when, r.park, weatherWords(r, false)],
+    [when, weatherWords(r, false)],
+    [when],
+  ].map((parts) => parts.filter(Boolean).join(' · '));
+  return tries.find(fits) ?? tries[tries.length - 1]!;
 }

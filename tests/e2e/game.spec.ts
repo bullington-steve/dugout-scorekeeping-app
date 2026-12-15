@@ -390,6 +390,7 @@ test('the board fits 14–21 in the 12th at 393, 320, and 260 points', async ({ 
   // Ten more scoreless innings; with no run rule the game goes on.
   for (let i = 0; i < 10; i++) for (let k = 0; k < 6; k++) events.push(pa('K'));
   const data = emptyData();
+  data.prefs.weather = 'off';
   const team = newTeam('t', 'Diamond Dogs');
   team.abbr = 'DOGS';
   team.players = OURS.map((id) => ({ id, name: `Player ${id.slice(1)}`, number: '', positions: [] }));
@@ -458,30 +459,6 @@ test('never color alone: out keys are outlined, reach keys filled, and the out p
   for (let i = 0; i < 3 && !(await tag.evaluate((t) => t.classList.contains('gm-tag-on'))); i++) await key(page, 'Strike').click();
   await expect(tag).toHaveText('Out');
   await expect(tag).toBeVisible();
-});
-
-// Weather is off for now (Nov 14): a game never asks for the iPhone's location or calls out for it.
-test('a game never asks for location or calls a weather service', async ({ page, context }) => {
-  await context.grantPermissions(['geolocation']);
-  await context.setGeolocation({ latitude: 40.5853, longitude: -105.0844 });
-  await page.addInitScript(() => {
-    const geo = navigator.geolocation;
-    const asked = () => ((window as unknown as { __asked: number }).__asked = ((window as unknown as { __asked?: number }).__asked ?? 0) + 1);
-    if (geo) {
-      geo.getCurrentPosition = () => void asked();
-      geo.watchPosition = () => (asked(), 0);
-    }
-  });
-  let called = false;
-  page.on('request', (r) => {
-    if (r.url().includes('open-meteo')) called = true;
-  });
-  await freshApp(page);
-  await startGame(page);
-  await key(page, 'Single').click();
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => (window as unknown as { __asked?: number }).__asked ?? 0)).toBe(0);
-  expect(called).toBe(false);
 });
 
 test('the Organ’s Stretch button plays Take Me Out (Nov 16)', async ({ page }) => {

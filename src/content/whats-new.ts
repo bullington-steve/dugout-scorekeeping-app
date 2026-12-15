@@ -10,6 +10,15 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.15-1',
+    headline: 'Conditions at First Pitch',
+    lines: [
+      'Weather is back in the Book: the conditions at first pitch, in the Scorekeeper section and on the Recap picture. ScoreKept asks before it looks.',
+      'A new sound pack takes the field. Pick Handheld in Sounds & Walk-Up Songs for square-wave beeps from a pocket ballgame: a chirp for a hit, a buzz for an out, and a little run around the bases for a home run.',
+      'On an iPad, ScoreKept now says iPad where it talks about the device in your hands, and a few lines in Help read cleaner. A name that starts with an equals sign or a plus now exports to a spreadsheet as plain text.',
+    ],
+  },
+  {
     version: '2026.12.14-1',
     headline: 'Security at the Gate',
     lines: ['ScoreKept now checks every ticket at the gate: it loads only its own files and talks only to the weather and your Discord channels. And a backup from another team shows its names as written, odd characters and all, and does nothing else.'],

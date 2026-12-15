@@ -19,7 +19,8 @@ import { openEditTeam } from './team/editteam.ts';
 import { patch } from './teammark.ts';
 import { colorsText, openOpponentColors } from './opponent.ts';
 import { defaultAbbr } from '../store/model.ts';
-import { h, setText } from './dom.ts';
+import { h, setAttr, setText } from './dom.ts';
+import { DENIED_NOTE, SWITCH_NOTE, askLocation, locationState, weatherChoice } from './weather.ts';
 import { LAYOUT_NAMES, currentLayout } from './layout.ts';
 import { dayText, timeText } from './when.ts';
 import { confirm, openSheet, choose } from './sheet.ts';
@@ -30,7 +31,7 @@ import { discordStatus, openDiscord } from './share/share.ts';
 import { directionsUrl, placeName } from '../share/maps.ts';
 import { CONTACT_EMAIL, mailtoUrl } from '../share/contact.ts';
 import { icon } from './icons.ts';
-import { inSafariTab } from './platform.ts';
+import { deviceName, inSafariTab } from './platform.ts';
 import { openHomeScreenGuide } from './welcome/homescreen.ts';
 import { TOURS, openTutorials } from './welcome/tours.ts';
 import { openWelcome } from './welcome/welcome.ts';
@@ -140,6 +141,7 @@ export function openSettings(app: App): void {
               ),
             ]
           : []),
+        weatherRow(app),
       ),
       group(
         'Help',
@@ -226,8 +228,8 @@ function openDefaults(app: App): void {
         d.keepAwake,
         (v) => app.commit((x) => (x.defaults.keepAwake = v)),
         awakeMethod() === 'wake-lock'
-          ? 'Only while a game is in progress. This iPhone keeps the screen on by itself.'
-          : 'Only while a game is in progress. This iPhone needs a tiny silent video playing to stay on; it starts with your first tap in a game.',
+          ? `Only while a game is in progress. This ${deviceName()} keeps the screen on by itself.`
+          : `Only while a game is in progress. This ${deviceName()} needs a tiny silent video playing to stay on; it starts with your first tap in a game.`,
       ),
       h('h3', { class: 'sk-label' }, 'League Rules'),
       // Each team remembers its own (Nov 24): these are the active team's.
@@ -491,10 +493,10 @@ function openFeedback(): void {
   const count = errors.length === 1 ? 'One problem was' : `${errors.length < 10 ? ['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][errors.length] : errors.length} problems were`;
   const log = errors.length
     ? [
-        switchRow('Include Error Log', withLog, (v) => (withLog = v), `${count} noted on this iPhone, the latest ${when(errors[errors.length - 1]!.at)}. Adds what broke and when, to help track it down. No names or scores.`),
+        switchRow('Include Error Log', withLog, (v) => (withLog = v), `${count} noted on this ${deviceName()}, the latest ${when(errors[errors.length - 1]!.at)}. Adds what broke and when, to help track it down. No names or scores.`),
         h('details', { class: 'sk-details fb-log' }, h('summary', {}, 'Show the Error Log'), h('ul', {}, ...errorLines(errors, when).map((l) => h('li', {}, l)))),
       ]
-    : [h('p', { class: 'sk-row-note' }, 'No problems noted on this iPhone. If something breaks, a short line about it is kept here to add to your note.')];
+    : [h('p', { class: 'sk-row-note' }, `No problems noted on this ${deviceName()}. If something breaks, a short line about it is kept here to add to your note.`)];
   openSheet({
     title: 'Send Feedback',
     body: [
@@ -543,4 +545,43 @@ function openAbout(): void {
 
 function openPrivacy(): void {
   openSheet({ title: 'Privacy', body: PRIVACY.map((p) => h('p', {}, p)), cancel: false });
+}
+
+/**
+ * Weather at First Pitch (Dec 14). Turning it on asks iOS for location once; if iOS says no,
+ * the switch turns itself off and the note says where to turn location on.
+ */
+function weatherRow(app: App): HTMLElement {
+  let on = weatherChoice(app.data) === 'on';
+  const knob = h('span', { class: 'sk-switch', 'aria-hidden': 'true' }, h('span', { class: 'sk-switch-knob' }));
+  const button = h('button', { type: 'button', role: 'switch', class: 'sk-row sk-row-switch', 'aria-checked': String(on) }, h('span', { class: 'sk-row-label' }, 'Weather at First Pitch'), knob);
+  const note = h('p', { class: 'sk-row-note' }, SWITCH_NOTE);
+  const show = (denied: boolean) => {
+    setAttr(button, 'aria-checked', String(on));
+    setText(note, denied ? DENIED_NOTE : SWITCH_NOTE);
+  };
+  button.addEventListener('click', async () => {
+    on = !on;
+    show(false);
+    if (!on) {
+      app.commit((d) => (d.prefs.weather = 'off'));
+      return;
+    }
+    const state = await locationState();
+    const answer = state === 'denied' || state === 'granted' ? state : await askLocation();
+    if (answer === 'denied') {
+      on = false;
+      app.commit((d) => (d.prefs.weather = 'off'));
+      show(true);
+      return;
+    }
+    app.commit((d) => (d.prefs.weather = 'on'));
+  });
+  // Location already off for ScoreKept: the switch can't work, and the note says where to fix it.
+  void locationState().then((state) => {
+    if (state !== 'denied') return;
+    on = false;
+    show(true);
+  });
+  return h('div', { class: 'sk-row-group' }, button, note);
 }

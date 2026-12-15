@@ -85,6 +85,13 @@ export const MIGRATIONS: Record<number, Migration> = {
     schemaVersion: 5,
     teams: (Array.isArray(doc.teams) ? doc.teams : []).map((t) => (isRecord(t) && typeof t.lineupStyle !== 'string' ? { ...t, lineupStyle: 'spread' } : t)),
   }),
+  // Schema 6 (Dec 14): Weather at First Pitch. Nobody has answered the explanation yet, so every
+  // existing season starts on 'ask'; games that already have weather keep it.
+  5: (doc) => ({
+    ...doc,
+    schemaVersion: 6,
+    prefs: { ...(isRecord(doc.prefs) ? doc.prefs : {}), weather: isRecord(doc.prefs) && typeof doc.prefs.weather === 'string' ? doc.prefs.weather : 'ask' },
+  }),
 };
 
 /** Bring an older document (saved data or a backup's) up to today's schema, one step at a time. */

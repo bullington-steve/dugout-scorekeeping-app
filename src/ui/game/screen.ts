@@ -31,7 +31,7 @@ import { openOrgan } from '../sound/organ.ts';
 import { fadeAll, nowPlaying, onPlaying, playTune, playWalkup } from '../sound/player.ts';
 import { dueUp } from '../../sound/director.ts';
 import { openShare, pollPosted, whoIsIn } from '../share/share.ts';
-import { inSafariTab, markSeen, seen } from '../platform.ts';
+import { deviceName, inSafariTab, markSeen, seen } from '../platform.ts';
 import { openHomeScreenGuide } from '../welcome/homescreen.ts';
 import { openDefenseCard } from './defensecard.ts';
 
@@ -339,7 +339,7 @@ export class GameScreen {
       title: 'Saved to Season',
       body: [
         h('p', { class: 'gm-saved-result' }, `${res} ${text.score} vs ${game.opponent}`),
-        h('p', { class: 'sh-message' }, 'A backup keeps this season safe if anything happens to this iPhone.'),
+        h('p', { class: 'sh-message' }, `A backup keeps this season safe if anything happens to this ${deviceName()}.`),
         backUp,
         share,
       ],

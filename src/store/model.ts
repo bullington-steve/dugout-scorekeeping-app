@@ -8,7 +8,7 @@ import { DEFAULT_RULE_SET_ID, defaultRules, type RuleSet, type Rules } from '../
 import type { GameRecord, LineupPos } from '../engine/types.ts';
 
 /** Bump when the shape changes, and add a migration in storage.ts. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export type BatsSide = 'R' | 'L' | 'S';
 
@@ -54,7 +54,7 @@ export type SoundMoment = 'hit' | 'walk' | 'run' | 'homerun' | 'strikeout' | 'bi
 export interface AudioPrefs {
   /** Play Walk-Up Songs Automatically. */
   autoWalkup?: boolean;
-  pack?: 'classic' | 'little' | 'big' | 'quiet';
+  pack?: 'classic' | 'little' | 'big' | 'handheld' | 'quiet';
   /** Kept so older saves still read; ignored since the Hammond became the only voice (2026.11.12-15). */
   voice?: 'hammond' | 'calliope' | 'pipe';
   echo?: 'off' | 'gym' | 'ballpark' | 'stadium';
@@ -238,6 +238,11 @@ export interface AppData {
     includeLive?: boolean;
     /** Sounds & Walk-Up Songs (SPEC §13). Missing = the defaults in src/sound/settings.ts. */
     audio?: AudioPrefs;
+    /**
+     * Weather at First Pitch (schema 6, Dec 14): 'ask' until the explanation is answered at the
+     * first real coin toss, then 'on' or 'off' (Settings, Book).
+     */
+    weather: 'ask' | 'on' | 'off';
   };
   /** Anything from a first-version backup the rebuild doesn't use yet, kept so nothing is lost. */
   legacyV1?: Record<string, unknown>;
@@ -269,7 +274,7 @@ export function emptyData(): AppData {
     toursDone: {},
     lastBackup: null,
     sample: false,
-    prefs: { sound: null, tapRings: false },
+    prefs: { sound: null, tapRings: false, weather: 'ask' },
   };
 }
 

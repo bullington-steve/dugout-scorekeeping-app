@@ -42,6 +42,13 @@ export const PACKS: { id: NonNullable<AudioPrefs['pack']>; name: string; about: 
     tunes: { hit: 'g-hit', walk: 'g-walk', run: 'g-run', homerun: 'charge', takeLead: 'take-the-lead', tie: 'g-tie', rally: 'charge', strikeout: 'three-strikes', bigout: 'g-big-out', sideRetired: 'shave-haircut', win: 'hallelujah', otherOut: 'none' },
   },
   {
+    id: 'handheld',
+    name: 'Handheld',
+    // Dec 14: square-wave beeps through a tiny speaker, in place of the organ for game moments only.
+    about: 'Square-wave beeps from a pocket ballgame: a chirp for a hit, a buzz for an out, a little run around the bases for a homer.',
+    tunes: { hit: 'hh-hit', walk: 'hh-walk', run: 'hh-run', homerun: 'hh-homerun', takeLead: 'hh-lead', tie: 'hh-tie', rally: 'hh-rally', strikeout: 'hh-strikeout', bigout: 'hh-bigout', sideRetired: 'hh-side', win: 'hh-win', otherOut: 'none' },
+  },
+  {
     id: 'quiet',
     name: 'Quiet',
     about: 'Walk-ups only.',
@@ -70,7 +77,8 @@ export function audioPrefs(d: AppData): ResolvedAudio {
     // Setup asks; a device that was never asked plays sound (the speaker button turns it off).
     on: d.prefs.sound !== false,
     autoWalkup: a.autoWalkup ?? true,
-    pack: a.pack ?? 'classic',
+    // A pack this version doesn't know (a backup from a newer app) plays Classic Ballpark.
+    pack: PACKS.some((p) => p.id === a.pack) ? a.pack! : 'classic',
     // Hammond only (Nov 12). A device that saved Calliope or Pipe Organ still plays the Hammond.
     voice: 'hammond',
     // Standard sound (Nov 13): the plain organ with a short echo, best from the iPhone itself.

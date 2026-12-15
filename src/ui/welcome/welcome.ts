@@ -17,7 +17,7 @@ import { BulbText } from '../game/bulbs.ts';
 import { drawBase } from '../game/board.ts';
 import { goTo } from '../nav.ts';
 import { openNewGame } from '../newgame.ts';
-import { reduceMotion } from '../platform.ts';
+import { deviceName, reduceMotion } from '../platform.ts';
 import { loadSample } from '../sample.ts';
 import { colorGroups, scorebugPreview } from '../team/editteam.ts';
 import { POSITION_OPTIONS } from '../team/player.ts';
@@ -350,7 +350,7 @@ export function openSetup(app: App): void {
           ),
           startGame,
           myTeam,
-          h('p', { class: 'wl-tip' }, h('strong', {}, 'Tip: '), 'Keep ScoreKept on your Home Screen, and save a backup after every game (Settings, Backup & Restore). Your season lives only on this iPhone.'),
+          h('p', { class: 'wl-tip' }, h('strong', {}, 'Tip: '), `Keep ScoreKept on your Home Screen, and save a backup after every game (Settings, Backup & Restore). Your season lives only on this ${deviceName()}.`),
         ];
       },
     },

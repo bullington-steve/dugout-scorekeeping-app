@@ -35,6 +35,7 @@ import { rulesEditor } from './rules.ts';
 import { choose, openSheet } from './sheet.ts';
 import { POSITION_OPTIONS, avatar, openPlayerEditor, posLabel, positionsText } from './team/player.ts';
 import { dayText } from './when.ts';
+import { weatherAtToss } from './weather.ts';
 
 type Step = 'who' | 'lineup' | 'details' | 'toss';
 const STEPS: { id: Step; title: string }[] = [
@@ -501,7 +502,7 @@ function run(app: App, prefill: NewGamePrefill): void {
     const home = h('button', { type: 'button', class: 'sk-key sk-primary ng-toss' }, 'We’re Home (Bat Second)');
     const start = (us: 'home' | 'away') => {
       if (blocked) return;
-      app.startGame({
+      const game = app.startGame({
         opponent: choice.opponent,
         opponentAbbr: choice.abbr,
         us,
@@ -518,6 +519,8 @@ function run(app: App, prefill: NewGamePrefill): void {
         ...(sched ? { scheduleId: sched.id } : {}),
       });
       sheet.close();
+      // Weather at First Pitch (Dec 14): the one explanation, then the weather for the Book.
+      void weatherAtToss(app, game.id);
     };
     visitors.addEventListener('click', () => start('away'));
     home.addEventListener('click', () => start('home'));

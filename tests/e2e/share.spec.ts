@@ -85,7 +85,7 @@ test('Who’s In? Poll on the Up Next card: a real Discord poll, then ✓ Poll P
   const iso = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
   const team = newTeam('t1', 'Diamond Dogs');
   team.schedule = [{ id: 's1', seasonId: 'x', date: iso, time: '18:30', opponent: 'Horsetooth Hackers', park: 'Rolland Moore Park #2', side: null }];
-  const doc = JSON.stringify({ ...emptyData(), onboarded: true, teams: [team], activeTeamId: 't1' });
+  const doc = JSON.stringify({ ...emptyData(), onboarded: true, prefs: { ...emptyData().prefs, weather: 'off' }, teams: [team], activeTeamId: 't1' });
   await page.evaluate(
     ([d, hook]) => {
       localStorage.clear();

@@ -89,6 +89,18 @@ export function tuneSeconds(t: Tune): number {
   return (parseMelody(t.melody).beats * 60) / t.bpm + 0.3;
 }
 
+/**
+ * How loud one Handheld beep is. A square wave carries far more energy than the organ's sine
+ * drawbars at the same level, so it sits well under the organ's 0.3 to come out about as loud.
+ */
+export const HANDHELD_LEVEL = 0.12;
+
+/** Where a tune plays: the organ's cabinet and room, a recording, or the Handheld's tiny speaker. */
+export function pathOf(t: Tune): 'organ' | 'recording' | 'speaker' {
+  if (t.file) return 'recording';
+  return t.instrument === 'handheld' ? 'speaker' : 'organ';
+}
+
 export class Organ {
   private ctx: AudioContext | null = null;
   /** Everything the organ and crowd play goes here: EQ, then dry plus stadium reverb. */
@@ -97,6 +109,9 @@ export class Organ {
   private cabinet: GainNode | null = null;
   /** Song files go straight out, with no organ cabinet or reverb on them. */
   private plain: GainNode | null = null;
+  /** The Handheld pack's tiny speaker (Dec 14): band-limited, no cabinet, no room, no echo. */
+  private speaker: GainNode | null = null;
+  private pulses = new Map<number, PeriodicWave>();
   private preDelay: DelayNode | null = null;
   private reverb: ConvolverNode | null = null;
   private wet: GainNode | null = null;
@@ -126,6 +141,19 @@ export class Organ {
     this.plain = ctx.createGain();
     this.plain.gain.value = 0.7;
     this.plain.connect(ctx.destination);
+    // The Handheld pack's speaker: a pocket game's tiny cone passes about 300 Hz to 4 kHz. It
+    // joins the organ at the limiter, after the room, so no reverb ever reaches it.
+    this.speaker = ctx.createGain();
+    this.speaker.gain.value = 0.62;
+    const cone = ctx.createBiquadFilter();
+    cone.type = 'highpass';
+    cone.frequency.value = 300;
+    cone.Q.value = 0.7;
+    const tiny = ctx.createBiquadFilter();
+    tiny.type = 'lowpass';
+    tiny.frequency.value = 4000;
+    tiny.Q.value = 0.7;
+    this.speaker.connect(cone).connect(tiny).connect(limit);
     // The stadium: warm low mids (150–300 Hz), rounded highs (rolled off above 6 kHz), then
     // dry plus a long reverb with a pre-delay.
     this.master = ctx.createGain();
@@ -316,6 +344,7 @@ export class Organ {
   /** Play a tune. Resolves `ended` when it finishes or is stopped. */
   play(t: Tune, opts: { volume?: number; voice?: Voice } = {}): Playing | null {
     if (t.file) return this.playRecording(t, opts.volume);
+    if (t.instrument === 'handheld') return this.playHandheld(t, opts.volume);
     const ctx = this.context();
     if (!ctx || !this.master) return null;
     this.throughSilent();
@@ -378,6 +407,59 @@ export class Organ {
       bus.gain.linearRampToValueAtTime(v * 1.3, t0 + total - 0.3);
     }
     return this.schedule(ctx, bus, events, total, [lfo], [kit]);
+  }
+
+  /**
+   * A Handheld beep tune (Dec 14): one square-wave voice through the tiny speaker. No vibrato, no
+   * cabinet, no Leslie, no echo, no crowd, at about the organ's loudness.
+   */
+  private playHandheld(t: Tune, volume?: number): Playing | null {
+    const ctx = this.context();
+    if (!ctx || !this.speaker) return null;
+    this.throughSilent();
+    this.unlock();
+    const bus = ctx.createGain();
+    bus.gain.value = volume ?? 1;
+    bus.connect(this.speaker);
+    const beat = 60 / t.bpm;
+    const wave = this.pulseWave(ctx, t.pulse ?? 0.5);
+    const events: Scheduled[] = parseMelody(t.melody).notes.map((n) => ({
+      at: n.at * beat,
+      run: (when: number) => {
+        for (const m of n.midi) this.beep(bus, wave, hzOf(m), when, n.beats * beat * 0.9, HANDHELD_LEVEL / Math.sqrt(n.midi.length));
+      },
+    }));
+    return this.schedule(ctx, bus, events, tuneSeconds(t), []);
+  }
+
+  /** A pulse wave of the given width (0.5 is a square), built once from its harmonics. */
+  private pulseWave(ctx: AudioContext, width: number): PeriodicWave {
+    const have = this.pulses.get(width);
+    if (have) return have;
+    const n = 64;
+    const real = new Float32Array(n);
+    const imag = new Float32Array(n);
+    for (let k = 1; k < n; k++) real[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * width);
+    const wave = ctx.createPeriodicWave(real, imag);
+    this.pulses.set(width, wave);
+    return wave;
+  }
+
+  /** One beep: on and off almost at once, like a buzzer switched by a chip. */
+  private beep(bus: AudioNode, wave: PeriodicWave, hz: number, when: number, length: number, level: number): void {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    o.setPeriodicWave(wave);
+    o.frequency.value = hz;
+    const env = ctx.createGain();
+    const on = Math.max(0.01, length);
+    env.gain.setValueAtTime(0, when);
+    env.gain.linearRampToValueAtTime(level, when + 0.003);
+    env.gain.setValueAtTime(level, when + on);
+    env.gain.linearRampToValueAtTime(0, when + on + 0.008);
+    o.connect(env).connect(bus);
+    o.start(when);
+    o.stop(when + on + 0.03);
   }
 
   /** A crowd on its own: cheer, roar, or groan. */

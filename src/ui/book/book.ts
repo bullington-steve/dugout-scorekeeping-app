@@ -6,6 +6,7 @@
 import { settingsKey } from '../settings.ts';
 import { openShare } from '../share/share.ts';
 import { openReplay } from './replay.ts';
+import { weatherLine } from '../../app/weather.ts';
 import type { App } from '../../app/app.ts';
 import { bookBalance, bookNames, bookPage, completeBook, gameTimes, playByPlay, recentLines, type PlayLine } from '../../app/book.ts';
 import { stateOf, resultFor } from '../../stats/games.ts';
@@ -599,12 +600,15 @@ export class BookScreen {
             : [' · Final ', h('span', { class: 'bk-hand' }, clock(times.end)), ' · ', h('span', { class: 'bk-hand' }, `${times.minutes} ${times.minutes === 1 ? 'minute' : 'minutes'}`)]),
         )
       : null;
+    // Weather at First Pitch (Dec 14): its own line under the times, printed label and written values.
+    const weather = game.weather ? h('p', { class: 'bk-times bk-weather' }, 'Weather ', h('span', { class: 'bk-hand' }, weatherLine(game.weather))) : null;
     return h(
       'section',
       { class: 'sk-card bk-footer', 'aria-labelledby': 'bk-footer-title' },
       h('h2', { id: 'bk-footer-title', class: 'sk-label' }, 'Scorekeeper'),
       scorer ? h('p', { class: 'bk-signature' }, h('span', { class: 'bk-signature-label' }, 'Scored by '), h('span', { class: 'bk-hand' }, scorer)) : null,
       timeLine,
+      weather,
       done.complete
         ? h('p', { class: 'bk-stamp', role: 'img', 'aria-label': 'Complete Book: every batter scored and every ball placed.' }, 'Complete Book')
         : h('p', { class: 'sk-row-note bk-incomplete' }, `Not a Complete Book yet: ${done.why}`),

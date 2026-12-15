@@ -11,6 +11,7 @@ import { QUARANTINE_PREFIX } from '../store/storage.ts';
 import { shortDate } from './controls.ts';
 import { offlineReady } from './offline.ts';
 import { h, setText } from './dom.ts';
+import { deviceName } from './platform.ts';
 import { confirm, openSheet } from './sheet.ts';
 
 function sounds(): SoundStore | null {
@@ -34,7 +35,7 @@ export function openBackup(app: App): void {
   const last = h('p', { class: 'sh-message' });
   const status = h('p', { class: 'sh-status', role: 'status' });
   const refresh = () =>
-    setText(last, app.data.lastBackup ? `Last backup: ${shortDate(app.data.lastBackup)}.` : 'No backup yet on this iPhone.');
+    setText(last, app.data.lastBackup ? `Last backup: ${shortDate(app.data.lastBackup)}.` : `No backup yet on this ${deviceName()}.`);
   refresh();
 
   const save = h('button', { type: 'button', class: 'sk-key sk-primary' }, 'Save Backup');
@@ -76,7 +77,7 @@ export function openBackup(app: App): void {
     }
     const ok = await confirm(
       'Replace Everything?',
-      `${lines.join(' ')} Restoring replaces everything on this iPhone with this backup.`,
+      `${lines.join(' ')} Restoring replaces everything on this ${deviceName()} with this backup.`,
       'Restore This Backup',
     );
     if (!ok) return;

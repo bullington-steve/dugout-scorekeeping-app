@@ -12,6 +12,7 @@ import { newId, type Player, type Walkup } from '../../store/model.ts';
 import { SoundStore } from '../../store/sounds.ts';
 import { group, selectField, switchRow, textField } from '../controls.ts';
 import { h, setText } from '../dom.ts';
+import { deviceName } from '../platform.ts';
 import { fadeAll, playTune } from './player.ts';
 
 const VOLUMES = [
@@ -61,7 +62,7 @@ export function walkupGroup(app: App, p: Player): HTMLElement {
       w.useFile = true;
       w.length ??= 15;
       setText(pick.firstElementChild!, 'Replace Song File');
-      setText(status, `${f.name} is saved on this iPhone and goes in your backups.`);
+      setText(status, `${f.name} is saved on this ${deviceName()} and goes in your backups.`);
     } catch {
       setText(status, 'That file couldn’t be saved. Try an MP3 or M4A.');
     }

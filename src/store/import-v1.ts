@@ -427,7 +427,7 @@ export function importV1(o: Obj): { data: AppData; sounds: SoundFile[]; report: 
   data.lastBackup = num(o.lastBackup) ?? null;
   data.sample = o.sample === true;
   data.scorerName = str(prefs.scorer);
-  data.prefs = { sound: typeof prefs.sound === 'boolean' ? prefs.sound : null, tapRings: prefs.tapRings === true };
+  data.prefs = { sound: typeof prefs.sound === 'boolean' ? prefs.sound : null, tapRings: prefs.tapRings === true, weather: 'ask' };
 
   // Keep everything else, so later phases (sounds, Discord-free prefs, tours) can use it.
   const used = new Set(['v', 'team', 'teams', 'games', 'seasons', 'currentSeasonId', 'currentId', 'ruleSets', 'parks', 'onboarded', 'toursDone', 'lastBackup', 'sample', 'soundFiles', 'discord']);

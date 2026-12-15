@@ -11,6 +11,7 @@ for (const zone of ['America/Denver', 'America/New_York', 'Europe/Madrid', 'Asia
     test.use({ timezoneId: zone });
     test(`a game dated Sun, Nov 15 shows as Sun, Nov 15 with the iPhone in ${zone}`, async ({ page }) => {
       const data = emptyData();
+      data.prefs.weather = 'off';
       const team = newTeam('t1', 'Diamond Dogs');
       team.schedule.push({ id: 's1', seasonId: team.currentSeasonId!, date: '2026-11-15', time: '18:30', opponent: 'Poudre River Rats', park: 'Rolland Moore Park', side: 'home' });
       data.teams.push(team);

@@ -12,6 +12,16 @@ export function isIPad(): boolean {
 }
 
 /**
+ * "iPhone" or "iPad", for words that name the device in hand (Dec 14): "this iPad" on an iPad.
+ * An iPad by its own report, or by the layout's size check (a short side of 600 points or more).
+ */
+export function deviceName(): 'iPhone' | 'iPad' {
+  if (isIPad()) return 'iPad';
+  if (/iPhone/.test(navigator.userAgent)) return 'iPhone';
+  return Math.min(window.innerWidth, window.innerHeight) >= 600 ? 'iPad' : 'iPhone';
+}
+
+/**
  * Safari's major version on iPhone or iPad, which matches the iOS release: 26 on iOS 26, 27 on iOS 27.
  * From iOS 26 on, Safari's user agent freezes the iOS number at 18, so the Version token is the one
  * that tells (Nov 25: the install steps differ by release). null when there's no Safari version.

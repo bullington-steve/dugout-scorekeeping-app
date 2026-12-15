@@ -10,6 +10,7 @@ import type { Tune } from './tunes.ts';
 
 const PPQ = 480;
 const ORGAN = 16; // General MIDI program 17, Drawbar Organ (0-based)
+const SQUARE = 80; // General MIDI program 81, Lead 1 (square), for the Handheld pack's beeps
 
 type Ev = { tick: number; order: number; bytes: number[] };
 
@@ -41,7 +42,7 @@ export function tuneMidi(t: Tune): Uint8Array {
   evs.push({ tick: 0, order: 0, bytes: [0xff, 0x58, 0x04, t.beats, 2, 24, 8] });
   const credit = `${t.artist}. Exported from ScoreKept.`;
   evs.push({ tick: 0, order: 0, bytes: [0xff, 0x02, ...vlq(text(credit).length), ...text(credit)] });
-  evs.push({ tick: 0, order: 0, bytes: [0xc0, ORGAN] }, { tick: 0, order: 0, bytes: [0xc1, ORGAN] });
+  evs.push({ tick: 0, order: 0, bytes: [0xc0, t.instrument === 'handheld' ? SQUARE : ORGAN] }, { tick: 0, order: 0, bytes: [0xc1, ORGAN] });
   // The right hand: the melody as written, a touch short of full length so repeated notes re-strike.
   const melody = parseMelody(t.melody);
   for (const n of melody.notes)

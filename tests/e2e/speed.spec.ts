@@ -20,6 +20,7 @@ test(`scoring stays instant with a ${GAMES}-game season loaded`, async ({ page }
   const roster = Array.from({ length: 12 }, (_, n) => `p${n + 1}`);
   const season = simulateSeason(7, GAMES + 1, { roster, ruleSetId: 'fc-2hr', mode: 'scorekeeper', count: true, hitLocation: true, defenseCard: true });
   const data = emptyData();
+  data.prefs.weather = 'off';
   const team = newTeam('t', 'Diamond Dogs');
   team.abbr = 'DOGS';
   team.players = roster.map((id, n) => ({ id, name: `Player ${n + 1}`, number: String(n + 1), positions: [] }));

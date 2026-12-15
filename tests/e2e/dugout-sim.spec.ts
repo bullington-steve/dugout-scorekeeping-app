@@ -55,6 +55,7 @@ const button = (scope: Page | ReturnType<Page['locator']>, name: string | RegExp
 /** Load the team and an empty, started game into the app, as if New Game had just been played. */
 async function load(page: Page, game: GameRecord, players: string[]): Promise<void> {
   const data = emptyData();
+  data.prefs.weather = 'off';
   const team = newTeam('t', 'Diamond Dogs');
   team.abbr = 'DOGS';
   team.players = players.map((id) => ({ id, name: id, number: '', positions: [] }));

@@ -15,6 +15,7 @@ const name = (id: string) => `Player ${id.slice(1)}`;
 /** A simulated season as saved data, the way the app stores it. */
 function seasonData(season: Season) {
   const data = emptyData();
+  data.prefs.weather = 'off';
   const ids = new Set<string>();
   for (const g of season.games) {
     for (const s of g.setup.lineups.us) ids.add(s.player);

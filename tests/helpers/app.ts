@@ -17,9 +17,12 @@ export interface GameOptions {
  * (most tests start from the empty app); pass { welcome: true } for a device
  * opening ScoreKept for the very first time.
  */
-export async function freshApp(page: Page, opts: { welcome?: boolean } = {}): Promise<void> {
+export async function freshApp(page: Page, opts: { welcome?: boolean; weather?: 'ask' | 'on' | 'off' } = {}): Promise<void> {
   await page.goto('./');
-  const doc = opts.welcome ? null : JSON.stringify({ ...emptyData(), onboarded: true });
+  // Weather at First Pitch (Dec 14) starts as 'ask'; most tests set it off so the coin toss
+  // doesn't stop for the explanation sheet. Weather tests pass { weather: 'ask' }.
+  const base = emptyData();
+  const doc = opts.welcome ? null : JSON.stringify({ ...base, onboarded: true, prefs: { ...base.prefs, weather: opts.weather ?? 'off' } });
   await page.evaluate((d) => {
     localStorage.clear();
     sessionStorage.clear();

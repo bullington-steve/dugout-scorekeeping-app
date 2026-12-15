@@ -12,7 +12,7 @@
  *   and AB R H RBI.
  */
 import { bookNames, bookPage, rowTotals } from '../../app/book.ts';
-import type { Recap } from '../../share/recap.ts';
+import { placeLine, type Recap } from '../../share/recap.ts';
 import type { Opponent, SavedGame, Team } from '../../store/model.ts';
 import { badgeColors } from '../palette.ts';
 import { markOutline } from '../teammark.ts';
@@ -106,7 +106,7 @@ export async function drawRecap(r: Recap, team: Team, when: string, scorer: stri
   ctx.fillText(r.status.toUpperCase(), W / 2, 110);
   ctx.fillStyle = PICTURE.recapInk;
   ctx.font = `34px ${BODY}`;
-  ctx.fillText([when, r.park].filter(Boolean).join(' · '), W / 2, 162);
+  ctx.fillText(placeLine(r, when, (line) => ctx.measureText(line).width <= W - 96), W / 2, 162);
 
   // The two teams, ours in our colors.
   // Our felt pennant on the night block (Nov 17): the primary felt, the secondary staff stripe,

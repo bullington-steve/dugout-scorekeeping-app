@@ -119,7 +119,7 @@ test('Team Tools: the depth chart flags thin spots, and dues split and track pay
       expect(r.border).toBe('solid');
     } else expect(r.tag).toBe('');
   }
-  await expect(dc).toContainText('Positions tagged Only 1 or None need a backup.');
+  await expect(dc).toContainText('A position tagged Only 1 or None needs someone else who can play it.');
   await dc.getByRole('button', { name: 'Close' }).click();
 
   await page.getByRole('button', { name: /^Dues/ }).click();

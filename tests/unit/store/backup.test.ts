@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
   MAX_BACKUP_BYTES,
+  SCHEMA_VERSION,
   SoundStore,
   backupTooBig,
   backupFileName,
@@ -87,7 +88,7 @@ describe('backups', () => {
     const r = readBackup(JSON.stringify(old));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.data.schemaVersion).toBe(5);
+    expect(r.data.schemaVersion).toBe(SCHEMA_VERSION);
     expect(r.data.teams[0]!.bookNames).toBe('first');
     // …and its opponents became saved teams (schema 3).
     expect(r.data.teams[0]!.opponents.map((o) => o.name)).toEqual(['Oak Hollow Sluggers']);
@@ -129,7 +130,7 @@ describe('backups', () => {
     const r = readBackup(JSON.stringify(old));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.data.schemaVersion).toBe(5);
+    expect(r.data.schemaVersion).toBe(SCHEMA_VERSION);
     for (const t of r.data.teams) {
       expect(t.league.ruleSetId, t.name).toBe('basic');
       expect(t.league.rules.innings, t.name).toBe(9);
@@ -152,10 +153,35 @@ describe('backups', () => {
     const r = readBackup(JSON.stringify(old));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.data.schemaVersion).toBe(5);
+    expect(r.data.schemaVersion).toBe(SCHEMA_VERSION);
     expect(r.data.teams.map((t) => t.lineupStyle)).toEqual(['spread', 'spread']);
     expect(r.data.teams[0]!.league).toEqual(d.teams[0]!.league);
     expect(replay(r.data.teams[0]!.games[0]!).score).toEqual(replay(d.teams[0]!.games[0]!).score);
+  });
+
+  it('a schema 5 backup from before Weather at First Pitch restores, asking once at the next real game (Dec 14)', () => {
+    const d = seasonData();
+    d.teams[0]!.games[0]!.weather = { tempF: 71, sky: 'Clear', at: 0 };
+    const { text } = makeBackup(d, [], new Date());
+    const old = JSON.parse(text);
+    old.schemaVersion = 5;
+    old.data.schemaVersion = 5;
+    delete old.data.prefs.weather;
+    const r = readBackup(JSON.stringify(old));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.schemaVersion).toBe(6);
+    expect(r.data.prefs.weather).toBe('ask');
+    // Weather an old game already had stays with it.
+    expect(r.data.teams[0]!.games[0]!.weather).toEqual({ tempF: 71, sky: 'Clear', at: 0 });
+    expect(replay(r.data.teams[0]!.games[0]!).score).toEqual(replay(d.teams[0]!.games[0]!).score);
+  });
+
+  it('a backup with the weather turned off keeps it off', () => {
+    const d = seasonData();
+    d.prefs.weather = 'off';
+    const r = readBackup(makeBackup(d, [], new Date()).text);
+    expect(r.ok && r.data.prefs.weather).toBe('off');
   });
 
   it('base64 survives every byte value', () => {

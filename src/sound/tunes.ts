@@ -43,6 +43,10 @@ export interface Tune {
    *  Sounds, on hold until their sources are confirmed). Its melody is one rest as long as the
    *  file, so lengths and lists treat it like any tune. */
   file?: string;
+  /** The Handheld pack's beeper (Dec 14): a square wave through a tiny speaker, in place of the organ. */
+  instrument?: 'handheld';
+  /** The beeper's pulse width: 0.5 for a plain square, 0.25 for the brighter cues. */
+  pulse?: number;
 }
 
 export const TUNES: Tune[] = [
@@ -617,6 +621,20 @@ export const TUNES: Tune[] = [
   { id: 'g-big-out', name: 'Big Out', artist: 'ScoreKept Organ', group: 'game', bpm: 120, beats: 4, melody: '[G4,C5]:0.5 [G4,C5]:0.5 [C5,E5,G5]:2', crowd: 'cheer', source: 'Original.' },
   { id: 'g-sound-on', name: 'Sound On', artist: 'ScoreKept Organ', group: 'game', bpm: 160, beats: 2, melody: 'G4:0.25 C5:0.25 E5:0.25 [C5,E5,G5]:0.9', source: 'Original. The speaker button’s confirmation, as in the first version.' },
   { id: 'g-tie', name: 'Tie Game', artist: 'ScoreKept Organ', group: 'game', bpm: 112, beats: 4, melody: 'G4:0.5 G4:0.5 G4:0.5 [C5,E5]:2', source: 'Original.' },
+
+  // ---- The Handheld pack (Dec 14): square-wave beeps from a pocket ballgame, one voice, through a
+  // tiny speaker. Original figures, written for ScoreKept; no real game's beeps are copied. ----
+  { id: 'hh-hit', name: 'Handheld Hit', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', pulse: 0.25, bpm: 240, beats: 4, melody: 'E6:0.5 B6:1', source: 'Original: a rising two-note chirp.' },
+  { id: 'hh-walk', name: 'Handheld Walk', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'A5:0.4 r:0.2 A5:0.4 r:0.2 A5:0.4 r:0.2 A5:0.4', source: 'Original: four even blips, one per ball.' },
+  { id: 'hh-run', name: 'Handheld Run Scores', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', pulse: 0.25, bpm: 240, beats: 4, melody: 'C6:0.33 E6:0.33 G6:0.34 C7:1', source: 'Original: a quick run up the chord.' },
+  { id: 'hh-homerun', name: 'Handheld Home Run', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', pulse: 0.25, bpm: 240, beats: 4, melody: 'C5:0.33 E5:0.33 G5:0.34 r:0.25 D5:0.33 F#5:0.33 A5:0.34 r:0.25 E5:0.33 G#5:0.33 B5:0.34 r:0.25 F5:0.33 A5:0.33 C6:0.34 r:0.25 F6:2.5', source: 'Original: four rising runs, one for each base, and a held note at home.' },
+  { id: 'hh-lead', name: 'Handheld Take the Lead', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'G5:0.5 G5:0.5 C6:0.5 r:0.25 G5:0.5 C6:1.5', source: 'Original: a short fanfare in beeps.' },
+  { id: 'hh-tie', name: 'Handheld Tie Game', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'E5:0.5 E5:0.5 r:0.25 G5:0.5 G5:1', source: 'Original: two pairs of beeps, level.' },
+  { id: 'hh-rally', name: 'Handheld Rally', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'C5:0.33 E5:0.33 G5:0.34 r:0.33 D5:0.33 F5:0.33 A5:0.34 r:0.33 E5:0.33 G5:0.33 B5:0.34', source: 'Original: a rising figure, three times, each a step higher.' },
+  { id: 'hh-strikeout', name: 'Handheld Strikeout', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 200, beats: 4, melody: 'G4:0.6 Eb4:0.6 B3:1.2', source: 'Original: a falling three-note buzz.' },
+  { id: 'hh-bigout', name: 'Handheld Big Out', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'C4:0.5 r:0.25 C4:1', source: 'Original: a low double buzz.' },
+  { id: 'hh-side', name: 'Handheld Side Retired', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', bpm: 240, beats: 4, melody: 'G5:0.5 E5:0.5 C5:0.5 r:0.25 G5:0.5 C6:1.25', source: 'Original: a short cadence, down and then up.' },
+  { id: 'hh-win', name: 'Handheld Win', artist: 'ScoreKept Handheld', group: 'game', instrument: 'handheld', pulse: 0.25, bpm: 240, beats: 4, melody: 'C5:0.5 E5:0.5 G5:0.5 C6:1 r:0.5 A5:0.5 C6:0.5 D6:0.5 E6:1 r:0.5 D6:0.5 E6:0.5 G6:2.5', source: 'Original: a longer fanfare in beeps, ending on a held note.' },
 ];
 
 const BY_ID = new Map(TUNES.map((t) => [t.id, t]));

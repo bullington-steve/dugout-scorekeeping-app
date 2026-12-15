@@ -1,6 +1,6 @@
 /* CSV export and Directions (Nov 25). */
 import { describe, expect, it } from 'vitest';
-import { battingCsv, csv, gamesCsv } from '../../src/share/csv.ts';
+import { battingCsv, csv, gamesCsv, guard } from '../../src/share/csv.ts';
 import { directionsUrl, placeName } from '../../src/share/maps.ts';
 import { emptyCounts } from '../../src/stats/batting.ts';
 
@@ -28,6 +28,29 @@ describe('CSV export', () => {
       { date: '2026-11-08', opponent: 'Two Left Mitts', side: 'Home', park: '', result: 'L', runsFor: 0, runsAgainst: 3 },
     ]).replace('﻿', '').trim().split('\r\n');
     expect(rows).toEqual(['Date,Opponent,Home or Away,Park,Result,Runs For,Runs Against', '2026-11-08,Two Left Mitts,Home,,L,0,3', '2026-11-22,Hackers,Away,Fossil Creek Park #1,W,2,1']);
+  });
+});
+
+describe('CSV guard (Dec 14): text that could run as a formula opens as text', () => {
+  it('puts a leading apostrophe on text starting with =, +, -, @, a tab, or a return', () => {
+    expect(guard('=SUM(A1)')).toBe("'=SUM(A1)");
+    expect(guard('+1')).toBe("'+1");
+    expect(guard('-Rex')).toBe("'-Rex");
+    expect(guard('@home')).toBe("'@home");
+    expect(guard('\tTab')).toBe("'\tTab");
+    expect(guard('\rReturn')).toBe("'\rReturn");
+  });
+
+  it('leaves names and numbers alone', () => {
+    expect(guard('Jess Kowalczyk')).toBe('Jess Kowalczyk');
+    expect(guard(-3)).toBe('-3');
+    expect(guard('0.333')).toBe('0.333');
+    expect(guard('Rex-Ray')).toBe('Rex-Ray');
+  });
+
+  it('still quotes, after the guard', () => {
+    expect(csv([['=HYPERLINK("x","y")', 'Smith, Jo', -3]])).toBe('﻿"\'=HYPERLINK(""x"",""y"")","Smith, Jo",-3\r\n');
+    expect(csv([['+1', 'say "hi"']])).toBe('﻿\'+1,"say ""hi"""\r\n');
   });
 });
 

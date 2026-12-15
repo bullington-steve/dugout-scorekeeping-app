@@ -70,7 +70,7 @@ test('beta: Send Feedback offers the error log, and Privacy says what goes onlin
   await sheet.getByRole('button', { name: 'Close' }).click();
   await page.getByRole('button', { name: /^Privacy/ }).click();
   const privacy = page.getByRole('dialog', { name: 'Privacy' });
-  await expect(privacy).toContainText('stays on this iPhone');
+  await expect(privacy).toContainText('stays on your iPhone or iPad');
   await expect(privacy).toContainText('Open-Meteo');
   expect(wordProblems(await privacy.innerText())).toEqual([]);
   await privacy.getByRole('button', { name: 'Close' }).click();

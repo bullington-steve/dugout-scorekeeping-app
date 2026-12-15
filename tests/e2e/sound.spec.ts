@@ -94,6 +94,24 @@ test('Sounds & Walk-Up Songs: the pack sets each moment, and a pick sticks', asy
   await expect(s.getByRole('button', { name: /^Win/ })).toContainText('Hallelujah Chorus');
 });
 
+test('the Handheld pack: picked in Sounds, every moment a beep, and saved (Dec 14)', async ({ page }) => {
+  await freshApp(page);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /^Sounds & Walk-Up Songs/ }).click();
+  const s = page.getByRole('dialog', { name: 'Sounds & Walk-Up Songs' });
+  await expect(s.getByLabel('Sound Pack').locator('option')).toHaveText(['Classic Ballpark', 'Little League', 'Big League', 'Handheld', 'Quiet']);
+  await s.getByLabel('Sound Pack').selectOption('handheld');
+  await expect(s).toContainText('Square-wave beeps from a pocket ballgame');
+  await expect(s.getByRole('button', { name: /^Home Run/ })).toContainText('Handheld Home Run');
+  await expect(s.getByRole('button', { name: /^Other Outs/ })).toContainText('No Sound');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('scorekept:data')!).prefs.audio.pack)).toBe('handheld');
+  // The beeps are in every pack's pickers, so one can go with Classic Ballpark.
+  await s.getByLabel('Sound Pack').selectOption('classic');
+  await s.getByRole('button', { name: /^Home Run/ }).click();
+  await page.getByRole('dialog', { name: 'Home Run' }).getByRole('button', { name: /^Handheld Home Run/ }).click();
+  await expect(s.getByRole('button', { name: /^Home Run/ })).toContainText('Handheld Home Run');
+});
+
 test('Edit Player has a walk-up song', async ({ page }) => {
   await sample(page);
   await page.getByRole('tab', { name: 'Team' }).click();

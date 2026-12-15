@@ -5,7 +5,7 @@
 import { keepAwake } from './awake.ts';
 import { lightsWatcher } from './lights.ts';
 import { soundWatcher } from './sound/player.ts';
-import { inSafariTab, markSeen, seen } from './platform.ts';
+import { deviceName, inSafariTab, markSeen, seen } from './platform.ts';
 import { openHomeScreenGuide } from './welcome/homescreen.ts';
 import { openWelcome, playIntro } from './welcome/welcome.ts';
 import { startOffline } from './offline.ts';
@@ -151,7 +151,7 @@ function renderBanner(banner: HTMLElement, app: App): void {
   if (app.saveProblem) {
     text =
       app.saveProblem.error === 'full'
-        ? 'This iPhone is out of space, so your last change wasn’t saved. Save a backup now, then free up space in Settings, General, iPhone Storage.'
+        ? `This ${deviceName()} is out of space, so your last change wasn’t saved. Save a backup now, then free up space in Settings, General, ${deviceName()} Storage.`
         : app.saveProblem.error === 'readonly'
           ? 'Your saved data is from a newer ScoreKept, so this one won’t change it. Close the app fully and reopen it to update.'
           : 'Your last change couldn’t be saved. Save a backup now to keep your season.';
@@ -213,7 +213,7 @@ function backupNudge(app: App): { el: HTMLElement; update: (tab: TabId) => void 
     el.hidden = !show;
     if (show) {
       const days = d.lastBackup ? Math.floor((Date.now() - d.lastBackup) / (24 * 60 * 60 * 1000)) : null;
-      text.textContent = days === null ? 'Your season isn’t backed up yet. A backup keeps it safe if this iPhone is lost or reset.' : `Your last backup was ${days} days ago. Save a fresh one to keep this season safe.`;
+      text.textContent = days === null ? `Your season isn’t backed up yet. A backup keeps it safe if this ${deviceName()} is lost or reset.` : `Your last backup was ${days} days ago. Save a fresh one to keep this season safe.`;
     }
   };
   now.addEventListener('click', async () => {
