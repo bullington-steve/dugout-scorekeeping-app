@@ -1,6 +1,6 @@
 # Order: weather returns, in the Book and on the Recap picture
 
-**Status:** Ready. Steve's yes, Dec 14 (Head Architect chat: "yes A, it seems like something that should be in for futureproofing. would like to have the permissions asks at a minimum, but an explanation on the screen about what it's needed for should suffice").
+**Status:** Done, `a354f12`, version 2026.12.15-1 (Steve's yes, Dec 14). Report: [reports/2026-12-14-weather-returns.md](../reports/2026-12-14-weather-returns.md).
 **Written by:** Head Architect, Dec 14.
 **Replaces:** the Nov 14 "weather off" (MASTER_SPEC, Weather; BACKLOG, Gameday data). The live Game board still shows no weather.
 **Saved data:** a new preference for the weather choice (step 1). That goes through `schemaVersion` with a migration and a test that a backup from before still restores. `game.weather` (`tempF`, `sky`, `windMph`, `at`) already exists and is unchanged.

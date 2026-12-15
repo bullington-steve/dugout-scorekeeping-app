@@ -1,6 +1,6 @@
 # Order: the Handheld sound pack
 
-**Status:** Ready. Steve's yes, Dec 14 (Head Architect chat: "A Handheld sound set: yes"). He was inspired by the late-1970s LED handheld baseball games (red blips, square-wave beeps).
+**Status:** Done, `a354f12`, version 2026.12.15-1 (Steve's yes, Dec 14). Report: [reports/2026-12-14-handheld-sounds.md](../reports/2026-12-14-handheld-sounds.md). The Hammond-only rule read as no conflict (in the report).
 **Written by:** Head Architect, Dec 14.
 **Not in this order:** Game Replay dressed as a handheld, and a home-run blip on the board. Both are ideas only and need a mockup and Steve's yes.
 **Saved data:** a new value for `prefs.audio.pack`. If CLAUDE.md's saved-data rule applies (it changes what can be saved), go through `schemaVersion` with a migration and a backup test. In any case, add a test that a backup with the Handheld pack restores, and that an unknown pack falls back to Classic Ballpark.

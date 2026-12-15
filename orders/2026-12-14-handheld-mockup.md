@@ -1,6 +1,6 @@
 # Order: mockup of Game Replay as a handheld, and a home-run blip
 
-**Status:** Ready (mockup only). Steve's yes to a mockup, Dec 14 (Head Architect chat: "yes on those two then"). **Build nothing live.** The real change needs Steve's pick and a new yes after he sees it.
+**Status:** Done (mockup only, nothing live): the page https://claude.ai/artifact/44hHedX3bkpaAaeoEHrG88 and `mockups/2026-12-14-handheld/` (`ad7fabb`). Three questions for Steve in [reports/2026-12-14-handheld-mockup.md](../reports/2026-12-14-handheld-mockup.md).
 **Written by:** Head Architect, Dec 14.
 **Inspiration:** the late-1970s pocket LED baseball games: a tan or cream plastic case, a green field with a chocolate-brown dirt diamond, red LED blips for the ball and runners, a red segmented score readout, and chunky square buttons in blue and red. Steve sent a photo of Mattel Electronics Baseball (1978). It's for looking only.
 

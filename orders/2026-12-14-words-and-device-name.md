@@ -1,6 +1,6 @@
 # Order: the writer's Dec 14 fixes, and "iPhone" or "iPad" by device
 
-**Status:** Ready. Steve's yes, Dec 14 (Head Architect chat: "yes to all the writer fixes").
+**Status:** Done, `a354f12`, version 2026.12.15-1 (Steve's yes, Dec 14). Report: [reports/2026-12-14-words-and-device-name.md](../reports/2026-12-14-words-and-device-name.md).
 **Written by:** Head Architect, Dec 14. **Source:** the Project doc `claude/writer-2026-12-14.md` (N4–N8; N1–N3 and N9 went into the weather order).
 **Saved data:** none. **App version bump:** yes, with Help, README if it quotes any of these lines, and What's New.
 
