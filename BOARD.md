@@ -11,6 +11,8 @@ Steve said yes. Build in this order, then report.
 1. [Weather returns](orders/2026-12-14-weather-returns.md): the weather at first pitch in the Book's Scorekeeper section and on the Recap picture, never the live board; one explanation before iOS asks for location, a Settings switch, and the words fixed to match.
 2. [Writer's Dec 14 fixes and iPhone or iPad by device](orders/2026-12-14-words-and-device-name.md): five wording fixes, and the app says "iPad" on an iPad.
 3. [Handheld sound pack](orders/2026-12-14-handheld-sounds.md): a fifth pack of square-wave beeps, inspired by the old LED handheld games.
+4. [CSV export guard](orders/2026-12-14-csv-guard.md): a name starting with `=`, `+`, `-`, or `@` exports as text, never a formula.
+5. [Handheld mockup](orders/2026-12-14-handheld-mockup.md): Game Replay as a pocket LED game and a home-run blip, mockup only; nothing goes live.
 
 ## Building now
 
@@ -18,8 +20,6 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
-- **Game Replay as a handheld, and a home-run blip on the board** (Dec 14 idea): needs a mockup first.
-- **CSV export guard** (from the Dec 14 report): a name starting with `=`, `+`, `-`, or `@` goes into Export Batting and Export Games as is, and a spreadsheet would treat it as a formula. The fix puts a `'` in front so it shows as text. Head Architect recommends yes.
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
