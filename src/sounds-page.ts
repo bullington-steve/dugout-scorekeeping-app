@@ -3,6 +3,8 @@
  * live by the same organ as the app. Not linked from the app (a link out of a
  * Home Screen app has no way back); open /sounds.html in Safari.
  */
+// First: stop here if another page has framed this one (src/frame-guard.ts).
+import './frame-guard.ts';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';

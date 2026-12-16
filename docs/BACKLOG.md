@@ -18,6 +18,7 @@ Then from the Master Spec, for slowpitch: the spatial Defense field view (a seco
 - **The address stays `bullington-steve.github.io/dugout-scorekeeping-app/` for now.** Before strangers are invited, Steve decides whether to buy a domain (paid, so ask first).
 - **Moving later** means each user saves a backup, installs from the new address, and restores, since a Home Screen app's data belongs to its address. A later idea: a guided **Move to New Address** step that makes the backup and shows the new link.
 - **Built (2026.12.14-1):** the Content Security Policy and text-only backups (MASTER_SPEC, Hardening).
+- **Built (2026.12.16-1):** pinned build tools and the frame guard (MASTER_SPEC, Hardening, part two).
 
 ## Later: baseball and App Store only
 

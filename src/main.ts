@@ -1,3 +1,5 @@
+// First: stop here if another page has framed this one (src/frame-guard.ts).
+import './frame-guard.ts';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';

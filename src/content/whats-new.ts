@@ -10,6 +10,11 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.16-1',
+    headline: 'Your Own Seat',
+    lines: ['ScoreKept now plays only on its own page. Tucked inside another website, it shows one line and a link to open it properly, and starts nothing. The crew that builds each new version now works from tools locked to the exact copy that was checked, so nothing can slip in between.'],
+  },
+  {
     version: '2026.12.15-1',
     headline: 'Conditions at First Pitch',
     lines: [
