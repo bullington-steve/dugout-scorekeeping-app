@@ -8,7 +8,7 @@ The living page for ScoreKept work. The Head Architect keeps it current; the bot
 
 Steve said yes. Build in this order, then report.
 
-Nothing. Waiting on Steve's picks for the handheld mockup.
+1. [Handheld mockup, round 2](orders/2026-12-15-handheld-mockup-2.md): take A in tan with more retro realism (molded case, fixed LED spots, a smoked readout, a SLOW · FAST switch). Mockup only; no home-run blip (Steve, Dec 15).
 
 ## Building now
 
@@ -16,7 +16,6 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
-- **Handheld Replay and the home-run blip:** [mockup](https://claude.ai/artifact/44hHedX3bkpaAaeoEHrG88). Steve picks: Replay A, B, or neither; the blip yes or no, Handheld pack only or always; a tan or cream case. Head Architect suggests A, tan, and the blip with the Handheld pack only.
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
