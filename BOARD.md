@@ -9,6 +9,7 @@ The living page for ScoreKept work. The Head Architect keeps it current; the bot
 Steve said yes. Build in this order, then report.
 
 1. [Handheld mockup, round 2](orders/2026-12-15-handheld-mockup-2.md): take A in tan with more retro realism (molded case, fixed LED spots, a smoked readout, a SLOW · FAST switch). Plus three or more sideways takes each for the handheld and the Organ (Steve: both "don't look great sideways"). Mockup only; no home-run blip (Steve, Dec 15).
+2. [Pin the build tools and block framing](orders/2026-12-15-pin-tools-and-block-framing.md): every GitHub Actions tool and the Playwright image locked to an exact version, with a test that keeps them locked; the app refuses to run inside another site's page (Steve, Dec 15).
 
 ## Building now
 
@@ -23,6 +24,7 @@ Nothing.
 Things only Steve can do on his iPhone or in person. Building doesn't wait on these.
 
 - [ ] **GitHub sign-in:** two-factor sign-in (passkey or authenticator app), a strong unique password, recovery codes saved. A must before strangers install, since whoever controls the account controls every installed copy's next update.
+- [ ] **Private repo?** Steve wants the code out of public view. Free GitHub can't publish Pages from a private repo, so going private on the free plan takes the app offline. Choices: GitHub Pro ($4/month; private, same address, nothing moves), or a private code repo plus a public repo holding only the built app at the same address (free, more setup). Either way the built app's code stays readable by anyone who opens the site; going private hides the docs and history. If private, the specialist chats need GitHub access to read this board.
 - [ ] **Delete `scout-mockup`:** fully merged; the bot's access can't delete branches. The repo's **Branches** page, then the trash can beside it.
 - [ ] **Web address:** stays on github.io for now (Dec 11). Decide on a paid domain before inviting strangers, not after.
 - [ ] **Install guide** on his iPhone 16: does each drawn step match what Safari shows?
@@ -44,6 +46,8 @@ Things only Steve can do on his iPhone or in person. Building doesn't wait on th
 ## Up next (ideas, not approved)
 
 Pulled from BACKLOG when Steve picks the next batch. Nothing here gets built until it becomes an order.
+
+- Protect `main` (no force-push or delete) and turn on GitHub's secret scanning and dependency alerts. Settings only, so Steve or the Head Architect in a browser; offered Dec 15, not picked.
 
 - Test upkeep: the two WebKit welcome-screen tests that time out now and then.
 - The game "fits iPhone 16" tests that fail under a heavy load and pass at `--workers=2`: make them steady.
