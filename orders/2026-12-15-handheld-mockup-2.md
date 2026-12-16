@@ -1,6 +1,6 @@
 # Order: handheld Replay, mockup round 2 (more retro, more real), and sideways takes for it and the Organ
 
-**Status:** Ready (mockup only). Steve's answers, Dec 15 (Head Architect chat: "Tan yes. No on the hr blips in the score board. More design & retro authenticity on the handheld too"). **Build nothing live.** The real change needs Steve's pick and a new yes after this round.
+**Status:** Done, Dec 16: mockup published (https://claude.ai/artifact/TrBpyKgykqWMN54TMQf4BT), pictures on `mockups` (`f30aaa2`), [report](../reports/2026-12-15-handheld-mockup-2.md). Waiting on Steve's six answers. Was: Ready (mockup only). Steve's answers, Dec 15 (Head Architect chat: "Tan yes. No on the hr blips in the score board. More design & retro authenticity on the handheld too"). **Build nothing live.** The real change needs Steve's pick and a new yes after this round.
 **Also Steve, Dec 15:** "Biggest issue with this & the organ is the don't look great sideways. Alternate takes have to be considered."
 **Written by:** Head Architect, Dec 15. **Follows:** [the round 1 order](2026-12-14-handheld-mockup.md) and [its report](../reports/2026-12-14-handheld-mockup.md).
 

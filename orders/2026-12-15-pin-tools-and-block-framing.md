@@ -1,6 +1,6 @@
 # Order: pin the build tools and block framing
 
-**Status:** Ready (Steve's yes, Dec 15, in the Head Architect chat: he picked "Pin build tools" and "Block framing" from the hardening list).
+**Status:** Done, Dec 16: 2026.12.16-1, commit `c1a8eb0`, live; [report](../reports/2026-12-15-pin-tools-and-block-framing.md). Was: Ready (Steve's yes, Dec 15, in the Head Architect chat: he picked "Pin build tools" and "Block framing" from the hardening list).
 **Written by:** Head Architect, Dec 15.
 **Saved data:** none. If any step would change what's saved, stop and list it in the report. **App version bump:** yes (step 2 changes the app), with README, Help if it mentions the change, and What's New per CLAUDE.md.
 
