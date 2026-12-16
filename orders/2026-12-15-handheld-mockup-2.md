@@ -1,6 +1,7 @@
-# Order: handheld Replay, mockup round 2 (more retro, more real)
+# Order: handheld Replay, mockup round 2 (more retro, more real), and sideways takes for it and the Organ
 
 **Status:** Ready (mockup only). Steve's answers, Dec 15 (Head Architect chat: "Tan yes. No on the hr blips in the score board. More design & retro authenticity on the handheld too"). **Build nothing live.** The real change needs Steve's pick and a new yes after this round.
+**Also Steve, Dec 15:** "Biggest issue with this & the organ is the don't look great sideways. Alternate takes have to be considered."
 **Written by:** Head Architect, Dec 15. **Follows:** [the round 1 order](2026-12-14-handheld-mockup.md) and [its report](../reports/2026-12-14-handheld-mockup.md).
 
 ## Settled
@@ -45,6 +46,40 @@ Steve likes the late-1970s pocket LED ballgames. Round 1 read as a modern screen
 
 If the Handheld pack is the chosen pack, Replay plays a short tick per LED step and the pack's cue at the end of each play (Hit, Strikeout, and so on). The speaker button stays the one mute. Put it on the page as a note and a question; no sound mockup.
 
+## Sideways: real alternate takes, for the handheld and the Organ
+
+Steve's biggest complaint about both devices is how they look sideways. A web app on iPhone can't lock itself upright, so each needs a sideways design of its own, not the upright one squeezed. Make the iPhone sideways (852 × 393, about 330 points of usable height) the main canvas for this part, with each take also shown on an iPad sideways (1180 × 820). Show **today** first, then at least three takes for each device, side by side, so Steve can compare.
+
+**Handheld Replay, sideways:**
+- **H1, a wide handheld.** The case turns into a landscape toy, like the wide pocket games of the same era:
+  - the field window in the middle, full height;
+  - the readout in a strip along the top of the case;
+  - BACK on the left grip, PLAY / PAUSE and NEXT on the right grip;
+  - the SLOW · FAST switch on the top edge;
+  - the play's words in a band under the case, or in a printed panel on the right grip.
+- **H2, the toy and its card.** The upright-style case sits on the left at full height (field and readout). The right side is a printed paper "instruction card" in our own app style: the play's words, the inning picker, and the keys.
+- **H3, the faceplate only.** No case outline. The dark field panel and the smoked readout run edge to edge; the chunky keys sit in the bottom corners; the words sit in a slim strip.
+- A fourth take if the bot sees a better one.
+
+**The Organ, sideways** (today: the menu on the left, the whole wheel on the right, Stretch in the top row, since Dec 9):
+- **O1, a wide player.** The device itself turns into a landscape body, one frame wrapping both: the amber screen on the left at full height, the wheel on the right sized to the height, Stretch and ✕ on the frame. This is today's arrangement, but drawn as one object instead of two halves.
+- **O2, the console.** Sideways becomes the organist's console:
+  - the amber screen and menu across the top;
+  - a row of big console stop tabs or preset keys below it, for Charge!, the Stretch, the walk-up, and the moments, tapped directly;
+  - the wheel gone in this orientation.
+
+  It's a different real object for a different shape of screen. List what the tabs hold and where the rest of the menu goes.
+- **O3, the screen grows.** The amber screen fills the width, with the menu rows in two columns. A compact wheel sits in the bottom-right corner, small but still spinnable (the spin rules of Nov 17 still apply, so say what size keeps it responsive).
+- A fourth take if the bot sees a better one.
+
+**For every take:**
+- nothing under the notch, the Dynamic Island, or the Home indicator, on either side the iPhone is turned;
+- every key and the ✕ at least 44 points;
+- text at least 12 points;
+- the Game screen's no-scroll spirit: the whole device fits with no scrolling.
+
+Say which take you'd pick for each and why, in one line each.
+
 ## Screens
 
 At 393 × 852, 2×, sample season:
@@ -54,7 +89,7 @@ At 393 × 852, 2×, sample season:
 
 Show a play in motion as a strip of four frames (ball off the bat, ball in its lane, runners hopping, the end). Next to it, one still from round 1, so Steve can see the difference.
 
-Commit the PNGs to the `mockups` branch in `mockups/2026-12-15-handheld-2/`, and publish the usual mockup page.
+Commit the PNGs (including the Organ's sideways takes) to the `mockups` branch in `mockups/2026-12-15-handheld-2/`, and publish the usual mockup page.
 
 ## Rules kept
 
@@ -69,6 +104,8 @@ Commit the PNGs to the `mockups` branch in `mockups/2026-12-15-handheld-2/`, and
 2. The slide switch for SLOW · FAST: keep it?
 3. Handheld beeps during Replay when the Handheld pack is on: yes or no?
 4. The title on the case as REPLAY, or today's title bar?
+5. Handheld sideways: H1, H2, H3, or another?
+6. Organ sideways: O1, O2, O3, or another?
 
 ## Report
 

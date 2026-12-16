@@ -8,7 +8,7 @@ The living page for ScoreKept work. The Head Architect keeps it current; the bot
 
 Steve said yes. Build in this order, then report.
 
-1. [Handheld mockup, round 2](orders/2026-12-15-handheld-mockup-2.md): take A in tan with more retro realism (molded case, fixed LED spots, a smoked readout, a SLOW · FAST switch). Mockup only; no home-run blip (Steve, Dec 15).
+1. [Handheld mockup, round 2](orders/2026-12-15-handheld-mockup-2.md): take A in tan with more retro realism (molded case, fixed LED spots, a smoked readout, a SLOW · FAST switch). Plus three or more sideways takes each for the handheld and the Organ (Steve: both "don't look great sideways"). Mockup only; no home-run blip (Steve, Dec 15).
 
 ## Building now
 
