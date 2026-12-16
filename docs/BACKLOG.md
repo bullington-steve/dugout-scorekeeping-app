@@ -150,6 +150,7 @@ If a league site publishes a calendar feed (.ics or webcal://), ScoreKept could 
 - In-app light/dark or large-text switches (follow the iPhone instead).
 - The Python lessons that were part of the first repo (dropped from the rebuild).
 - A built-in team chant ("Let's Go Dogs").
+- Home-run blip on the Game board: no (Steve, Dec 15).
 
 - **Stadium Sounds (Nov 16): no.** Steve's call: the 14 soundboard sounds stay out for good. New recorded sounds only from a known, shareable source (CC0 or Steve's own), with the source written down in the repo.
 - **Blurry header on Steve's iPhone (Nov 15):** in Steve's Home Screen screenshots the ScoreKept wordmark and the three header icons are blurred and faded; in the headless test browsers they're sharp. It looks like iOS 26's top-edge effect over web apps (not documented for Home Screen web apps; developers report status-bar behavior changing between 26.0 and 26.1). Steve to check: does it show on the other tabs, in a plain Safari tab, and which iOS version (Settings, General, About)? Then try a fix on his iPhone (for example, starting the header a little lower). **Nov 16:** Steve sees it in his screenshots too, on iOS developer beta 27.2. Held under the platform rule: confirm it on a released iOS (26 or 27.1) before changing code.
