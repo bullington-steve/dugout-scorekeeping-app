@@ -1,6 +1,6 @@
 # Order: mockup of the Organ without the wheel, laid out like Apple's Music app
 
-**Status:** Ready (mockup only). Steve, Dec 17 (Head Architect chat): "Removing the wheel and going back to just a modern Apple Music looking layout might be the overall best option considering that we have your account for things being both vertical and horizontal." **Build nothing live.** This would replace the Organ's Nov 16–17 decisions (its own skin, the wheel, rows picked only with the wheel, full screen), so building it needs Steve's pick and a new yes after the mockup.
+**Status:** Done, Dec 17: mockup published (https://claude.ai/artifact/SJRYGJqfwA4Dja7C7nucj3), pictures on `mockups` (`765e270`), [report](../reports/2026-12-17-organ-music-style-mockup.md). Waiting on Steve's five answers. Was: Ready (mockup only). Steve, Dec 17 (Head Architect chat): "Removing the wheel and going back to just a modern Apple Music looking layout might be the overall best option considering that we have your account for things being both vertical and horizontal." **Build nothing live.** This would replace the Organ's Nov 16–17 decisions (its own skin, the wheel, rows picked only with the wheel, full screen), so building it needs Steve's pick and a new yes after the mockup.
 **Written by:** Head Architect, Dec 17. **Replaces, if chosen:** the O1, O2, and O3 sideways takes in [round 2](2026-12-15-handheld-mockup-2.md). The handheld Replay questions from round 2 are separate and still open.
 
 ## Why
