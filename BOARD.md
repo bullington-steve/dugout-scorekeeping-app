@@ -2,14 +2,13 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 15, 2026, by the Head Architect. **Live version:** 2026.12.15-1 (`a354f12`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 17, 2026, by the Head Architect. **Live version:** 2026.12.15-1 (`a354f12`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
 Steve said yes. Build in this order, then report.
 
-1. [Handheld mockup, round 2](orders/2026-12-15-handheld-mockup-2.md): take A in tan with more retro realism (molded case, fixed LED spots, a smoked readout, a SLOW · FAST switch). Plus three or more sideways takes each for the handheld and the Organ (Steve: both "don't look great sideways"). Mockup only; no home-run blip (Steve, Dec 15).
-2. [Pin the build tools and block framing](orders/2026-12-15-pin-tools-and-block-framing.md): every GitHub Actions tool and the Playwright image locked to an exact version, with a test that keeps them locked; the app refuses to run inside another site's page (Steve, Dec 15).
+1. [Organ without the wheel, Music-app style (mockup)](orders/2026-12-17-organ-music-style-mockup.md): tap-first, one layout for upright, sideways, and iPad; two skins to compare. Mockup only.
 
 ## Building now
 
@@ -17,6 +16,7 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
+- **Handheld Replay, round 2 picks** ([mockup](https://claude.ai/artifact/TrBpyKgykqWMN54TMQf4BT)): this look or round 1's; keep SLOW · FAST; beeps in Replay; REPLAY on the case or the title bar; sideways H1, H2, or H3. Head Architect suggests round 2, keep the switch, beeps yes, REPLAY on the case, and H1 with narrower grips and a bigger field; also fewer LED dots and fainter fielder rings. (The Organ part of round 2 is replaced by the Dec 17 mockup.)
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
