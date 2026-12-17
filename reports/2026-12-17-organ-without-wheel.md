@@ -2,7 +2,7 @@
 
 **Order:** [orders/2026-12-17-organ-without-wheel.md](../orders/2026-12-17-organ-without-wheel.md)
 **Version:** 2026.12.17-1, commit `ecf1c49` on `main`
-**Live:** see the Status line on the order for GitHub's run.
+**Live:** yes. GitHub's run on `ecf1c49` passed every job (unit tests and build, Chromium, WebKit, Publish to GitHub Pages).
 **Pictures:** before and after on `mockups`, in `mockups/2026-12-17-organ-built/` (`2b552c7`).
 
 ## What's built
