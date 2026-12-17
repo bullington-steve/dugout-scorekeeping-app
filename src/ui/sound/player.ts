@@ -157,6 +157,11 @@ let betweenIndex = 0;
 /** Games whose stretch has played (by itself or the Stretch button): never twice. */
 const stretched = new Set<string>();
 
+/** Whether this game's stretch has played (the Organ's Now Playing says when it's due). */
+export function stretchPlayed(gameId: string): boolean {
+  return stretched.has(gameId);
+}
+
 /** The Stretch button (Nov 16): a time-limited game can end before the stretch inning. */
 export function playStretch(app: App): void {
   if (app.game) stretched.add(app.game.id);

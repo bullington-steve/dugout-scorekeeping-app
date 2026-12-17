@@ -216,16 +216,24 @@
   display: none;
 }
 
-/* ---- The Organ (Nov 16): ScoreKept's own player ------------------------------------
-   Full screen with only the red ✕, floating at the top right; the player fills the space down to
-   the Stretch button. Board-green body with the boards' painted frame; amber board-style screen. */
+/* ---- The Organ (Dec 17): tap first, Skin B -----------------------------------------------
+   The whole screen is the Organ's green (the same in both appearances, like the boards): the
+   title and the live score, quick tiles, the menus as ruled rows, a menu's tunes, a mini player
+   on the amber screen, and Now Playing. iPhone sideways and iPad split into columns. */
 
-.cw-sheet .sh-head {
+.om-sheet.sh-full {
+  max-width: none;
+  padding: 0;
+  background-color: var(--om-bg);
+  background-image: linear-gradient(to bottom, var(--om-bg), var(--om-bg-dark));
+  color: var(--om-ink);
+}
+
+/* The sheet's own title stays for VoiceOver ("Organ"); the large title is drawn in the page. */
+.om-sheet .sh-head {
   position: absolute;
-  /* Inside the frame's top-right corner (Nov 16), fully on screen, in the band above the
-     screen: the frame sits 4 inside the safe area, its stripe is 3, and the ✕ 8 to 10 inside that. */
-  top: calc(var(--safe-top) + 4px + 3px + 8px);
-  right: calc(env(safe-area-inset-right, 0px) + 4px + 3px + 10px);
+  top: calc(var(--safe-top) + 4px);
+  right: calc(var(--safe-right) + 16px);
   z-index: 5;
   min-height: 0;
   padding: 0;
@@ -233,416 +241,796 @@
   background: none;
 }
 
-/* The title stays for VoiceOver ("Organ"), out of sight. */
-.cw-sheet .sh-title {
+.om-sheet .sh-title,
+.om-now-sheet .sh-title {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  /* Out of sight, but in the green body's ink so it reads like everything else on it. */
-  color: var(--sk-cream-canvas);
+  color: var(--om-ink);
 }
 
-/* The whole screen is the Organ's green body, edge to edge and under the Home indicator, with no
-   cream page around it (Nov 16). */
-.cw-sheet.sh-full {
-  max-width: none;
-  padding: 0;
-  background-color: var(--fb-green);
-  background-image: linear-gradient(to bottom, var(--fb-green), var(--fb-green-dark));
-}
-
-.cw-sheet .sh-body {
+.om-sheet .sh-body {
   position: absolute;
   inset: 0;
   display: block;
   overflow: hidden;
-  /* The frame sits 4 inside the safe areas, so the screen's corners and the Dynamic Island never
-     clip it. */
-  padding: calc(var(--safe-top) + 4px) calc(env(safe-area-inset-right, 0px) + 4px) calc(var(--safe-bottom) + 4px) calc(env(safe-area-inset-left, 0px) + 4px);
+  padding: 0;
 }
 
 /* While the Organ is open, the band behind the status bar is the Organ's green too. */
 html.organ-open body::before {
-  background-color: var(--fb-green);
+  background-color: var(--om-bg);
 }
 
-/* The painted frame follows the display: all four corners rounded alike, like the iPhone's screen
-   corners (Nov 16: top to match the bottom). */
-.cw-frame {
+.om {
+  --om-mini-h: 64px;
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-rows: 44px minmax(0, 1fr) auto;
-  gap: 12px;
-  box-sizing: border-box;
-  height: 100%;
-  padding: 8px 14px 14px;
-  border: var(--sk-board-frame-w) solid var(--sk-board-frame);
-  border-radius: 44px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 16px) 0 calc(var(--safe-left) + 16px);
 }
 
-.cw-player {
-  /* The screen is exactly its header and eight compact rows; the wheel keeps its full size and
-     sits centered in what's left (Nov 16: the wheel never gives way). */
-  display: grid;
-  grid-row: 2;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 16px;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 560px;
-  min-height: 0;
-  margin: 0 auto;
+.om-side:empty,
+.om-third:empty {
+  display: none;
 }
 
-.cw-screen {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  min-height: 0;
-  overflow: hidden;
-  border: var(--sk-board-rule-w) solid var(--sk-board-rule);
-  background-color: var(--cw-screen);
-  color: var(--cw-screen-ink);
-  font-family: var(--font-board);
-  font-weight: 700;
-  font-size: calc(18 * var(--u));
-  line-height: 1.2;
-}
-
-.cw-bar {
+.om-main,
+.om-side,
+.om-third {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  /* Room on the right for the ✕ floating over the corner, so the score is never under it. */
-  padding: 6px 36px 6px 10px;
-  border-bottom: var(--sk-board-rule-w) solid var(--sk-board-rule);
-  font-size: calc(14 * var(--u));
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.cw-where {
-  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.cw-live {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.cw-live .sk-icon {
-  width: 16px;
-  height: 16px;
-}
-
-/* The inning's arrow, drawn like the board's: up for the top, down for the bottom. */
-.cw-arrow {
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-}
-
-.cw-arrow-top {
-  border-bottom: 8px solid currentColor;
-}
-
-.cw-arrow-bottom {
-  border-top: 8px solid currentColor;
-}
-
-.cw-view {
-  /* Exactly the rows it shows (set when measured; eight compact rows to start). */
-  height: var(--cw-view-h, calc(8 * 31px));
+/* Every list scrolls far enough that its last row sits fully above the mini player (Dec 17). */
+.om-scroll {
+  flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(var(--om-mini-h) + 16px + var(--safe-bottom));
 }
 
-.cw-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.om-push {
+  animation: om-push 0.22s ease-out;
 }
 
-.cw-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  box-sizing: border-box;
-  /* Compact rows (Nov 16): they're picked with the wheel, never tapped, so they don't need
-     44 points. The screen is exactly as tall as its rows, so there's no strip under the last. */
-  height: var(--cw-row, 31px);
-  padding: 0 10px;
-  white-space: nowrap;
-}
-
-.cw-list li span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cw-list li.cw-sel {
-  background-color: var(--cw-sel);
-  color: var(--cw-sel-ink);
-}
-
-/* Opening a menu slides it in from the right; backing out, from the left. Reduce Motion: none. */
-.cw-slide-in {
-  animation: cw-in 0.18s ease-out;
-}
-
-.cw-slide-back {
-  animation: cw-back 0.18s ease-out;
-}
-
-@keyframes cw-in {
+@keyframes om-push {
   from {
-    transform: translateX(28%);
-    opacity: 0;
+    transform: translateX(24px);
+    opacity: 0.4;
   }
 }
 
-@keyframes cw-back {
-  from {
-    transform: translateX(-28%);
-    opacity: 0;
-  }
-}
-
+/* Reduce Motion: a plain swap. */
 @media (prefers-reduced-motion: reduce) {
-  .cw-slide-in,
-  .cw-slide-back {
+  .om-push {
     animation: none;
   }
 }
 
-/* Now Playing fills the screen: where it sits in the list, the title big, the composer and year,
-   the time gone and the time left, and what's up next. */
-.cw-now {
+.om-head {
+  min-height: 44px;
+  padding-right: 56px;
+  margin-bottom: 12px;
+}
+
+.om-title {
+  margin: 0;
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(34 * var(--u));
+  line-height: 1.1;
+}
+
+.om-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin: 2px 0 0;
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(15 * var(--u));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+}
+
+.om-live:empty {
+  display: none;
+}
+
+.om-arrow {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+}
+
+.om-arrow-top {
+  border-bottom: 8px solid currentColor;
+}
+
+.om-arrow-bottom {
+  border-top: 8px solid currentColor;
+}
+
+.om-muted {
+  display: inline-flex;
+}
+
+/* Quick tiles: cream with navy words and a lip, like a key. */
+.om-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.om-tile {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px 12px;
-  text-align: center;
-}
-
-.cw-now p {
-  margin: 0;
-}
-
-.cw-now-main {
-  display: grid;
-  gap: 4px;
-}
-
-.cw-title {
-  font-size: calc(26 * var(--u));
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
-.cw-sub {
-  font-weight: 600;
-  font-size: calc(14 * var(--u));
-}
-
-.cw-artist {
-  font-weight: 700;
-  font-size: calc(17 * var(--u));
-}
-
-.cw-prog {
-  height: 8px;
-  overflow: hidden;
-  border: 1.5px solid var(--cw-screen-ink);
-}
-
-.cw-fill {
-  display: block;
-  width: 0;
-  height: 100%;
-  background-color: var(--cw-screen-ink);
-}
-
-.cw-times {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  font-size: calc(16 * var(--u));
-  font-variant-numeric: tabular-nums;
-}
-
-.cw-next-up {
-  display: grid;
-  gap: 2px;
-  padding-top: 8px;
-  border-top: var(--sk-board-rule-w) solid var(--sk-board-rule);
-  font-size: calc(17 * var(--u));
-}
-
-.cw-wheel {
-  position: relative;
-  justify-self: center;
-  align-self: center;
-  /* Its full size, as before the eight-row change (Nov 16): it never shrinks for the rows. */
-  width: min(100%, 300px, 38dvh);
-  min-width: 220px;
-  aspect-ratio: 1;
-  border: var(--sk-board-rule-w) solid var(--sk-board-rule);
-  border-radius: 50%;
-  background-color: var(--cw-wheel);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.cw-key {
-  position: absolute;
-  min-width: 52px;
-  min-height: 52px;
-  padding: 0 4px;
+  gap: 6px;
+  min-height: 76px;
+  min-width: 0;
+  padding: 10px 10px 8px;
   border: 0;
-  background: none;
-  color: var(--cw-wheel-ink);
+  border-radius: var(--sk-radius-control);
+  background-color: var(--om-tile);
+  color: var(--om-tile-ink);
+  box-shadow: 0 3px 0 var(--om-tile-lip);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.om-tile:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--om-tile-lip);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .om-tile:active {
+    transform: none;
+    box-shadow: 0 3px 0 var(--om-tile-lip);
+    background-color: var(--sk-cream-ruled);
+  }
+}
+
+.om-tile-words {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.om-tile-name {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(21 * var(--u));
+  line-height: 1.05;
+}
+
+.om-tile-line {
+  overflow: hidden;
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(13 * var(--u));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.om-tile-line:empty {
+  display: none;
+}
+
+.om-sec {
+  margin: 0 0 6px;
   font-family: var(--font-board);
   font-weight: 700;
   font-size: calc(15 * var(--u));
   letter-spacing: 0.08em;
-  cursor: pointer;
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
 }
 
-.cw-menu {
-  top: 3%;
-  left: 50%;
-  transform: translateX(-50%);
+.om-rows {
+  border-top: 1px solid var(--om-rule);
 }
 
-.cw-prev {
-  top: 50%;
-  left: 2%;
-  transform: translateY(-50%);
-}
-
-.cw-next {
-  top: 50%;
-  right: 2%;
-  transform: translateY(-50%);
-}
-
-.cw-play {
-  bottom: 3%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* The wheel presses like the button system (Nov 16): a key's mark drops 2 points, and the
-   gold center drops 2 points into its lip. Reduce Motion: no movement, a darker color. */
-.cw-key:active > *,
-.cw-key.cw-menu:active {
-  translate: 0 2px;
-  filter: brightness(0.8);
-}
-
-.cw-hub {
-  position: absolute;
-  inset: 33%;
-  border: 0;
-  border-radius: 50%;
-  background-color: var(--cw-hub);
-  box-shadow: 0 3px 0 var(--cw-hub-lip);
-  cursor: pointer;
-}
-
-.cw-hub:active {
-  translate: 0 2px;
-  box-shadow: 0 1px 0 var(--cw-hub-lip);
-}
-
-/* A spin that began on a key doesn't leave that key looking pressed. */
-.cw-spinning .cw-key:active > *,
-.cw-spinning .cw-key.cw-menu:active {
-  translate: none;
-  filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cw-key:active > *,
-  .cw-key.cw-menu:active,
-  .cw-hub:active {
-    translate: none;
-  }
-
-  .cw-hub:active {
-    box-shadow: 0 3px 0 var(--cw-hub-lip);
-    filter: brightness(0.85);
-  }
-}
-
-.cw-mark {
-  display: block;
-  width: 28px;
-  height: 14px;
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-/* The Stretch button, a cream tool inside the body under the wheel (Nov 16). */
-.cw-stretch {
-  grid-row: 3;
-  justify-self: center;
-  min-width: 160px;
-}
-
-.cw-sheet .sh-foot {
+.om-row {
   display: flex;
-  justify-content: flex-end;
-  padding-bottom: max(10px, var(--safe-bottom));
-  border-top: 0;
-}
-
-.cw-sheet .sh-done {
-  min-width: 88px;
-}
-
-/* ---- Organ on iPhone sideways (Dec 9, from the Head Architect's proposal) ---- */
-/* 2. Organ, iPhone sideways: the wheel no longer sits on top of the menu and off the bottom of the
-   screen. The screen on the left, the wheel on the right, Stretch up in the top row beside ✕. */
-.layout-phone-wide .cw-frame {
-  grid-template-rows: 44px minmax(0, 1fr);
-}
-
-.layout-phone-wide .cw-player {
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: minmax(0, 1fr);
   align-items: center;
-  max-width: 760px;
-  gap: 20px;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--om-rule);
+  background: none;
+  color: var(--om-ink);
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(19 * var(--u));
+  text-align: left;
+  cursor: pointer;
 }
 
-.layout-phone-wide .cw-screen {
-  align-self: stretch;
+.om-row:active {
+  background-color: var(--om-chosen);
 }
 
-.layout-phone-wide .cw-wheel {
-  width: min(260px, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 96px));
+.om-row-name {
+  flex: 1;
   min-width: 0;
 }
 
-.layout-phone-wide .cw-stretch {
-  grid-row: 1;
-  justify-self: start;
-  align-self: center;
+.om-count,
+.om-chev,
+.om-len,
+.om-num {
+  flex: none;
+  color: var(--om-ink-muted);
+  font-weight: 600;
+}
+
+.om-count,
+.om-len {
+  font-size: calc(15 * var(--u));
+}
+
+.om-chev {
+  font-size: calc(22 * var(--u));
+}
+
+/* The chosen menu, sideways and on iPad: a shaded row, and its name in the page's ink. */
+.om-row.om-chosen {
+  padding-inline: 10px;
+  border-radius: var(--sk-radius-control);
+  border-bottom-color: transparent;
+  background-color: var(--om-chosen);
+}
+
+.om-no-settings .om-settings-row {
+  display: none;
+}
+
+.om-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--om-ink);
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(19 * var(--u));
+  cursor: pointer;
+}
+
+.om-back span {
+  font-size: calc(28 * var(--u));
+  line-height: 1;
+}
+
+.om-back[hidden] {
+  display: none;
+}
+
+.om-album {
+  margin: 0;
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(34 * var(--u));
+  line-height: 1.1;
+}
+
+.om-tunes-live {
+  margin-bottom: 12px;
+}
+
+.om-tunes-live:empty {
+  display: none;
+}
+
+.om-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  font-size: calc(15 * var(--u));
+}
+
+.om-tune-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.om-tune-name,
+.om-tune-by {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.om-tune-by {
+  color: var(--om-ink-muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(14 * var(--u));
+}
+
+/* The tune playing: the bars in place of its number and its name in gold, never color alone. */
+.om-on .om-tune-name,
+.om-on .om-num {
+  color: var(--om-playing);
+}
+
+.om-mark {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.om-mark.om-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The mini player: the amber screen, floating above the Home indicator. */
+.om-mini {
+  position: absolute;
+  left: calc(var(--safe-left) + 16px);
+  right: calc(var(--safe-right) + 16px);
+  bottom: calc(var(--safe-bottom) + 8px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: var(--om-mini-h);
+  padding: 0 6px 0 0;
+  overflow: hidden;
+  border: 2px solid var(--om-screen-line);
+  border-radius: 14px;
+  background-color: var(--om-screen);
+  color: var(--om-screen-ink);
+}
+
+.om-mini[hidden] {
+  display: none;
+}
+
+.om-mini-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  height: 100%;
+  padding: 0 4px 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.om-mini-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.om-mini-name,
+.om-mini-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-board);
+  font-weight: 700;
+}
+
+.om-mini-name {
+  font-size: calc(18 * var(--u));
+}
+
+.om-mini-line {
+  font-size: calc(13 * var(--u));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.om-mini-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--sk-radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.om-mini-key[aria-disabled] {
+  opacity: 0.45;
+}
+
+.om-mini-prog {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--om-bar-off);
+}
+
+.om-mini-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--om-screen-ink);
+}
+
+/* ---- Now Playing ---- */
+.om-now-sheet.sh-full {
+  max-width: none;
+  background-color: var(--om-bg);
+  background-image: linear-gradient(to bottom, var(--om-bg), var(--om-bg-dark));
+  color: var(--om-ink);
+}
+
+.om-now-sheet .sh-body {
+  padding: 12px calc(var(--safe-right) + 16px) 16px calc(var(--safe-left) + 16px);
+}
+
+.om-now-sheet .sh-head {
+  justify-content: flex-end;
+  padding-right: calc(var(--safe-right) + 16px);
+  border: 0;
+  background: none;
+}
+
+.om-now {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.om-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 200px;
+  padding: 16px;
+  border: 2px solid var(--om-screen-line);
+  border-radius: 14px;
+  background-color: var(--om-screen);
+  color: var(--om-screen-ink);
+  font-family: var(--font-board);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.om-screen p {
+  margin: 0;
+}
+
+.om-now-kicker {
+  font-size: calc(15 * var(--u));
+  letter-spacing: 0.1em;
+}
+
+.om-now-big {
+  font-size: calc(40 * var(--u));
+  line-height: 1.05;
+}
+
+.om-now-left {
+  font-size: calc(22 * var(--u));
+  letter-spacing: 0.06em;
+}
+
+.om-now-words p,
+.om-upnext p,
+.om-due {
+  margin: 0;
+}
+
+.om-now-name {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(28 * var(--u));
+}
+
+.om-now-by {
+  color: var(--om-ink-muted);
+  font-size: calc(15 * var(--u));
+}
+
+.om-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--om-bar-off);
+}
+
+.om-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 3px;
+  background-color: var(--om-screen-ink);
+}
+
+.om-times {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(14 * var(--u));
+  color: var(--om-ink-muted);
+}
+
+.om-ctls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.om-ctl {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: var(--sk-radius-pill);
+  background: none;
+  color: var(--om-ink);
+  cursor: pointer;
+}
+
+.om-ctl-main {
+  width: 72px;
+  height: 72px;
+  background-color: var(--om-tile);
+  color: var(--om-tile-ink);
+  box-shadow: 0 3px 0 var(--om-tile-lip);
+}
+
+.om-upnext {
+  padding-top: 10px;
+  border-top: 1px solid var(--om-rule);
+}
+
+.om-upnext-k {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(14 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+}
+
+.om-upnext-v {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(19 * var(--u));
+}
+
+.om-due {
+  font-family: var(--font-board);
+  font-weight: 700;
+  font-size: calc(15 * var(--u));
+  color: var(--om-ink-muted);
+}
+
+.om-due[hidden] {
+  display: none;
+}
+
+.om-gear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--sk-radius-pill);
+  background: none;
+  color: var(--om-ink);
+  cursor: pointer;
+}
+
+/* ---- iPhone sideways and iPad: the menus down the left, the tunes on the right ---- */
+.om[data-layout='phone-wide'],
+.om[data-layout='tablet'],
+.om[data-layout='wide'] {
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-top: calc(var(--safe-top) + 8px);
+}
+
+.om[data-layout='tablet'] {
+  grid-template-columns: 260px minmax(0, 1fr);
+  padding-inline: 20px;
+}
+
+.om[data-layout='wide'] {
+  grid-template-columns: 260px minmax(0, 1fr) 330px;
+  padding-inline: 20px;
+}
+
+.om[data-layout='phone-wide'] .om-side,
+.om[data-layout='tablet'] .om-side,
+.om[data-layout='wide'] .om-side {
+  padding-right: 12px;
+  border-right: 1px solid var(--om-rule);
+}
+
+.om[data-layout='wide'] .om-third {
+  padding-left: 16px;
+  border-left: 1px solid var(--om-rule);
+}
+
+.om[data-layout='wide'] .om-third .om-sec {
+  min-height: 44px;
+  padding-right: 52px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.om[data-layout='wide'] .om-scroll {
+  padding-bottom: calc(16px + var(--safe-bottom));
+}
+
+.om-main-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.om-main-top .om-quick {
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+/* The ✕ sits at the right of the tiles' row, so the tiles leave it room (not in the iPad's third column). */
+.om[data-layout='phone-wide'] .om-main-top,
+.om[data-layout='tablet'] .om-main-top {
+  padding-right: 52px;
+}
+
+.om[data-layout='wide'] .om-main-top {
+  padding-right: 0;
+}
+
+/* The mini player sits under the tunes, not the menus. */
+.om[data-layout='phone-wide'] .om-mini,
+.om[data-layout='tablet'] .om-mini {
+  left: calc(var(--safe-left) + 16px + 200px + 16px);
+}
+
+.om[data-layout='tablet'] .om-mini {
+  left: calc(20px + 260px + 16px);
+  right: 20px;
+}
+
+/* iPhone sideways: a compact title row, 44-point menu rows (all seven fit), compact tiles. */
+.om[data-layout='phone-wide'] .om-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding-right: 0;
+}
+
+.om[data-layout='phone-wide'] .om-title {
+  font-size: calc(22 * var(--u));
+}
+
+.om[data-layout='phone-wide'] .om-live {
+  margin: 0;
+}
+
+.om[data-layout='phone-wide'] .om-sec {
+  display: none;
+}
+
+.om[data-layout='phone-wide'] .om-menu-row {
+  min-height: 44px;
+  padding-block: 0;
+  font-size: calc(18 * var(--u));
+}
+
+.om[data-layout='phone-wide'] .om-tile {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 52px;
+  padding: 6px 10px;
+}
+
+.om[data-layout='phone-wide'] .om-tile-name {
+  font-size: calc(19 * var(--u));
+}
+
+.om[data-layout='phone-wide'] .om-tunes .om-sec,
+.om[data-layout='phone-wide'] .om-album {
+  font-size: calc(15 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+}
+
+.om[data-layout='tablet'] .om-album,
+.om[data-layout='wide'] .om-album {
+  font-size: calc(15 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--om-ink-muted);
+}
+
+/* Each column scrolls on its own; the menus' side keeps its rows above the bottom edge. */
+.om[data-layout='phone-wide'] .om-side .om-scroll,
+.om[data-layout='tablet'] .om-side .om-scroll,
+.om[data-layout='wide'] .om-side .om-scroll {
+  padding-bottom: calc(16px + var(--safe-bottom));
+}
+
+/* iPhone sideways: Now Playing sets the amber screen on the left and the controls on the right. */
+html.layout-phone-wide .om-now-sheet .sh-head {
+  position: absolute;
+  top: var(--safe-top);
+  right: var(--safe-right);
+  z-index: 1;
+}
+
+html.layout-phone-wide .om-now {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-rows: repeat(5, auto) 1fr;
+  column-gap: 32px;
+  row-gap: 12px;
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 32px);
+}
+
+html.layout-phone-wide .om-now > * {
+  grid-column: 2;
+}
+
+html.layout-phone-wide .om-now > .om-screen {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+html.layout-phone-wide .om-now-words {
+  padding-right: 56px;
 }

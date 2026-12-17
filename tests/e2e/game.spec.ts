@@ -470,7 +470,7 @@ test('the Organ’s Stretch button plays Take Me Out (Nov 16)', async ({ page })
   await expect(stretch).toBeVisible();
   expect((await stretch.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await stretch.click();
-  await expect(organ.locator('.cw-title')).toHaveText('Take Me Out to the Ball Game');
+  await expect(organ.locator('.om-mini-name')).toHaveText('Take Me Out to the Ball Game');
 });
 
 test('Key Clicks: off by default, and a switch in Sounds', async ({ page }) => {
@@ -478,8 +478,7 @@ test('Key Clicks: off by default, and a switch in Sounds', async ({ page }) => {
   await key(page, 'Look Around with Sample Data').click();
   await page.getByRole('button', { name: 'Organ', exact: true }).click();
   const organ = page.getByRole('dialog', { name: 'Organ' });
-  for (let i = 0; i < 7; i++) await organ.locator('.cw-next').click();
-  await organ.locator('.cw-hub').click();
+  await organ.getByRole('button', { name: 'Settings', exact: true }).click();
   const sw = page.getByRole('dialog', { name: 'Sounds & Walk-Up Songs' }).getByRole('switch', { name: 'Key Clicks' });
   await expect(sw).not.toBeChecked();
   await sw.click();

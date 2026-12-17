@@ -6,10 +6,13 @@
  */
 
 /* The iPhone's safe areas, as variables so the fit tests can stand in for a real
-   iPhone 16's Dynamic Island (59) and Home indicator (34) (LESSONS 82). */
+   iPhone 16's Dynamic Island (59) and Home indicator (34) (LESSONS 82), and for the
+   Island's side when the iPhone is sideways (the Organ, Dec 17). */
 :root {
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 }
 
 html {

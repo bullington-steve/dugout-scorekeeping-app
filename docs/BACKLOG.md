@@ -221,6 +221,7 @@ A league scorekeeper is neutral: two equal teams, both rosters, both teams' stat
 - **Organ menus:** back burner until Steve sends his iPod notes (Steve, Nov 24).
 
 - **Built Nov 16 (2026.11.16-14):** the Organ in ScoreKept's own skin, from the approved mockup (MASTER_SPEC).
+- **Built Dec 17 (2026.12.17-1):** the Organ without the wheel, Skin B: tiles, menus as rows, a mini player, and Now Playing (MASTER_SPEC).
 - **Not now (Steve, Nov 16):** scrubbing, hold to fast-forward, and a Composers menu.
 - **Later: playlists.** First "Team Walk-Ups" (the current lineup's walk-ups in batting order); custom playlists later.
 - **Later: an Android version of the player** with its own ScoreKept design and name (no Microsoft names or look).

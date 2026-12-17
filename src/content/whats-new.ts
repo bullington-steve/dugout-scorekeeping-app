@@ -10,6 +10,14 @@ export interface WhatsNewEntry {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    version: '2026.12.17-1',
+    headline: 'The Organist Takes Requests',
+    lines: [
+      'The Organ trades its wheel for a list. Tap a menu, tap a tune, and it plays. The charge, the Stretch, and the walk-up for the batter at the plate sit right up top, one tap each.',
+      'A little player along the bottom shows what’s playing and what’s up next, and opens Now Playing on the amber screen. Held sideways, the menus run down the left; on an iPad held sideways, Now Playing has its own column.',
+    ],
+  },
+  {
     version: '2026.12.16-1',
     headline: 'Your Own Seat',
     lines: ['ScoreKept now plays only on its own page. Tucked inside another website, it shows one line and a link to open it properly, and starts nothing. The crew that builds each new version now works from tools locked to the exact copy that was checked, so nothing can slip in between.'],

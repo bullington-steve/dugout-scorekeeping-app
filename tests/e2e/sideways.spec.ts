@@ -123,23 +123,28 @@ test('sideways iPad (Dec 9): the board fills the height on the left, Last Plays 
   expect(await tapTargetProblems(page)).toEqual([]);
 });
 
-test('the Organ on iPhone sideways (Dec 9): the menu on the left, the whole wheel on the right, Stretch in the top row, nothing off screen or overlapping', async ({ page }) => {
+test('the Organ on iPhone sideways (Dec 17): the menus on the left, the tiles and tunes on the right, the gear beside the ✕, the mini player under the tunes', async ({ page }) => {
   await sample(page, PHONE);
   await page.getByRole('button', { name: 'Organ' }).click();
   await page.waitForTimeout(400);
   const got = await page.evaluate(() => {
     const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-    return { screen: r('.cw-screen'), wheel: r('.cw-wheel'), play: r('.cw-play'), stretch: r('.cw-stretch'), w: innerWidth, h: innerHeight };
+    const rows = [...document.querySelectorAll('.om-side .om-menu-row')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0);
+    return { side: r('.om-side'), main: r('.om-main'), quick: r('.om-quick'), tunes: r('.om-main .om-rows'), gear: r('.om-gear'), close: r('.om-sheet .sh-close'), mini: r('.om-mini'), rows, w: innerWidth, h: innerHeight, scroll: document.documentElement.scrollHeight - innerHeight };
   });
   const on = (b: DOMRect) => b.top >= -0.5 && b.left >= -0.5 && b.bottom <= got.h + 0.5 && b.right <= got.w + 0.5;
-  for (const [k, b] of Object.entries({ wheel: got.wheel, play: got.play, stretch: got.stretch })) expect(on(b as DOMRect), k).toBe(true);
-  const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5;
-  expect(apart(got.wheel, got.screen)).toBe(true);
-  expect(apart(got.stretch, got.screen)).toBe(true);
-  expect(apart(got.stretch, got.wheel)).toBe(true);
-  // The menu screen on the left, the wheel on the right; Stretch up in the top row.
-  expect(got.screen.right).toBeLessThanOrEqual(got.wheel.left + 0.5);
-  expect(got.stretch.bottom).toBeLessThanOrEqual(got.screen.top + 1);
+  for (const [k, b] of Object.entries({ quick: got.quick, gear: got.gear, close: got.close, mini: got.mini })) expect(on(b as DOMRect), k).toBe(true);
+  // All seven menus on screen at 44 points, no Settings row (the gear has it).
+  expect(got.rows).toHaveLength(7);
+  for (const r of got.rows) {
+    expect(r.height).toBeGreaterThanOrEqual(44);
+    expect(on(r as DOMRect)).toBe(true);
+  }
+  expect(got.side.right).toBeLessThanOrEqual(got.main.left + 0.5);
+  expect(got.tunes.top).toBeGreaterThanOrEqual(got.quick.bottom - 0.5);
+  expect(got.gear.right).toBeLessThanOrEqual(got.close.left + 0.5);
+  expect(got.mini.left).toBeGreaterThanOrEqual(got.main.left - 0.5);
+  expect(got.scroll).toBeLessThanOrEqual(0);
 });
 
 test('sideways iPad (Dec 9): the Book’s innings widen so the grid ends flush with the card', async ({ page }) => {

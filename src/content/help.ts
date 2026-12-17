@@ -179,8 +179,8 @@ export const HELP: HelpSection[] = [
   {
     title: 'Sounds and Walk-Ups',
     paragraphs: [
-      'The music notes at the top of the Game tab open the Organ, a player with a wheel and albums: Rally, Celebrate, Pregame, Between Innings, Drama, Send-Offs, and Walk-Ups. Slide around the wheel to scroll (spin fast for long lists), press the middle to open or play, and press MENU to go back. With VoiceOver, it’s a plain list of tunes.',
-      'Stretch, under the wheel, plays Take Me Out to the Ball Game anytime; after that, the stretch won’t play by itself again that game. Now Playing shows the time left and what’s up next, and the top of the Organ keeps the inning and score in view. The Organ plays even with game sounds off. Settings, at the bottom of its menu, has every sound setting.',
+      'The music notes at the top of the Game tab open the Organ. Charge!, Stretch, and Walk-Up (for the batter at the plate) play in one tap. Below them, tap a menu, then tap a tune to play it; tap it again to stop. The player along the bottom opens Now Playing, with the time left and what’s up next.',
+      'Stretch plays Take Me Out to the Ball Game anytime; after that, the stretch won’t play by itself again that game. The Organ plays even with game sounds off. Settings, at the foot of its menus (the gear when your iPhone is sideways), has every sound setting.',
       'The speaker next to it turns game sounds on and off: sound waves when on, slashed when off. Sounds play even with your iPhone or iPad set to Silent, so the speaker is the one way to quiet ScoreKept. The first sound pauses music in another app.',
       'Each play gets its sound, then the next batter’s walk-up, then anything special, like taking the lead. Balls, strikes, and fouls are quiet unless they end the at-bat. Scoring the next play or tapping Undo fades whatever is playing.',
       'Pick each player’s walk-up on their card: one of eight originals, any organ tune, or their own song file, with where to start and how long to play. The round ♪ button on the scoreboard plays it anytime. On a player’s birthday, their first at-bat is Happy Birthday.',

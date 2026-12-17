@@ -439,17 +439,23 @@
   /* (The Organ's screen: see the fixed set.) */
   /* Stadium lights on (SPEC §14): the lamp, and the one soft glow behind it. */
   --fb-lamp-glow: #ffe39a;
-  /* The Organ (Nov 16): the same in both appearances, like the boards. A board-green body
-     with the painted cream frame, an amber board-style screen with a gold selected row (navy on
-     gold, 7.8:1), and a navy wheel with cream marks and a gold center. */
-  --cw-screen: var(--sk-green-deep);
-  --cw-screen-ink: var(--sk-led-amber);
-  --cw-sel: var(--sk-gold-runner);
-  --cw-sel-ink: var(--sk-navy-anchor);
-  --cw-wheel: var(--sk-navy-anchor);
-  --cw-wheel-ink: var(--sk-cream-canvas);
-  --cw-hub: var(--sk-gold-runner);
-  --cw-hub-lip: #a57c1c; /* the gold key edge, as on the gold primary key in Dark Mode */
+  /* The Organ (Dec 17, Skin B): the same in both appearances, like the boards. Board green behind
+     everything, cream tiles with navy words, and the amber screen (amber on deep green, 7.7:1) for
+     Now Playing and the mini player. */
+  --om-bg: var(--sk-green-primary);
+  --om-bg-dark: var(--sk-green-deep);
+  --om-ink: var(--sk-ink-light);
+  --om-ink-muted: var(--sk-ink-muted-text);
+  --om-rule: var(--sk-green-surface);
+  --om-chosen: var(--sk-green-surface);
+  --om-playing: var(--sk-gold-ink);
+  --om-tile: var(--sk-cream-canvas);
+  --om-tile-ink: var(--sk-navy-anchor);
+  --om-tile-lip: #b3a985; /* the cream tile's lip: the cream paper's ruled color, deeper */
+  --om-screen: var(--sk-green-deep);
+  --om-screen-ink: var(--sk-led-amber);
+  --om-screen-line: var(--sk-led-amber);
+  --om-bar-off: var(--sk-green-surface);
   /* Discord's own colors, for its mark only (their brand guidelines). */
   --discord-blurple: #5865f2;
   --discord-white: #ffffff;

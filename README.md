@@ -44,7 +44,7 @@ Since parity, ScoreKept has grown past the first version: the gear on every tab,
 
 Only things nobody else can do; everything already decided is built or in the backlog.
 
-1. **On your iPhone:** taps landing right (Show Where Taps Land), about ten minutes of VoiceOver, sound (the organ, the PA voice, and sounds through Silent), Airplane Mode, the Organ's green status bar, and a backup round trip (save a backup, remove the Home Screen app, add it again, restore).
+1. **On your iPhone:** taps landing right (Show Where Taps Land), about ten minutes of VoiceOver, sound (the organ, the PA voice, and sounds through Silent), Airplane Mode, the Organ's green status bar, the Organ's one tap fast enough mid-inning with the mini player in easy reach (upright and sideways), and a backup round trip (save a backup, remove the Home Screen app, add it again, restore).
 2. **Quick looks on your iPhone:** the install guide on iOS 27, Directions and Add to Calendar, and the divider above Add Team… in the team menu.
 3. **A game night** (real or practice) once the season starts, with notes and screenshots.
 4. **Your trademark search** for ScoreKept (USPTO), before the name is settled.
@@ -61,6 +61,7 @@ Only things nobody else can do; everything already decided is built or in the ba
   <img src="docs/screenshots/stats-dark.png" alt="Stats in Dark Mode: the back of a baseball card, with the navy team band, the stat line, and the team leaders" width="240">
   <img src="docs/screenshots/scout-dark.png" alt="Scout in Dark Mode: a team's clipboard with the field printed edge to edge, ringed hit marks, red out circles, and the coach's read in handwriting" width="240">
   <img src="docs/screenshots/scout-light.png" alt="Scout in the light appearance" width="240">
+  <img src="docs/screenshots/organ-dark.png" alt="The Organ: the live score under the title, Charge!, Stretch, and Walk-Up tiles, the menus as rows with tune counts, and the mini player on the amber screen" width="240">
   <img src="docs/screenshots/settings-dark.png" alt="Settings in Dark Mode: a grouped list by screen, Team, Games with Scoreboard Names, and Book with Ink and Book Names" width="240">
   <img src="docs/screenshots/settings-light.png" alt="Settings in the light appearance" width="240">
   <img src="docs/screenshots/game-settings-dark.png" alt="Game Settings in Dark Mode: This Game rows with the opponent, park, and date, the Mode switch, Scoring, and the Game Clock" width="240">
@@ -117,12 +118,12 @@ The tab bar stays at the bottom of every screen while you scroll, so any tab is 
 - The Book writes first names, the way a scorer does (two players with one first name get an initial: “Cody W.”); **Settings**, **Book**, **Book Names** switches to last names.
 - First-version backups bring their ball spots over in fair territory, and a moved ball redraws on the player card at once.
 - Text can't be selected or copied, like a native app (fields you type in still can).
-- The Organ is ScoreKept's own player: board green with the painted frame, an amber screen with the live inning and score, a navy wheel with a gold center, the whole screen in green with a painted frame rounded at all four corners and Stretch under the wheel, all eight albums on the first screen, with Now Playing, Up Next, and time left.
+- The Organ is a tap list on the board's green: Charge!, Stretch, and the batter's Walk-Up in one tap each, the menus as rows, a tap on a tune to play it, and a mini player that opens Now Playing on the amber screen with time left and Up Next. Sideways, the menus run down the left; on an iPad sideways, Now Playing gets its own column.
 - Every scoreboard wears a painted-sign frame: a cream stripe set inside the green edge and cream lines between its sections.
 
 ## The organ
 
-Every sound is played live in the app, by a Hammond organ (or, with the **Handheld** sound pack, square-wave beeps through a tiny speaker), so nothing downloads and it works with no signal. Sounds play even when the iPhone is set to Silent (the app's speaker button is the one mute), and the first sound pauses music playing in another app. Tap the music notes at the top of the Game tab for the **Organ**, a pocket player of our own (spin a finger around the Organ's wheel to scroll, press the middle to choose, **MENU** to go back; **Settings** at the bottom of its menu opens every sound setting), and the speaker to turn game sounds on and off (it lights up and plays a short tune when sound comes on). Each player's walk-up is on their card. **Settings**, **Sounds & Walk-Up Songs** has the rest, including **Big Speaker Mode** (the spinning ballpark swirl and a big echo, for a Bluetooth speaker; off is the standard plain organ) and **Echo** (Off, Small Gym, Ballpark, or Big Stadium). To hear everything at once, open `sounds.html` on the site in Safari.
+Every sound is played live in the app, by a Hammond organ (or, with the **Handheld** sound pack, square-wave beeps through a tiny speaker), so nothing downloads and it works with no signal. Sounds play even when the iPhone is set to Silent (the app's speaker button is the one mute), and the first sound pauses music playing in another app. Tap the music notes at the top of the Game tab for the **Organ**, a tap list of our own (**Charge!**, **Stretch**, and **Walk-Up** for the batter at the plate across the top, then the menus; tap a tune to play it, and the mini player along the bottom opens Now Playing; **Settings** at the foot of the menus opens every sound setting), and the speaker to turn game sounds on and off (it lights up and plays a short tune when sound comes on). Each player's walk-up is on their card. **Settings**, **Sounds & Walk-Up Songs** has the rest, including **Big Speaker Mode** (the spinning ballpark swirl and a big echo, for a Bluetooth speaker; off is the standard plain organ) and **Echo** (Off, Small Gym, Ballpark, or Big Stadium). To hear everything at once, open `sounds.html` on the site in Safari.
 
 Where the notes came from:
 
