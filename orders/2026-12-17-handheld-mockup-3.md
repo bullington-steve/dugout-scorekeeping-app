@@ -1,6 +1,6 @@
 # Order: handheld Replay, mockup round 3 (only the lights a real one had)
 
-**Status:** Ready (mockup only). Steve, Dec 17 (Head Architect chat): "I'd still like to see the replay looking more old school. Only the functionality that it would have actually had as far as the lights on the board, etc. don't need trailing lines or dim player circles if this didn't have those." He sent a second photo of the 1978 handheld for reference. **Build nothing live.**
+**Status:** Done, Dec 17: mockup published (https://claude.ai/artifact/KgDyc4bgek7LyzFgBDfuD9), pictures on `mockups` (`2b552c7`), [report](../reports/2026-12-17-handheld-mockup-3.md). Waiting on Steve's five answers. Was: Ready (mockup only). Steve, Dec 17 (Head Architect chat): "I'd still like to see the replay looking more old school. Only the functionality that it would have actually had as far as the lights on the board, etc. don't need trailing lines or dim player circles if this didn't have those." He sent a second photo of the 1978 handheld for reference. **Build nothing live.**
 **Written by:** Head Architect, Dec 17. **Follows:** [round 2](2026-12-15-handheld-mockup-2.md) and [its report](../reports/2026-12-15-handheld-mockup-2.md). The Organ part of round 2 is settled separately.
 
 ## What a real one could show

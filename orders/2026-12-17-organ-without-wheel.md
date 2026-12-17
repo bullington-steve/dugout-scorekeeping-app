@@ -1,6 +1,6 @@
 # Order: build the Organ without the wheel (Skin B, list rows)
 
-**Status:** Ready. Steve's yes, Dec 17 (Head Architect chat: "Yea, put it on the board", answering "yes, Skin B with your fixes").
+**Status:** Done, Dec 17: 2026.12.17-1, commit `ecf1c49` on `main`, pictures on `mockups` (`2b552c7`), [report](../reports/2026-12-17-organ-without-wheel.md). Was: Ready. Steve's yes, Dec 17 (Head Architect chat: "Yea, put it on the board", answering "yes, Skin B with your fixes").
 **Written by:** Head Architect, Dec 17.
 **Built from:** the mockup ([page](https://claude.ai/artifact/SJRYGJqfwA4Dja7C7nucj3), `mockups/2026-12-17-organ-music/`) and [its report](../reports/2026-12-17-organ-music-style-mockup.md).
 **Saved data:** none expected. If anything the old Organ saved (a last menu, a wheel position) is no longer used, leave it ignored rather than deleting it, and say so in the report. If any step would change what's saved, stop and list it.
