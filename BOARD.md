@@ -9,6 +9,7 @@ The living page for ScoreKept work. The Head Architect keeps it current; the bot
 Steve said yes. Build in this order, then report.
 
 1. [The Organ without the wheel](orders/2026-12-17-organ-without-wheel.md): Skin B (green with the amber Now Playing screen), menus as list rows, Charge! / Stretch / Walk-Up tiles, a mini player; one layout upright, sideways, and on iPad. Plus three fixes: a real gear, nothing hidden behind the mini player, and the batter always named on Walk-Up.
+2. [Handheld Replay, mockup round 3](orders/2026-12-17-handheld-mockup-3.md): only the lights a real 1970s handheld had (base LEDs, a pitch lane, six fielding spots), no trails or dim dots. Mockup only.
 
 ## Building now
 
@@ -16,7 +17,6 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
-- **Handheld Replay, round 2 picks** ([mockup](https://claude.ai/artifact/TrBpyKgykqWMN54TMQf4BT)): this look or round 1's; keep SLOW · FAST; beeps in Replay; REPLAY on the case or the title bar; sideways H1, H2, or H3. Head Architect suggests round 2, keep the switch, beeps yes, REPLAY on the case, and H1 with narrower grips and a bigger field; also fewer LED dots and fainter fielder rings. (The Organ part of round 2 is replaced by the Dec 17 build.)
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
