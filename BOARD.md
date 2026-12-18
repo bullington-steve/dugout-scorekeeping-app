@@ -2,14 +2,13 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 17, 2026, by the Head Architect. **Live version:** 2026.12.15-1 (`a354f12`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 18, 2026, by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
 Steve said yes. Build in this order, then report.
 
-1. [The Organ without the wheel](orders/2026-12-17-organ-without-wheel.md): Skin B (green with the amber Now Playing screen), menus as list rows, Charge! / Stretch / Walk-Up tiles, a mini player; one layout upright, sideways, and on iPad. Plus three fixes: a real gear, nothing hidden behind the mini player, and the batter always named on Walk-Up.
-2. [Handheld Replay, mockup round 3](orders/2026-12-17-handheld-mockup-3.md): only the lights a real 1970s handheld had (base LEDs, a pitch lane, six fielding spots), no trails or dim dots. Mockup only.
+Nothing. Waiting on Steve's answers below.
 
 ## Building now
 
@@ -17,6 +16,7 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
+- **Handheld Replay, round 3 picks** ([mockup](https://claude.ai/artifact/KgDyc4bgek7LyzFgBDfuD9)): only the real lights; keep SLOW · FAST; tick beeps; REPLAY on the case; H1 sideways. Head Architect suggests yes to all five, plus one fix: the readout shows the play's starting score and ticks up as each run crosses home (round 3's home-run frames show the final score from the first frame).
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
@@ -35,6 +35,7 @@ Things only Steve can do on his iPhone or in person. Building doesn't wait on th
 - [ ] **Sound:** organ, PA voice, the intro's bat and cheer, sound through Silent.
 - [ ] **VoiceOver:** about ten minutes, before any claim about blind scorekeepers.
 - [ ] **Backup round trip:** save a backup, remove the Home Screen app, add it again, restore.
+- [ ] **The new Organ** (shipped Dec 17): one tap plays fast enough mid-inning, the mini player is easy to reach, sideways looks right.
 - [ ] **Weather** (shipped Dec 15): at your first real coin toss the explanation shows once and iOS's prompt follows; the weather shows in the Book and on the Recap; iOS doesn't ask again on later launches; and the Settings path in the "Location is off" note is right (or tell the Head Architect where iOS puts it).
 - [ ] **Handheld sounds** (shipped Dec 15): pick Handheld in Sounds and listen through the speaker and with Silent on: as loud as the organ, not louder, and no cue too harsh (Strikeout and Big Out are the rough ones).
 - [ ] **iPad words** (if an iPad is handy): the restore warning and backup reminder say iPad.
@@ -56,6 +57,7 @@ Pulled from BACKLOG when Steve picks the next batch. Nothing here gets built unt
 
 | Date | Version | What |
 | --- | --- | --- |
+| Dec 17 | 2026.12.17-1 | The Organ without the wheel: tap list, quick tiles, mini player, green with the amber Now Playing screen |
 | Dec 15 | 2026.12.15-1 | Weather at first pitch in the Book and Recap (asks once), the Handheld sound pack, iPhone or iPad by device, the writer's Dec 14 fixes, CSV guard |
 | Dec 14 | 2026.12.14-1 | Security at the Gate: a Content Security Policy, backups that show only text with a 250 MB limit, the owner's name kept out of the code |
 | Dec 9 | 2026.12.09-2 | Handoff branch in CLAUDE.md; an app left open keeps its offline copy when a new version lands; BACKLOG duplicates removed |
