@@ -22,6 +22,10 @@ This branch is the shared desk for everyone working on ScoreKept: Steve, the Hea
 5. The bot writes `reports/YYYY-MM-DD-topic.md` (its usual end-of-batch report) and sets the order's Status to **Done** with the commit and version. Questions for Steve go at the top of the report.
 6. The Head Architect reads the report, checks it against `main`, and refreshes the board.
 
+## The decision desk
+
+Open questions for Steve go on the decision desk (https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H), one round at a time: pictures, sound samples, the suggested answer, and a checklist of things to try on the iPhone. His answers save there. The Head Architect reads them, records each yes on an order, and refreshes the round. Bot reports list their questions as usual; the Head Architect copies them onto the desk.
+
 ## Order statuses
 
 - **Ready:** Steve said yes to everything in it. Build it.

@@ -16,6 +16,8 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
+Steve answers these on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H) (Dec 18 round). The Head Architect reads the answers from there and turns each yes into an order.
+
 - **Handheld Replay, round 3 picks** ([mockup](https://claude.ai/artifact/KgDyc4bgek7LyzFgBDfuD9)): only the real lights; keep SLOW · FAST; tick beeps; REPLAY on the case; H1 sideways. Head Architect suggests yes to all five, plus one fix: the readout shows the play's starting score and ticks up as each run crosses home (round 3's home-run frames show the final score from the first frame).
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
