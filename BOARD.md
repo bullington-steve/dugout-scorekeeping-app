@@ -2,7 +2,7 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 18, 2026, by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 20, 2026, by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
@@ -16,9 +16,10 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
-Steve answers these on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H) (Dec 18 round). The Head Architect reads the answers from there and turns each yes into an order.
+Steve answers these on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H) (Dec 20 round: all 17 open questions, including the name, the domain, and the Discord picks). The Head Architect reads the answers from there and turns each yes into an order. State of the app, Dec 20: https://claude.ai/artifact/JCbh8xcuQKeEGEMfmCKz56
 
 - **Handheld Replay, round 3 picks** ([mockup](https://claude.ai/artifact/KgDyc4bgek7LyzFgBDfuD9)): only the real lights; keep SLOW · FAST; tick beeps; REPLAY on the case; H1 sideways. Head Architect suggests yes to all five, plus one fix: the readout shows the play's starting score and ticks up as each run crosses home (round 3's home-run frames show the final score from the first frame).
+- **Discord** (Discord chat, Dec 20): a Test button, retry for failed posts, posts under the team's name; new posts (live score in one message, lineup, season stats, threads); poll votes stay out. On the desk.
 - **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
 
 ## Waiting on Steve
