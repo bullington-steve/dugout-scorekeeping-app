@@ -43,7 +43,7 @@ Things only Steve can do on his iPhone or in person. Building doesn't wait on th
 - [ ] **iPad words** (if an iPad is handy): the restore warning and backup reminder say iPad.
 - [ ] **Sideways and iPad** (shipped Dec 9): turn the iPhone sideways on each tab; check the iPad if one's handy.
 - [ ] **Highlighter sheet** scan (HANDWRITING.md, Sheet G).
-- [ ] **Trademark search** for the name ScoreKept.
+- [ ] **New name** (Steve, Dec 20: ScoreKept is out, too close to the App Store's "ScoreKeep - Baseball Scoring" in the same category; "Dugout" names are out too, since "Dugout: Baseball Scorekeeper" exists). Front-runner: Inning Ink; backup: Box Book. Before buying: registrar check for the .com and .app, USPTO search, App Store search. Then the rename and the domain move ship as one order, so users move once.
 - [ ] **A real or practice game night,** start to finish (spring at the latest).
 
 ## Up next (ideas, not approved)
