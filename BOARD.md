@@ -2,13 +2,15 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 20, 2026, by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 20, 2026 (evening), by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
-Steve said yes. Build in this order, then report.
+Steve said yes on the decision desk (Dec 20 round). Build in this order, then report.
 
-Nothing. Waiting on Steve's answers below.
+1. [Game Replay as the handheld](orders/2026-12-20-handheld-replay.md): round 3's real lights, the readout ticking up run by run, SLOW · FAST, Handheld beeps, REPLAY on the case, H1 sideways with Back and Next lined up.
+2. [Discord](orders/2026-12-20-discord.md): Send Test, keep and retry failed posts, posts under the team's name, a live score in one message, Post Lineup.
+3. [Setup question and Book touches](orders/2026-12-20-setup-question-and-book-touches.md): "What are you setting up?" for new users, Player of the Game and Scorer's Notes in the Book, and the Dec 20 answers on record.
 
 ## Building now
 
@@ -16,20 +18,19 @@ Nothing.
 
 ## Held (needs Steve's yes before building)
 
-Steve answers these on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H) (Dec 20 round: all 17 open questions, including the name, the domain, and the Discord picks). The Head Architect reads the answers from there and turns each yes into an order. State of the app, Dec 20: https://claude.ai/artifact/JCbh8xcuQKeEGEMfmCKz56
+Steve answers on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H). The Head Architect reads the answers from there and turns each yes into an order. State of the app, Dec 20: https://claude.ai/artifact/JCbh8xcuQKeEGEMfmCKz56
 
-- **Handheld Replay, round 3 picks** ([mockup](https://claude.ai/artifact/KgDyc4bgek7LyzFgBDfuD9)): only the real lights; keep SLOW · FAST; tick beeps; REPLAY on the case; H1 sideways. Head Architect suggests yes to all five, plus one fix: the readout shows the play's starting score and ticks up as each run crosses home (round 3's home-run frames show the final score from the first frame).
-- **Discord** (Discord chat, Dec 20): a Test button, retry for failed posts, posts under the team's name; new posts (live score in one message, lineup, season stats, threads); poll votes stay out. On the desk.
-- **Compare Styles for Suggest Order:** simulated runs per game for each batting order style. Needs a mockup first (BACKLOG, Waiting on Steve).
+- **The new name** (Steve, Dec 20: "Something else, still TBD"). Then the domain (yes, right after the name), the rename and the address move as one order.
+- **Later, by Steve's Dec 20 answers:** Compare Styles for Suggest Order; nearest saved park first; team logos as pins (after the rename); Discord season stats post and threads.
 
 ## Waiting on Steve
 
 Things only Steve can do on his iPhone or in person. Building doesn't wait on these.
 
 - [ ] **GitHub sign-in:** two-factor sign-in (passkey or authenticator app), a strong unique password, recovery codes saved. A must before strangers install, since whoever controls the account controls every installed copy's next update.
-- [ ] **Private repo?** Steve wants the code out of public view. Free GitHub can't publish Pages from a private repo, so going private on the free plan takes the app offline. Choices: GitHub Pro ($4/month; private, same address, nothing moves), or a private code repo plus a public repo holding only the built app at the same address (free, more setup). Either way the built app's code stays readable by anyone who opens the site; going private hides the docs and history. If private, the specialist chats need GitHub access to read this board.
+- [ ] **Protect `main` and turn on GitHub's security alerts** (Steve's yes, Dec 20; settings only, the bot can't change them). Repo **Settings**, **Rules**, **Rulesets**, **New branch ruleset**: target `main`, turn on **Restrict deletions** and **Block force pushes**, and nothing that requires pull requests (the bot pushes straight to `main`). Then **Settings**, **Code security**: turn on Dependabot alerts and secret scanning with push protection.
 - [ ] **Delete `scout-mockup`:** fully merged; the bot's access can't delete branches. The repo's **Branches** page, then the trash can beside it.
-- [ ] **Web address:** stays on github.io for now (Dec 11). Decide on a paid domain before inviting strangers, not after.
+- [ ] **Web address:** buy the domain right after the name (Steve's yes, Dec 20), with two-factor sign-in, auto-renew, and the registrar lock.
 - [ ] **Install guide** on his iPhone 16: does each drawn step match what Safari shows?
 - [ ] **Taps land right** on the Game keys (Show Where Taps Land helps).
 - [ ] **Offline:** close the app, turn on Airplane Mode, open it.
