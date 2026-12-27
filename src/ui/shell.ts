@@ -2,6 +2,7 @@
  * The app shell: banners, five tabs (Game, Book, Stats, Scout, Team) in a
  * floating glass tab bar, and the live region. See docs/SPEC.md §17.
  */
+import { liveScoreWatcher, sendWaitingWhenOnline } from './share/live.ts';
 import { keepAwake } from './awake.ts';
 import { lightsWatcher } from './lights.ts';
 import { soundWatcher } from './sound/player.ts';
@@ -126,6 +127,9 @@ export function mountApp(root: HTMLElement, app: App): void {
   const lights = lightsWatcher(app);
   app.on(lights);
   lights();
+  const live = liveScoreWatcher(app);
+  app.on(live);
+  sendWaitingWhenOnline();
   let start: TabId = 'game';
   try {
     const saved = sessionStorage.getItem('scorekept:tab') as TabId | null;

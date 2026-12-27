@@ -4,11 +4,11 @@
  * separate buttons because iOS drops the text when both go together.
  */
 import type { App } from '../../app/app.ts';
-import { discordLinks, isWebhook, markPollPosted, pollPosted, postPicture, postPoll, postText, saveDiscordLinks } from '../../share/discord.ts';
+import { discardWaiting, discordLinks, isWebhook, markPollPosted, onWaitingChange, pollPosted, postPicture, postPoll, postTest, postText, saveDiscordLinks, sendWaiting, waitingPosts } from '../../share/discord.ts';
 import { recapOf, recapText, weatherWords } from '../../share/recap.ts';
 import type { SavedGame, ScheduledGame } from '../../store/model.ts';
 import { shareFile } from '../../store/share.ts';
-import { segmented, textField } from '../controls.ts';
+import { segmented, switchRow, textField } from '../controls.ts';
 import { h, setText } from '../dom.ts';
 import { openSheet } from '../sheet.ts';
 import { deviceName } from '../platform.ts';
@@ -73,12 +73,11 @@ export function openShare(app: App, game: SavedGame): void {
   copyText.addEventListener('click', async () => setText(status, (await copy(text)) ? 'Copied. Paste it anywhere.' : 'Couldn’t copy. Tap Share Text instead.'));
   const discord = h('button', { type: 'button', class: 'sk-key', hidden: !discordLinks().game }, 'Post to Discord');
   discord.addEventListener('click', async () => {
-    const url = discordLinks().game;
-    if (!url) return;
+    if (!discordLinks().game) return;
     if (!picture) await draw();
     const blob = picture ? await toBlob(picture) : null;
     setText(status, 'Posting…');
-    const res = blob ? await postPicture(url, text, blob, file()) : await postText(url, text);
+    const res = blob ? await postPicture(text, blob, file(), team.name) : await postText('game', text, team.name);
     setText(status, res.ok ? 'Posted to your game channel.' : res.why);
   });
 
@@ -122,56 +121,102 @@ export function discordTile(): HTMLElement {
   return h('span', { class: 'sr-discord' }, s);
 }
 
-/** Settings, Discord: the two links, Save & Test. */
 /** Settings shows this beside Discord (Nov 24): a saved channel link counts. */
-export function discordStatus(): 'Connected' | 'Not Set' {
+export function discordStatus(): string {
   const l = discordLinks();
+  const waiting = waitingPosts().length;
+  if (waiting) return `${waiting} Waiting`;
   return [l.polls, l.game].some((u) => u && isWebhook(u)) ? 'Connected' : 'Not Set';
 }
 
-export function openDiscord(onClose?: () => void): void {
+/** "1 post waiting to send", or nothing. */
+export function waitingLine(n: number): string {
+  return n ? `${n} ${n === 1 ? 'post' : 'posts'} waiting to send` : '';
+}
+
+/**
+ * Settings, Discord (Dec 20): each link with its own Send Test, the Live Score switch, and any
+ * posts waiting for a signal, with Send Now and Discard.
+ */
+export function openDiscord(team: string | undefined, onClose?: () => void): void {
   const links = discordLinks();
   let polls = links.polls ?? '';
   let game = links.game ?? '';
-  const status = h('p', { class: 'sh-status', role: 'status' });
-  const test = h('button', { type: 'button', class: 'sk-key sk-primary' }, 'Save & Test');
-  test.addEventListener('click', async () => {
-    const bad = [polls, game].filter((u) => u.trim() && !isWebhook(u));
-    if (bad.length) {
-      setText(status, 'That doesn’t look like a Discord webhook link. In Discord: the channel’s settings, Integrations, Webhooks, New Webhook, Copy Webhook URL.');
-      return;
-    }
-    saveDiscordLinks({ polls, game });
-    const results: string[] = [];
-    for (const [label, url] of [
-      ['Polls', polls],
-      ['Game updates', game],
-    ] as const) {
-      if (!url.trim()) continue;
-      const res = await postText(url.trim(), '⚾ ScoreKept is connected');
-      results.push(res.ok ? `${label}: connected ✓` : `${label}: ${res.why}`);
-    }
-    setText(status, results.length ? results.join(' ') : 'Saved. Add a link to post.');
+  let live = links.live ?? false;
+  const save = () => saveDiscordLinks({ polls, game, live });
+
+  const testFor = (label: string, get: () => string) => {
+    const note = h('p', { class: 'sh-status dc-test-status', role: 'status' });
+    const b = h('button', { type: 'button', class: 'sk-key dc-test', 'aria-label': `Send Test to ${label}` }, 'Send Test');
+    b.addEventListener('click', async () => {
+      const url = get().trim();
+      if (!url) return setText(note, 'Add a link first.');
+      if (!isWebhook(url)) return setText(note, 'That doesn’t look like a Discord webhook link. In Discord: the channel’s settings, Integrations, Webhooks, New Webhook, Copy Webhook URL.');
+      save();
+      setText(note, 'Sending…');
+      const res = await postTest(url, team);
+      setText(note, res.ok ? 'Posted. Look for it in the channel.' : res.kind === 'offline' ? 'No signal. Try again when you’re connected.' : res.why);
+    });
+    return h('div', { class: 'dc-test-row' }, b, note);
+  };
+
+  const waitNote = h('p', { class: 'sk-row-note dc-waiting-line', role: 'status' });
+  const sendNow = h('button', { type: 'button', class: 'sk-key' }, 'Send Now');
+  const discard = h('button', { type: 'button', class: 'sk-key dc-discard' }, 'Discard');
+  const waitBox = h('div', { class: 'dc-waiting' }, waitNote, h('div', { class: 'dc-waiting-keys' }, sendNow, discard));
+  const showWaiting = () => {
+    const n = waitingPosts().length;
+    waitBox.hidden = n === 0;
+    setText(waitNote, waitingLine(n));
+  };
+  sendNow.addEventListener('click', async () => {
+    const { left } = await sendWaiting();
+    showWaiting();
+    if (left) setText(waitNote, `${waitingLine(left)}. Still no signal; it’ll go when you’re back online.`);
   });
+  discard.addEventListener('click', () => {
+    discardWaiting();
+    showWaiting();
+  });
+  const stop = onWaitingChange(showWaiting);
+  showWaiting();
+
   openSheet({
     title: 'Discord',
     full: true,
     body: [
-      h('div', { class: 'sr-discord-head' }, discordTile(), h('p', { class: 'sk-row-note' }, 'Post the weekly Who’s In? poll and game recaps to your team’s channels. In Discord, open each channel’s settings, then Integrations, Webhooks, New Webhook, and Copy Webhook URL.')),
+      h('div', { class: 'sr-discord-head' }, discordTile(), h('p', { class: 'sk-row-note' }, 'Post the weekly Who’s In? poll, game recaps, the lineup, and a live score to your team’s channels. In Discord, open each channel’s settings, then Integrations, Webhooks, New Webhook, and Copy Webhook URL.')),
       textField('Polls Channel', polls, (v) => (polls = v), { inputmode: 'url', autocapitalize: 'off', placeholder: 'https://discord.com/api/webhooks/…' }),
+      testFor('Polls Channel', () => polls),
       textField('Game Updates Channel', game, (v) => (game = v), { inputmode: 'url', autocapitalize: 'off', placeholder: 'https://discord.com/api/webhooks/…' }),
-      test,
-      status,
-      h('p', { class: 'sk-row-note' }, `These links stay on this ${deviceName()}. They’re never in a backup, so add them again on a new device.`),
+      testFor('Game Updates Channel', () => game),
+      h(
+        'div',
+        { class: 'sk-group-rows' },
+        switchRow(
+          'Live Score',
+          live,
+          (v) => {
+            live = v;
+            save();
+          },
+          'One scoreboard message in Game Updates from the first pitch, updated every half-inning and at the final.',
+        ),
+      ),
+      waitBox,
+      h('p', { class: 'sk-row-note' }, `Posts go out under your team’s name. A post that can’t reach Discord waits on this ${deviceName()} and goes when you’re back online. These links stay on this ${deviceName()}. They’re never in a backup, so add them again on a new device.`),
     ],
-    done: { label: 'Done', onClick: () => saveDiscordLinks({ polls, game }) },
+    done: { label: 'Done', onClick: save },
     cancel: false,
-    onClose,
+    onClose: () => {
+      stop();
+      onClose?.();
+    },
   });
 }
 
 /** Who's In? Poll for a scheduled game: a real Discord poll, or text to copy. */
-export async function whoIsIn(entry: ScheduledGame, done: (msg: string) => void): Promise<void> {
+export async function whoIsIn(entry: ScheduledGame, team: string | undefined, done: (msg: string) => void): Promise<void> {
   const question = `Who’s in? ${whenText(entry.date, entry.time)} vs ${entry.opponent}`;
   const url = discordLinks().polls;
   if (!url) {
@@ -180,7 +225,7 @@ export async function whoIsIn(entry: ScheduledGame, done: (msg: string) => void)
   }
   const [y, m, d] = entry.date.split('-').map(Number) as [number, number, number];
   const [hh, mm] = (entry.time || '18:00').split(':').map(Number) as [number, number];
-  const res = await postPoll(url, question, new Date(y, m - 1, d, hh, mm).getTime());
+  const res = await postPoll(question, new Date(y, m - 1, d, hh, mm).getTime(), team);
   if (res.ok) markPollPosted(entry.id);
   done(res.ok ? '✓ Poll Posted' : res.why);
 }

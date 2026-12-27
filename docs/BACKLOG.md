@@ -112,7 +112,7 @@ These are now grouped into Phases 11–15 in BUILD_PLAN.md: the look (1, 2, 6, 1
 
 ## Later (Steve marked these)
 
-- **Discord, everything else:** live play-by-play to the game channel (each play one short line, off by default, catches up when the signal returns), plus any other Discord options.
+- **Discord, everything else:** a play-by-play post per play stays out (Dec 20: Live Score edits one message per half-inning instead). Later, by Steve's Dec 20 answers: a season stats post and threads. Decided: poll votes are never read back into the app, since that needs a server.
 - **Pitcher and fielding scouting** in Scorekeeper Mode (more useful for baseball).
 
 ## League calendar feed import (Steve, Nov 25: BACKLOG)

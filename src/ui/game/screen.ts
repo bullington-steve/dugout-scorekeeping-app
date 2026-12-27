@@ -18,10 +18,13 @@ import { openGameSettings, openSettings } from '../settings.ts';
 import { openNewGame } from '../newgame.ts';
 import { loadSample } from '../sample.ts';
 import { teamColor } from '../palette.ts';
-import { choose, openSheet } from '../sheet.ts';
+import { choose, confirm, openSheet } from '../sheet.ts';
+import { discordLinks, postText } from '../../share/discord.ts';
+import { lineupText } from '../../share/gamepost.ts';
+import { defenseFor } from '../../stats/games.ts';
 import { textField } from '../controls.ts';
 import { openPlayerEditor } from '../team/player.ts';
-import { whenText } from '../when.ts';
+import { dayText, whenText } from '../when.ts';
 import { Board } from './board.ts';
 import { baseMenu, recordResult } from './flows.ts';
 import { Pad } from './pad.ts';
@@ -180,7 +183,7 @@ export class GameScreen {
         const poll = h('button', { type: 'button', class: 'sk-key' }, posted ? '✓ Poll Posted' : 'Who’s In? Poll');
         const pollNote = h('p', { class: 'sk-row-note', role: 'status' });
         poll.addEventListener('click', () =>
-          void whoIsIn(next, (msg) => {
+          void whoIsIn(next, app.team?.name, (msg) => {
             if (msg === '✓ Poll Posted') poll.textContent = msg;
             else pollNote.textContent = msg;
           }),
@@ -408,11 +411,32 @@ export class GameScreen {
       this.openLineups();
     });
     const benchNames = bench().map((p) => p.name);
+    // Post Lineup (Dec 20): the batting order and positions to Game Updates, after one confirmation per game.
+    const postStatus = h('p', { class: 'sh-status', role: 'status' });
+    const post = h('button', { type: 'button', class: 'sk-key ln-post', hidden: !discordLinks().game }, 'Post Lineup');
+    post.addEventListener('click', async () => {
+      if (!lineupConfirmed(game.id)) {
+        const ok = await confirm('Post Lineup?', `This posts the batting order, with full names and positions, to your Game Updates channel in Discord.`, 'Post Lineup', false);
+        if (!ok) return;
+        markLineupConfirmed(game.id);
+      }
+      const defense = defenseFor(game, s.inning);
+      const text = lineupText(
+        team.name,
+        game.opponent,
+        dayText(game.date),
+        s.lineups.us.map((slot) => ({ name: app.playerName(slot.player), jersey: app.jersey(slot.player), pos: defense[slot.player] ?? slot.pos })),
+      );
+      setText(postStatus, 'Posting…');
+      const res = await postText('game', text, team.name, 'lineup');
+      setText(postStatus, res.ok ? 'Lineup posted to your game channel.' : res.why);
+    });
     const parts: Node[] = [
       h('h3', { class: 'sk-label' }, team.name),
       ours,
       h('p', { class: 'sk-row-note' }, benchNames.length ? `Bench: ${benchNames.join(', ')}.` : 'Nobody on the bench.'),
-      late,
+      h('div', { class: 'ln-keys' }, late, post),
+      postStatus,
       h('p', { class: 'sk-row-note' }, 'Late arrivals bat at the bottom of the order. A sub bats in the replaced player’s spot.'),
     ];
     if (s.mode === 'scorekeeper') {
@@ -511,3 +535,21 @@ function fitKeyWords(root: HTMLElement): void {
   }
 }
 
+
+/** Games whose lineup post was confirmed on this device (Post Lineup asks once per game). */
+const LINEUP_OK = 'scorekept:lineup-posts';
+function lineupConfirmed(id: string): boolean {
+  try {
+    return (JSON.parse(localStorage.getItem(LINEUP_OK) ?? '[]') as string[]).includes(id);
+  } catch {
+    return false;
+  }
+}
+function markLineupConfirmed(id: string): void {
+  try {
+    const list = JSON.parse(localStorage.getItem(LINEUP_OK) ?? '[]') as string[];
+    localStorage.setItem(LINEUP_OK, JSON.stringify([...new Set([...list, id])].slice(-50)));
+  } catch {
+    // Only a convenience: it asks again next time.
+  }
+}

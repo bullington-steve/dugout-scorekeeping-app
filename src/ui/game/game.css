@@ -2279,3 +2279,18 @@ html.gm-tight .gm-last {
   margin: 0;
   overflow-y: auto;
 }
+
+/* Lineups: Add a Late Arrival and Post Lineup side by side (Dec 20). */
+.ln-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ln-keys .sk-key {
+  flex: 1 1 10em;
+}
+
+.ln-keys .sk-key[hidden] {
+  display: none;
+}

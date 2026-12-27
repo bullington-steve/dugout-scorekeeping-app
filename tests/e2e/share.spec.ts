@@ -46,7 +46,7 @@ test('Share Recap from the Book: Recap and Scorecard pictures, and the text', as
   await expect(share.getByRole('button', { name: 'Post to Discord' })).toBeHidden();
 });
 
-test('Discord: a wrong link is caught; Save & Test posts; Post to Discord sends the picture and text', async ({ page }) => {
+test('Discord: a wrong link is caught; Send Test posts; Post to Discord sends the picture and text', async ({ page }) => {
   const seen = await fakeDiscord(page);
   await sample(page);
   await page.getByRole('tab', { name: 'Team' }).click();
@@ -56,13 +56,13 @@ test('Discord: a wrong link is caught; Save & Test posts; Post to Discord sends 
   await page.getByRole('button', { name: /^Discord/ }).click();
   const d = page.getByRole('dialog', { name: 'Discord' });
   await expect(d.getByRole('heading', { name: 'Discord' })).toBeFocused();
-  await d.getByLabel('Game Updates Channel').fill('https://example.com/not-a-hook');
-  await d.getByRole('button', { name: 'Save & Test' }).click();
-  await expect(d.getByRole('status')).toContainText('doesn’t look like a Discord webhook link');
-  await d.getByLabel('Game Updates Channel').fill(HOOK);
-  await d.getByRole('button', { name: 'Save & Test' }).click();
-  await expect(d.getByRole('status')).toContainText('Game updates: connected ✓');
-  expect(seen.bodies[0]).toContain('ScoreKept is connected');
+  await d.getByRole('textbox', { name: 'Game Updates Channel' }).fill('https://example.com/not-a-hook');
+  await d.getByRole('button', { name: 'Send Test to Game Updates Channel' }).click();
+  await expect(d.locator('.dc-test-status').nth(1)).toContainText('doesn’t look like a Discord webhook link');
+  await d.getByRole('textbox', { name: 'Game Updates Channel' }).fill(HOOK);
+  await d.getByRole('button', { name: 'Send Test to Game Updates Channel' }).click();
+  await expect(d.locator('.dc-test-status').nth(1)).toHaveText('Posted. Look for it in the channel.');
+  expect(seen.bodies[0]).toContain('Test from Diamond Dogs. ScoreKept can post here.');
   await d.getByRole('button', { name: 'Done' }).click();
   // The links aren't in the season's saved data (so never in a backup).
   expect(await page.evaluate(() => localStorage.getItem('scorekept:data')?.includes('webhooks'))).toBe(false);

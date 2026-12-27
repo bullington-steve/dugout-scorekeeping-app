@@ -1034,3 +1034,41 @@ html.layout-phone-wide .om-now > .om-screen {
 html.layout-phone-wide .om-now-words {
   padding-right: 56px;
 }
+
+/* Settings, Discord (Dec 20): Send Test under each link, and any posts waiting for a signal. */
+.dc-test-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: -8px;
+}
+
+.dc-test-row .sh-status {
+  flex: 1 1 12em;
+  margin: 0;
+}
+
+.dc-waiting {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--paper-rule);
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.dc-waiting[hidden] {
+  display: none;
+}
+
+.dc-waiting-line {
+  margin: 0;
+  font-family: var(--font-board);
+  font-weight: 700;
+}
+
+.dc-waiting-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

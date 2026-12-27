@@ -86,7 +86,7 @@ export function openSettings(app: App): void {
         linkRow('Parks & Fields', () => openParks(app), String(d.parks.length)),
         (() => {
           // Its status as the row's value, like every other row (Nov 24).
-          const row: HTMLButtonElement = linkRow('Discord', () => openDiscord(() => setText(row.querySelector('.sk-row-detail')!, discordStatus())), discordStatus());
+          const row: HTMLButtonElement = linkRow('Discord', () => openDiscord(app.team?.name, () => setText(row.querySelector('.sk-row-detail')!, discordStatus())), discordStatus());
           return row;
         })(),
         scorer,

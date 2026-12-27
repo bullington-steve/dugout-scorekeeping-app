@@ -191,7 +191,9 @@ export const HELP: HelpSection[] = [
     title: 'Sharing and Discord',
     paragraphs: [
       'Tap Share on the Book (or Share Recap after Save to Season) for the Recap picture, with the final, the line score, and the Stars of the Game, or the Scorecard, with your Book page. Share Picture and Share Text are separate buttons because the share sheet drops the text when both go together. Copy Text works anywhere.',
-      'In Settings, Discord (the row says Connected once a link is saved), paste a webhook link for your polls channel and one for game updates (in Discord: the channel’s settings, Integrations, Webhooks, New Webhook, Copy Webhook URL), then Save & Test. The links stay on this device and are never in a backup.',
+      'In Settings, Discord (the row says Connected once a link is saved), paste a webhook link for your polls channel and one for game updates (in Discord: the channel’s settings, Integrations, Webhooks, New Webhook, Copy Webhook URL), then tap Send Test under each one. It posts one short line and tells you how it went: posted, a link Discord doesn’t recognize, Discord saying no, or no signal. The links stay on this device and are never in a backup.',
+      'Every post goes out under your team’s name. A post that can’t reach Discord for lack of signal waits on this device and goes when you’re back online or open ScoreKept again; Settings, Discord shows how many are waiting, with Send Now and Discard. A link Discord doesn’t recognize isn’t retried.',
+      'Turn on Live Score in Settings, Discord for one scoreboard message in your game channel: the first pitch posts it, and every half-inning updates that same message, with Final and the time at the end. No post for every play. Post Lineup in the Lineups sheet sends the batting order and positions to the game channel; it asks once per game, since it names your players.',
       'Who’s In? Poll on the Up Next card posts a real Discord poll that closes at game time. Votes stay in Discord. Without a Discord link, it copies the poll text instead.',
     ],
   },

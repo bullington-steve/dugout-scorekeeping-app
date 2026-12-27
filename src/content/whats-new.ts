@@ -13,6 +13,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     version: '2026.12.27-1',
     headline: 'A Pocket Ballgame',
     lines: [
+      'For teams on Discord: one scoreboard message in your game channel that updates every half-inning, if the scorer turns on Live Score. Post Lineup sends the batting order. Posts go out under your team’s name, Send Test checks each link, and a post with no signal waits and goes when you’re back online.',
       'Watch Replay in the Book now plays the game back on a little handheld of our own: red lights for the runners, the pitch, and the ball, and a readout that ticks up one run at a time as each runner crosses the plate. Slide it from SLOW to FAST, and with the Handheld sound pack on, it beeps along.',
     ],
   },
