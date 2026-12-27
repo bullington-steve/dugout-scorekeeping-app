@@ -852,65 +852,307 @@
   gap: 8px 12px;
 }
 
-.rp-sheet .sh-body {
-  display: grid;
-  gap: 10px;
+/* The handheld (Dec 20): our own pocket ballgame. Every color comes from PICTURE's hh set, passed in
+   as --hh-* values on the case, and is the same in both appearances, like the real thing. */
+.rp-sheet.sh-full {
+  max-width: none;
+}
+
+.rp-sheet .sh-head {
+  justify-content: space-between;
+  border-bottom: 0;
+}
+
+/* The sheet's title stays for VoiceOver ("Game Replay"); REPLAY is printed on the case. */
+.rp-sheet .sh-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .rp-title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  color: var(--muted);
-  font-size: calc(15 * var(--u));
-}
-
-/* A strip of the field board: short names and runs, the inning, the outs. */
-.rp-bug {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 0;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background-color: var(--fb-green);
-  color: var(--fb-label);
-  font-family: var(--font-board);
-  font-size: calc(19 * var(--u));
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.rp-runs {
-  color: var(--fb-bulb-on);
-  font-variant-numeric: tabular-nums;
-}
-
-.rp-inning {
-  margin-left: auto;
-}
-
-.rp-stage {
-  border-radius: 14px;
   overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-board);
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.rp-field {
+.rp-sheet .sh-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  padding-top: 4px;
+}
+
+.hh {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'brand brand brand'
+    'readout readout readout'
+    'window window window'
+    'grille speed speed'
+    'back play next';
+  gap: 8px 8px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 14px 14px;
+  border-radius: 30px;
+  background-color: var(--hh-tan);
+  background-image: linear-gradient(var(--hh-tan-hi), var(--hh-tan) 22%);
+  box-shadow:
+    inset 0 2px 0 var(--hh-tan-shine),
+    inset 0 -3px 0 var(--hh-tan-shade),
+    0 3px 0 var(--hh-tan-edge),
+    0 8px 14px var(--hh-shadow);
+}
+
+.hh-print {
+  display: inline-block;
+  color: var(--hh-print);
+  font-family: var(--font-board);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+}
+
+.hh-lab {
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+}
+
+.hh-brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.hh-model {
+  font-size: calc(26 * var(--u));
+  letter-spacing: 0.14em;
+}
+
+.hh-readout {
+  grid-area: readout;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hh-rbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hh-win {
+  height: 40px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background-color: var(--hh-smoke);
+  background-image: linear-gradient(160deg, var(--hh-smoke-hi), var(--hh-smoke) 60%);
+  box-shadow: inset 0 2px 3px var(--hh-shadow), 0 1px 0 var(--hh-tan-shine);
+}
+
+.hh-seg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.hh-window {
+  grid-area: window;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hh-field {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-height: 100%;
 }
 
-.rp-runner {
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease 0.35s;
+.hh-led.hh-blink {
+  animation: hh-blink 0.2s steps(2, jump-none) infinite alternate;
 }
 
-.rp-runner.rp-gone {
-  opacity: 0;
+@keyframes hh-blink {
+  to {
+    opacity: 0.25;
+  }
 }
 
-.rp-ball {
-  transition: stroke-dashoffset 0.7s ease-out;
+.hh-grille {
+  grid-area: grille;
+  align-self: center;
+  display: grid;
+  gap: 5px;
+  width: 84px;
+}
+
+.hh-grille i {
+  display: block;
+  height: 5px;
+  border-radius: var(--sk-radius-pill);
+  background-color: var(--hh-slot);
+  box-shadow: 0 1px 0 var(--hh-tan-shine);
+}
+
+.hh-speed {
+  grid-area: speed;
+  justify-self: end;
+}
+
+/* SLOW · FAST: a real two-position slide, 44 points tall, read by VoiceOver as a switch. */
+.hh-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hh-track {
+  position: relative;
+  width: 58px;
+  height: 22px;
+  border-radius: var(--sk-radius-pill);
+  background-color: var(--hh-track);
+  box-shadow: inset 0 2px 3px var(--hh-shadow), 0 1px 0 var(--hh-tan-shine);
+}
+
+.hh-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 28px;
+  height: 18px;
+  border-radius: 6px;
+  background-color: var(--hh-knob);
+  box-shadow: inset 0 1px 0 var(--hh-tan-shine);
+  transition: transform 0.15s ease;
+}
+
+.hh-switch[aria-checked='true'] .hh-knob {
+  transform: translateX(26px);
+}
+
+.hh-switch:focus-visible,
+.hh-key:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hh-keycol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hh-back {
+  grid-area: back;
+  justify-self: start;
+}
+
+.hh-play {
+  grid-area: play;
+}
+
+.hh-next {
+  grid-area: next;
+  justify-self: end;
+}
+
+.hh-well {
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--hh-well);
+}
+
+/* The keys: our own round-cornered plastic, blue for Back and Next, red for Play and Pause.
+   A key drops 2 points into its skirt when pressed. */
+.hh-key {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 52px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--hh-key-ink);
+  cursor: pointer;
+}
+
+.hh-blue {
+  background-color: var(--hh-blue);
+  background-image: linear-gradient(var(--hh-blue-hi) 0 6px, var(--hh-blue) 9px);
+  box-shadow: 0 5px 0 var(--hh-blue-skirt), 0 7px 6px var(--hh-shadow);
+}
+
+.hh-red {
+  width: 78px;
+  background-color: var(--hh-red);
+  background-image: linear-gradient(var(--hh-red-hi) 0 6px, var(--hh-red) 9px);
+  box-shadow: 0 5px 0 var(--hh-red-skirt), 0 7px 6px var(--hh-shadow);
+}
+
+.hh-key:active {
+  transform: translateY(2px);
+}
+
+.hh-blue:active {
+  box-shadow: 0 3px 0 var(--hh-blue-skirt), 0 4px 4px var(--hh-shadow);
+}
+
+.hh-red:active {
+  box-shadow: 0 3px 0 var(--hh-red-skirt), 0 4px 4px var(--hh-shadow);
+}
+
+/* Dimmed: the same key in the same spot, faded. */
+.hh-key[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+.hh-key[aria-disabled='true']:active {
+  transform: none;
+}
+
+.rp-under {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.rp-read {
+  display: grid;
+  gap: 2px;
 }
 
 .rp-where {
@@ -924,23 +1166,158 @@
 }
 
 .rp-words {
-  min-height: 2.8em;
+  min-height: 2.7em;
   margin: 0;
+  font-family: var(--font-board);
   font-size: calc(19 * var(--u));
   font-weight: 600;
   line-height: 1.35;
 }
 
-.rp-keys {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Sideways (iPhone and iPad): the case held like a handheld, the field between two grips. Back and
+   Next are a mirrored pair at the same height; Play · Pause sits under Next, across from the
+   speaker grille (Dec 20: "the reverse & forward line up"). */
+.layout-phone-wide .rp-sheet .sh-head,
+.layout-wide .rp-sheet .sh-head {
+  position: absolute;
+  top: calc(var(--safe-top) + 4px);
+  right: calc(var(--safe-right) + 8px);
+  z-index: 5;
+  padding: 0;
+  background: none;
+}
+
+.layout-phone-wide .rp-title,
+.layout-wide .rp-title {
+  display: none;
+}
+
+.layout-phone-wide .rp-sheet .sh-body,
+.layout-wide .rp-sheet .sh-body {
   gap: 8px;
+  padding: 8px calc(var(--safe-right) + 60px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 16px);
+}
+
+.layout-phone-wide .hh,
+.layout-wide .hh {
+  max-width: 1000px;
+  /* Equal grips, so Back and Next mirror each other across the field. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'brand readout speed'
+    'back window next'
+    'grille window play';
+  gap: 6px 16px;
+  padding: 10px 16px 12px;
+  border-radius: 40px;
+}
+
+.layout-phone-wide .hh-readout,
+.layout-wide .hh-readout {
+  justify-content: center;
+  gap: 10px;
+}
+
+.layout-phone-wide .hh-win,
+.layout-wide .hh-win {
+  height: 32px;
+}
+
+.layout-phone-wide .hh-model,
+.layout-wide .hh-model {
+  font-size: calc(24 * var(--u));
+}
+
+.layout-phone-wide .hh-back,
+.layout-phone-wide .hh-next,
+.layout-wide .hh-back,
+.layout-wide .hh-next {
+  justify-self: center;
+  align-self: end;
+}
+
+.layout-phone-wide .hh-play,
+.layout-wide .hh-play,
+.layout-phone-wide .hh-grille,
+.layout-wide .hh-grille {
+  justify-self: center;
+  align-self: start;
+}
+
+.layout-phone-wide .hh-grille,
+.layout-wide .hh-grille {
+  margin-top: 22px;
+}
+
+.layout-phone-wide .hh-window,
+.layout-wide .hh-window {
+  aspect-ratio: 480 / 394;
+  height: 100%;
+  justify-self: center;
+  /* The grips keep room for their keys and the switch; the field takes the rest. */
+  max-width: calc(100cqw - 2 * 170px);
+}
+
+/* iPad sideways: the case at a handheld's proportions, centered, not stretched to the screen. */
+.layout-wide .hh {
+  flex: 0 1 auto;
+  height: min(100%, 600px);
+}
+
+.layout-wide .rp-sheet .sh-body {
+  justify-content: center;
+}
+
+/* iPad upright: the case only as tall as its field, centered. */
+.layout-tablet .hh,
+.layout-tablet .rp-under {
+  max-width: 640px;
+}
+
+.layout-tablet .hh {
+  flex: 0 1 auto;
+}
+
+.layout-tablet .hh-window {
+  aspect-ratio: 480 / 394;
+}
+
+.layout-tablet .rp-sheet .sh-body {
+  justify-content: center;
+}
+
+.layout-phone-wide .rp-under,
+.layout-wide .rp-under {
+  max-width: 1000px;
+  grid-template-columns: 1fr minmax(150px, 220px);
+  align-items: center;
+  gap: 16px;
+}
+
+.layout-phone-wide .rp-words,
+.layout-wide .rp-words {
+  min-height: 0;
+  font-size: calc(17 * var(--u));
+  line-height: 1.25;
+}
+
+.layout-phone-wide .rp-where,
+.layout-wide .rp-where {
+  font-size: calc(13 * var(--u));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rp-runner,
-  .rp-ball {
+  .hh-led.hh-blink {
+    animation: none;
+  }
+
+  .hh-knob {
     transition: none;
+  }
+
+  .hh-key:active {
+    transform: none;
   }
 }
 
