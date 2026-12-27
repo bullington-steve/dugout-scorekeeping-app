@@ -11,6 +11,7 @@ Steve said yes on the decision desk (Dec 20 round). Build in this order, then re
 1. [Game Replay as the handheld](orders/2026-12-20-handheld-replay.md): round 3's real lights, the readout ticking up run by run, SLOW · FAST, Handheld beeps, REPLAY on the case, H1 sideways with Back and Next lined up.
 2. [Discord](orders/2026-12-20-discord.md): Send Test, keep and retry failed posts, posts under the team's name, a live score in one message, Post Lineup.
 3. [Setup question and Book touches](orders/2026-12-20-setup-question-and-book-touches.md): "What are you setting up?" for new users, Player of the Game and Scorer's Notes in the Book, and the Dec 20 answers on record.
+4. [Trophy Case mockup](orders/2026-12-27-trophy-case-mockup.md) (mockup only, nothing live): season trophies for players and the team in four weighted tiers, all-time club banners, League Champions marked by the scorer. Steve's yes, Dec 27.
 
 ## Building now
 
