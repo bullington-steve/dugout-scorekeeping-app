@@ -2,7 +2,7 @@
 
 The living page for ScoreKept work. The Head Architect keeps it current; the bot's reports feed it. How it works: [README.md](README.md).
 
-**Last refreshed:** Dec 20, 2026 (evening), by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
+**Last refreshed:** Dec 27, 2026, by the Head Architect. **Live version:** 2026.12.17-1 (`ecf1c49`). **Season:** off-season, so fixes go live as soon as tests pass (CLAUDE.md, Dec 5).
 
 ## Ready for the bot
 
@@ -20,7 +20,7 @@ Nothing.
 
 Steve answers on the [decision desk](https://claude.ai/artifact/3j353WfszDUkrG3zTpFF2H). The Head Architect reads the answers from there and turns each yes into an order. State of the app, Dec 20: https://claude.ai/artifact/JCbh8xcuQKeEGEMfmCKz56
 
-- **The new name** (Steve, Dec 20: "Something else, still TBD"). Then the domain (yes, right after the name), the rename and the address move as one order.
+- **The new name and the address** (Steve, Dec 20: "Something else, still TBD"). Dec 27 review: https://claude.ai/artifact/AWGGvmXV8gVirnsqqS7s9Q. Seasons are tied to the address, not the name, so the open pick is B (a name-free home domain now, move once in January, rename later as a plain update) or C (wait for the name, then domain and rename together). Either way the move keeps the old GitHub address running with a Move to New Address screen, from a new repo, since a custom domain on this repo would forward the old address and strand installed seasons.
 - **Later, by Steve's Dec 20 answers:** Compare Styles for Suggest Order; nearest saved park first; team logos as pins (after the rename); Discord season stats post and threads.
 
 ## Waiting on Steve
