@@ -842,3 +842,44 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   });
 }
+
+// Larger Keys (Dec 20; "I Play" in setup): the key words about 15% bigger, and the Game screen still
+// fits an iPhone 16 with room to spare, nothing spilling out of a key, in both appearances.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`Larger Keys: bigger key words, still fits an iPhone 16 with ${FIT_HEADROOM} points to spare: ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize(IPHONE_16);
+    await gameInProgress(page, true, true);
+    const size = () => page.locator('.gm-key .gm-code').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const before = await size();
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('dialog', { name: 'Game Settings' }).getByRole('button', { name: 'All Settings' }).click();
+    const sw = page.getByRole('switch', { name: 'Larger Keys' });
+    await expect(sw).toHaveAttribute('aria-checked', 'false');
+    await sw.click();
+    for (const d of await page.getByRole('dialog').all()) if (await d.isVisible()) await d.getByRole('button', { name: 'Close' }).first().click().catch(() => {});
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('.gm-screen.gm-big')).toHaveCount(1);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    expect(await size()).toBeGreaterThan(before * 1.05);
+    const m = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollHeight - innerHeight,
+      stripBottom: document.querySelector('.gm-strip')!.getBoundingClientRect().bottom,
+      barTop: document.querySelector('.sk-tabbar')!.getBoundingClientRect().top,
+    }));
+    expect(m.scroll).toBeLessThanOrEqual(0);
+    expect(m.barTop - m.stripBottom).toBeGreaterThanOrEqual(FIT_HEADROOM);
+    const spill = await page.locator('.gm-key').evaluateAll((keys) => keys.filter((k) => k.getBoundingClientRect().width > 0 && k.scrollWidth > k.clientWidth + 1).map((k) => k.textContent));
+    expect(spill).toEqual([]);
+    expect(await tapTargetProblems(page)).toEqual([]);
+    expect(await contrastProblems(page)).toEqual([]);
+    // Narrower iPhones and 150% zoom: still nothing spills out of a key.
+    for (const width of [320, 260]) {
+      await page.setViewportSize({ width, height: 759 });
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const narrow = await page.locator('.gm-key').evaluateAll((keys) => keys.filter((k) => k.getBoundingClientRect().width > 0 && k.scrollWidth > k.clientWidth + 1).map((k) => k.textContent));
+      expect(narrow, `at ${width}`).toEqual([]);
+      expect(await sideScroll(page)).toBe(0);
+    }
+  });
+}

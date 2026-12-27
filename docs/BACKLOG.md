@@ -19,6 +19,9 @@ Then from the Master Spec, for slowpitch: the spatial Defense field view (a seco
 - **Moving later** means each user saves a backup, installs from the new address, and restores, since a Home Screen app's data belongs to its address. A later idea: a guided **Move to New Address** step that makes the backup and shows the new link.
 - **Built (2026.12.14-1):** the Content Security Policy and text-only backups (MASTER_SPEC, Hardening).
 - **Built (2026.12.16-1):** pinned build tools and the frame guard (MASTER_SPEC, Hardening, part two).
+- **The new name is still open (Steve, Dec 20):** ScoreKept, Inning Ink, Box Book, Backstop, Press Box, Grandstand, and Pennant are out (App Store neighbors). The domain gets bought right after the name is picked, and the rename and the address move ship as one order.
+- **Protect `main` and turn on secret scanning (Steve, Dec 20: yes):** Steve does both in GitHub's settings; the bot can't.
+- **The repo stays public for now (Steve, Dec 20):** GitHub Pro is the switch if that changes (CLAUDE.md, Decisions).
 
 ## Later: baseball and App Store only
 
@@ -38,7 +41,7 @@ Questions put to Steve that he parked. Don't build these until he picks one up; 
 - **Gameday data (Steve, Nov 12: "integrating time, weather, location, etc. into our gameday data"):**
   - **Time:** built 2026.11.12-17. The Book footer shows first pitch, final, and the game's length from what was already saved.
   - **Weather at first pitch:** built again 2026.12.15-1 in the Book's Scorekeeper section and on the Recap picture (MASTER_SPEC, Weather at First Pitch). Still an idea: Stats by conditions (the record in the cold).
-  - **Location (with permission, asked once, never tracked):** the nearest saved park first in Game Details, and the team's home city for the night-game lights so sunset is right outside Fort Collins. No third party. Steve's pick: Now, Later, or Drop.
+  - **Location (with permission, asked once, never tracked):** (nearest saved park first: Later, Steve, Dec 20) the nearest saved park first in Game Details, and the team's home city for the night-game lights so sunset is right outside Fort Collins. No third party. Steve's pick: Now, Later, or Drop.
 - **Library of Congress tunes:** candidates and skips are tracked in `docs/ORGAN_TUNES.md`; Steve downloads the PDFs.
 - **Sheet music hunt (Steve, Nov 12: "as many as possible recreated from sheet music"):** from memory today and wanted from a sheet: The Irish Washerwoman, William Tell Galop, Cavalry Charge, Hallelujah Chorus, Ode to Joy, Mexican Hat Dance, Happy Birthday to You, Reveille, Toccata in D Minor, Three Blind Mice, Shave and a Haircut, Charge! Partial from a sheet: The Base Ball Polka (intro and first strain so far; Steve's sheet is complete, so the second strain and the Trio on pages 4–5 can come next), Tally One for Me (the chorus; the verse is optional). Whole: Take Me Out to the Ball Game (the chorus; the verse is optional). Public-domain editions only (IMSLP, Mutopia, Levy Sheet Music Collection, Library of Congress); a modern arrangement's melody is fine, its accompaniment isn't. Received Nov 12 and built: Home Run Galop (Read, 1903; its Trio is still on the sheet), Over the Fence Is Out! (Skelly, 1895; the verse is on the sheet too), Funiculì, Funiculà (Denza, 1880; the refrain). Nov 13: The Star-Spangled Banner, the 1812 Overture Finale, Mars, and Rex Tremendae built; Stravinsky's Infernal Dance score received, to read next (full orchestra).
 - ~~Organ voices~~: Hammond only since 2026.11.12-15 (Steve).
@@ -60,7 +63,7 @@ These are now grouped into Phases 11–15 in BUILD_PLAN.md: the look (1, 2, 6, 1
 5. ~~Triple play~~: moved into the rebuild (Phase 1), Steve's decision.
 6. **Material photos for the ballpark keys (Steve offered, Nov 14):** a close-up of the league's game ball (seam, stitching, leather, and its color, white or optic yellow) for Ball, Strike, and Foul; the aluminum edge of a portable scoreboard or a dugout rail (brushed grain, top highlight, bottom lip) for Undo, Lineups, and Defense; infield clay and a chalk line up close for the out keys; a base's molded tread from the side for the reach keys' strip.
 6a. **Realistic real objects:** board frame, bulbs, and rubber bases drawn like high-definition real things from Steve's photo references (he'll send: rubber base side and top, clean and dirty; a lit scoreboard bulb close up; the aluminum edge of a portable board; a chain-stitched patch; an enamel pin tilted to the light). Pair with the glow performance fix (one soft glow per bulb, animate opacity only) and add a speed check to the batch report: does scoring a play still feel instant in WebKit?
-7. **Team logos:**
+7. **Team logos** (Steve, Dec 20: after the rename, designed with the new wordmark):
    - Upload your own (Edit Team), shrunk on the device like player photos, saved with the team and in backups.
    - A built-in set of **flat enamel pins** (two to four flat colors: the team's two colors, cream, and a gold metal outline; emblems break past the circle the way die-cut pins do; fine details drop out below 40 points; readable at 24 points in both appearances). Picked from a **Team Logo** dropdown grouped like the walk-up menu, with a small badge beside each name. A **monogram** (team initials) is the default stand-in.
    - The set from the mockups (32): Ballpark (crossed bats, diamond, home plate, star holding a softball, storm cloud with bolt, ace of diamonds, trophy, flaming ball), Animals (dog, bear, owl, hornet, fox, wolf, hawk in flight, bat), Colorado (Horsetooth Rock, elk, bison head-on, trout, pine tree, wagon wheel, cowboy hat, spur, sheriff's star), Sky (sun, moon and stars, ghost), Extras (anchor, grill, gem, initials). Removed for resembling real marks: head-on bull, horseshoe, bolt on a disc, plain outlined star, fierce hawk head. Steve liked the set but called it rudimentary; animals that look good head-on or in profile should be drawn that way.
@@ -69,7 +72,7 @@ These are now grouped into Phases 11–15 in BUILD_PLAN.md: the look (1, 2, 6, 1
    - **Mockups:** `reference/scorebug-and-board-mockups.pdf` pages 12 and 15–18 (the 32 pins by group, the renamed sample teams, the extra candidate teams, and every pin at 24 points in both appearances); page 13 shows Edit Team's Team Logo card (a dropdown grouped Ballpark / Animals / Colorado with a small pin beside each name, and **Use Your Own Picture**).
    - **Score bug:** pages 1–9 of the same PDF are options for a compact score bug, about 110 points tall ("half of today's board plus batter card"). Steve picked page 10, the full board, as the one they went with (built in 2026.11.11-2). His logo placement ("Team tab, score bug, team switcher; not the scoreboard") still needs pinning down when logos are built: ask which spot on the board, if any, he meant by "score bug."
    - **Book handwriting mockups:** `reference/book-handwriting-mockups.pdf` (the Book grid and Scorecard picture in each font, both appearances). Settled: the font already in the repo is the one to use everywhere (Steve, Nov 2026).
-8. **"What are you setting up?"** as the first setup question: your team, a pickup game, or a kids' team; then I play, I coach, or both. Answers set the mode and rules (I coach → Dugout Mode; I keep the book → Scorekeeper Mode; kids' team → kid-friendly rules).
+8. ~~"What are you setting up?"~~: built 2026.12.27-1 (MASTER_SPEC). Still open: a real kids' preset. Basic Slowpitch stands in; a kids' set would need a source from Steve (a league's rulebook) for 6 innings, a 4-ball, 3-strike count from 0–0, a per-inning run limit (often 5, open in the last inning), a mercy rule, coach pitch (no walks, a pitch limit per batter), and no home run limit.
 9. ~~Leftovers~~: built 2026.11.12-11. The setup color preview is now the board's score row with your stripe and team badge; the iPad's repeated on-deck list was never rebuilt (SPEC §5).
 10. **Better use of space** with more grouping (Steve marked this Now).
 
@@ -79,7 +82,7 @@ These are now grouped into Phases 11–15 in BUILD_PLAN.md: the look (1, 2, 6, 1
 
 
 
-- **Compare Styles for Suggest Order (Steve, Nov 24: "show me first"):** run the game simulator about 2,000 games per style with the players' own season rates and show estimated runs per game ("Spread: about 11.2 runs a game"), with a note on small samples ("early season, rough estimate"). Needs a mockup and Steve's yes before building.
+- **Compare Styles for Suggest Order (Steve, Nov 24: "show me first"; Dec 20: Later):** run the game simulator about 2,000 games per style with the players' own season rates and show estimated runs per game ("Spread: about 11.2 runs a game"), with a note on small samples ("early season, rough estimate"). Needs a mockup and Steve's yes before building.
 
 - **Backup proof (Steve, Nov 24):** the Oct 29 file is no longer needed (Steve won't keep that game; it stays in the tests with names replaced). Steve proves backup and restore on his iPhone with a full round trip: save a backup, remove the Home Screen app, add it again, restore. He reports the result.
 

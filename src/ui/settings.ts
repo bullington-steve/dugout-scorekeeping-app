@@ -112,6 +112,12 @@ export function openSettings(app: App): void {
           (v) => app.commit((d) => (d.prefs.batterName = v)),
         ),
         groupFooter('First Name Big sets the batter’s first name larger on the scoreboard.'),
+        switchRow(
+          'Larger Keys',
+          d.prefs.bigKeys === true,
+          (v) => app.commit((x) => (x.prefs.bigKeys = v)),
+          'The words on the scoring keys about 15% bigger, easier to read at a glance between pitches.',
+        ),
       ),
       h(
         'section',

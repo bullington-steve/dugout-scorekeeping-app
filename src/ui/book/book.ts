@@ -23,6 +23,7 @@ import { openPlayerCard } from '../stats/playercard.ts';
 import { dayText, shortDayText } from '../when.ts';
 import { BookBoard } from './board.ts';
 import { openEditPlay } from './editplay.ts';
+import { scorerTouches } from './touches.ts';
 import { drawGrid, resizeBoxes } from './grid.ts';
 
 export type BookInk = 'pencil' | 'black' | 'blue';
@@ -609,6 +610,8 @@ export class BookScreen {
       scorer ? h('p', { class: 'bk-signature' }, h('span', { class: 'bk-signature-label' }, 'Scored by '), h('span', { class: 'bk-hand' }, scorer)) : null,
       timeLine,
       weather,
+      // Player of the Game and Scorer's Notes (Dec 20), under the times and the weather.
+      ...scorerTouches(app, game),
       done.complete
         ? h('p', { class: 'bk-stamp', role: 'img', 'aria-label': 'Complete Book: every batter scored and every ball placed.' }, 'Complete Book')
         : h('p', { class: 'sk-row-note bk-incomplete' }, `Not a Complete Book yet: ${done.why}`),

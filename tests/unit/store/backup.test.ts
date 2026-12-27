@@ -170,11 +170,41 @@ describe('backups', () => {
     const r = readBackup(JSON.stringify(old));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.data.schemaVersion).toBe(6);
+    expect(r.data.schemaVersion).toBe(SCHEMA_VERSION);
     expect(r.data.prefs.weather).toBe('ask');
     // Weather an old game already had stays with it.
     expect(r.data.teams[0]!.games[0]!.weather).toEqual({ tempF: 71, sky: 'Clear', at: 0 });
     expect(replay(r.data.teams[0]!.games[0]!).score).toEqual(replay(d.teams[0]!.games[0]!).score);
+  });
+
+  it('a schema 6 backup from before Player of the Game and Scorer’s Notes restores with both empty and Larger Keys off (Dec 20)', () => {
+    const d = seasonData();
+    const { text } = makeBackup(d, [], new Date());
+    const old = JSON.parse(text);
+    old.schemaVersion = 6;
+    old.data.schemaVersion = 6;
+    const r = readBackup(JSON.stringify(old));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.schemaVersion).toBe(7);
+    const g = r.data.teams[0]!.games[0]!;
+    expect(g.playerOfGame).toBeUndefined();
+    expect(g.scorerNotes).toBeUndefined();
+    expect(r.data.prefs.bigKeys).toBeUndefined();
+    expect(replay(g).score).toEqual(replay(d.teams[0]!.games[0]!).score);
+  });
+
+  it('Player of the Game, Scorer’s Notes, and Larger Keys ride along in a backup', () => {
+    const d = seasonData();
+    d.teams[0]!.games[0]!.playerOfGame = 'p1';
+    d.teams[0]!.games[0]!.scorerNotes = 'Windy <b>and</b> cold';
+    d.prefs.bigKeys = true;
+    const r = readBackup(makeBackup(d, [], new Date()).text);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.teams[0]!.games[0]!.playerOfGame).toBe('p1');
+    expect(r.data.teams[0]!.games[0]!.scorerNotes).toBe('Windy <b>and</b> cold');
+    expect(r.data.prefs.bigKeys).toBe(true);
   });
 
   it('a backup with the weather turned off keeps it off', () => {

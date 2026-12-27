@@ -702,3 +702,71 @@
 .tr-title:focus {
   outline: none;
 }
+
+/* The two first questions (Dec 20): an Apple-style checklist, ruled 44-point rows on the card, the
+   answer in the athletic face, a short line under it, and a ✓ on the pick (never color alone). */
+.wl-choices {
+  display: grid;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--sk-radius-control);
+  background-color: var(--card);
+  overflow: hidden;
+}
+
+.wl-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-top: 1px solid var(--card-edge);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wl-choice:first-child {
+  border-top: 0;
+}
+
+.wl-choice:active {
+  background-color: var(--row-press);
+}
+
+.wl-choice-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wl-choice-name {
+  font-family: var(--font-board);
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.wl-choice-note {
+  color: var(--muted);
+  font-size: calc(14 * var(--u));
+}
+
+.wl-choice-check {
+  flex: none;
+  visibility: hidden;
+  color: var(--seg-on-bg);
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+}
+
+.wl-choice[aria-checked='true'] .wl-choice-check {
+  visibility: visible;
+}
+
+.wl-choice[aria-checked='true'] .wl-choice-name {
+  color: var(--seg-on-bg);
+}

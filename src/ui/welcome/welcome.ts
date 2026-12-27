@@ -176,9 +176,43 @@ interface Step {
   body: () => Node[];
   /** Runs when leaving the step forward; false keeps you on it. */
   leave?: () => boolean;
+  /** Left out of this setup (a pickup game skips the season's steps). */
+  skip?: () => boolean;
+}
+
+type Setting = 'team' | 'pickup' | 'kids';
+type Job = 'play' | 'coach' | 'book';
+
+/** The rule set A Kids' Team starts on (Dec 20): the closest the app has; no kids' preset yet. */
+export const KIDS_RULE_SET_ID = 'basic';
+
+/**
+ * One question, its answers as an Apple-style checklist (Dec 20): ruled 44-point rows in the
+ * athletic face, a ✓ on the pick, a short line under each in the iPhone's font.
+ */
+function choiceList<T extends string>(question: string, options: { value: T; label: string; note: string }[], value: T | null, onPick: (v: T) => void): HTMLElement {
+  const list = h('div', { class: 'wl-choices', role: 'radiogroup', 'aria-label': question });
+  for (const o of options) {
+    const b = h(
+      'button',
+      { type: 'button', role: 'radio', class: 'wl-choice', 'aria-checked': String(o.value === value) },
+      h('span', { class: 'wl-choice-text' }, h('span', { class: 'wl-choice-name' }, o.label), h('span', { class: 'wl-choice-note' }, o.note)),
+      h('span', { class: 'wl-choice-check', 'aria-hidden': 'true' }, '✓'),
+    );
+    b.addEventListener('click', () => {
+      for (const x of list.children) setAttr(x, 'aria-checked', String(x === b));
+      onPick(o.value);
+    });
+    list.append(b);
+  }
+  return list;
 }
 
 export function openSetup(app: App): void {
+  // The two questions are for someone new (Dec 20): anyone with a team already never sees them.
+  const fresh = app.isEmpty;
+  const answers: { setting: Setting | null; job: Job | null } = { setting: null, job: null };
+  const pickup = () => answers.setting === 'pickup';
   const team = app.ensureTeam();
   if (team.name === 'My Team' && !team.players.length) app.updateTeam((t) => ((t.name = ''), (t.abbr = '')));
   const preview = scorebugPreview(app);
@@ -187,9 +221,67 @@ export function openSetup(app: App): void {
   // Players typed in this setup (added to the roster when you move on).
   const draft: { name: string; number: string; pos: string }[] = [{ name: '', number: '', pos: '' }];
 
-  const steps: Step[] = [
+  const allSteps: Step[] = [
+    {
+      title: 'What Are You Setting Up?',
+      skip: () => !fresh,
+      body: () => [
+        choiceList<Setting>(
+          'What Are You Setting Up?',
+          [
+            { value: 'team', label: 'Your Team', note: 'A roster and a season of games.' },
+            { value: 'pickup', label: 'A Pickup Game', note: 'Add who’s playing and go straight to the game.' },
+            { value: 'kids', label: 'A Kids’ Team', note: 'A roster and a season, on kid-friendly rules.' },
+          ],
+          answers.setting,
+          (v) => {
+            answers.setting = v;
+            show(false);
+          },
+        ),
+      ],
+      leave: () => {
+        if (answers.setting === 'kids') {
+          const set = BUILT_IN_RULE_SETS.find((r) => r.id === KIDS_RULE_SET_ID);
+          if (set) app.setLeague(set.id, set.rules);
+        }
+        if (answers.setting === 'pickup')
+          app.updateTeam((t) => {
+            if (!t.name) t.name = 'Pickup';
+            if (!t.abbr) t.abbr = 'PICKUP';
+          });
+        return true;
+      },
+    },
+    {
+      title: 'What’s Your Job on Game Night?',
+      skip: () => !fresh,
+      body: () => [
+        choiceList<Job>(
+          'What’s Your Job on Game Night?',
+          [
+            { value: 'play', label: 'I Play', note: 'Dugout Mode with larger keys, quick to tap between at-bats.' },
+            { value: 'coach', label: 'I Coach', note: 'Dugout Mode: your at-bats play by play, theirs in a few taps.' },
+            { value: 'book', label: 'I Keep the Book', note: 'Scorekeeper Mode: every play for both teams.' },
+          ],
+          answers.job,
+          (v) => (answers.job = v),
+        ),
+        h('p', { class: 'sk-row-note' }, 'Change it anytime in Settings.'),
+      ],
+      leave: () => {
+        const job = answers.job;
+        if (job)
+          app.commit((d) => {
+            d.defaults.mode = job === 'book' ? 'scorekeeper' : 'dugout';
+            d.prefs.bigKeys = job === 'play';
+          });
+        return true;
+      },
+    },
     {
       title: 'Name Your Team',
+      skip: pickup,
       body: () => [
         preview.el,
         textField('Team Name', app.team?.name ?? '', (v) => {
@@ -210,9 +302,10 @@ export function openSetup(app: App): void {
         return true;
       },
     },
-    { title: 'Pick Your Colors', body: () => [h('p', { class: 'sk-row-note' }, 'Close to your uniforms is perfect.'), preview.el, ...colorGroups(app, preview.draw, true)] },
+    { title: 'Pick Your Colors', skip: pickup, body: () => [h('p', { class: 'sk-row-note' }, 'Close to your uniforms is perfect.'), preview.el, ...colorGroups(app, preview.draw, true)] },
     {
       title: 'How Do You Score?',
+      skip: pickup,
       body: () => {
         const card = (mode: 'dugout' | 'scorekeeper', name: string, text: string) => {
           const b = h('button', { type: 'button', class: 'wl-mode', 'aria-pressed': String(app.data.defaults.mode === mode) }, h('span', { class: 'wl-mode-name' }, name), h('span', { class: 'wl-mode-text' }, text));
@@ -235,7 +328,11 @@ export function openSetup(app: App): void {
     },
     {
       title: 'League Rules',
+      skip: pickup,
       body: () => [
+        ...(answers.setting === 'kids'
+          ? [h('p', { class: 'sk-row-note wl-kids' }, 'For a kids’ team: Basic Slowpitch, the closest set ScoreKept has. Four balls and three strikes, no time limit, and the game goes until someone wins.')]
+          : []),
         selectField(
           'Rule Set',
           BUILT_IN_RULE_SETS.map((r) => ({ value: r.id, label: r.name })),
@@ -250,6 +347,7 @@ export function openSetup(app: App): void {
     },
     {
       title: 'Your Book Ink',
+      skip: pickup,
       body: () => {
         const sample = h('p', { class: 'wl-ink-sample' }, '6-3  F8  1B  Jess Kowalczyk');
         const pick = (v: 'pencil' | 'black' | 'blue') => {
@@ -301,7 +399,7 @@ export function openSetup(app: App): void {
         });
         const have = app.team?.players.length ?? 0;
         return [
-          h('p', { class: 'sk-row-note' }, have ? `${have} already on the roster. Add anyone else here, or later on the Team tab.` : 'Name, number, and main position. Press Return to add the next player. Add the rest anytime on the Team tab.'),
+          h('p', { class: 'sk-row-note' }, pickup() ? 'Who’s playing? Name, number, and position. Press Return for the next player. You can add more at the coin toss.' : have ? `${have} already on the roster. Add anyone else here, or later on the Team tab.` : 'Name, number, and main position. Press Return to add the next player. Add the rest anytime on the Team tab.'),
           list,
           more,
           switchRow('Walk-Up Songs and Ballpark Sounds', app.data.prefs.sound !== false, (v) => app.commit((d) => (d.prefs.sound = v)), 'The ballpark organ, game sounds, and each player’s walk-up. Turn them off anytime with the speaker on the Game tab.'),
@@ -324,6 +422,7 @@ export function openSetup(app: App): void {
     },
     {
       title: 'Ready to Play Ball',
+      skip: pickup,
       body: () => {
         const t = app.team;
         const n = t?.players.filter((p) => !p.reserve).length ?? 0;
@@ -356,24 +455,33 @@ export function openSetup(app: App): void {
     },
   ];
 
+  // A pickup game ends on Add Your Players, its Next saying Start the Game.
+  const steps = () => allSteps.filter((s) => !s.skip?.());
   let at = 0;
   const title = h('h2', { class: 'wl-step-title', tabindex: '-1' });
   const count = h('p', { class: 'wl-step-count' });
-  const bar = h('div', { class: 'wl-progress', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(steps.length) }, h('span', { class: 'wl-progress-fill' }));
+  const bar = h('div', { class: 'wl-progress', role: 'progressbar', 'aria-valuemin': '1' }, h('span', { class: 'wl-progress-fill' }));
   const back = h('button', { type: 'button', class: 'sk-key wl-nav' }, 'Back');
   const next = h('button', { type: 'button', class: 'sk-key sk-primary wl-nav' }, 'Next');
   const skip = h('button', { type: 'button', class: 'sk-key wl-skip' }, 'Skip Setup');
   const body = h('div', { class: 'wl-step-body' });
   const el = layer('wl-setup', 'Setup', h('div', { class: 'wl-setup-top' }, h('div', { class: 'wl-setup-nav' }, back, h('div', { class: 'wl-setup-mid' }, count, bar), next), skip), h('div', { class: 'wl-step' }, title, body));
 
-  function show(): void {
-    const s = steps[at]!;
-    title.textContent = s.title;
-    count.textContent = `Step ${at + 1} of ${steps.length}`;
+  /** Draw the step; `fresh` false only redraws the count (an answer changed how many steps there are). */
+  function show(fresh = true): void {
+    const list = steps();
+    const s = list[at]!;
+    const last = at === list.length - 1;
+    count.textContent = `Step ${at + 1} of ${list.length}`;
+    bar.setAttribute('aria-valuemax', String(list.length));
     bar.setAttribute('aria-valuenow', String(at + 1));
-    (bar.firstElementChild as HTMLElement).style.width = `${((at + 1) / steps.length) * 100}%`;
+    (bar.firstElementChild as HTMLElement).style.width = `${((at + 1) / list.length) * 100}%`;
+    const startNow = last && pickup();
+    next.hidden = last && !startNow;
+    next.textContent = startNow ? 'Start the Game' : 'Next';
+    if (!fresh) return;
+    title.textContent = s.title;
     back.style.visibility = at === 0 ? 'hidden' : 'visible';
-    next.hidden = at === steps.length - 1;
     body.replaceChildren(...s.body());
     body.scrollTop = 0;
     title.focus({ preventScroll: true });
@@ -383,17 +491,25 @@ export function openSetup(app: App): void {
     show();
   });
   next.addEventListener('click', () => {
-    if (steps[at]!.leave?.() === false) return;
-    if (at < steps.length - 1) at += 1;
+    const list = steps();
+    if (list[at]!.leave?.() === false) return;
+    if (at === list.length - 1 && pickup()) {
+      // A pickup game: no season steps and no tour, straight to the coin toss (Dec 20).
+      start.action = 'game';
+      finish(false, true);
+      return;
+    }
+    if (at < list.length - 1) at += 1;
     show();
   });
   skip.addEventListener('click', () => {
-    steps[at]!.leave?.();
-    steps[0]!.leave?.();
+    const list = steps();
+    list[at]!.leave?.();
+    allSteps.find((s) => s.title === 'Name Your Team')!.leave?.();
     finish(false);
   });
 
-  function finish(tour: boolean): void {
+  function finish(tour: boolean, goNow = false): void {
     app.commit((d) => (d.onboarded = true));
     closeLayer(el);
     const go = () => {
@@ -403,6 +519,7 @@ export function openSetup(app: App): void {
       } else goTo('team');
     };
     if (tour) startTour(app, 'basics', go);
+    else if (goNow) go();
     else {
       goTo('team');
       announce('Setup skipped. Your team is on the Team tab.');

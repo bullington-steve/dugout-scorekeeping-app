@@ -35,6 +35,14 @@ describe('importing a first-version backup', () => {
     expect(r.data.activeTeamId).toBe(team!.id);
   });
 
+  it('brings every game in with no Player of the Game and no Scorer’s Notes (Dec 20)', () => {
+    for (const g of r.data.teams.flatMap((t) => t.games)) {
+      expect(g.playerOfGame).toBeUndefined();
+      expect(g.scorerNotes).toBeUndefined();
+    }
+    expect(r.data.prefs.bigKeys).toBeUndefined();
+  });
+
   it('replays a Dugout Mode game play for play', () => {
     const gA = team!.games.find((g) => g.id === 'gA')!;
     expect(gA).toMatchObject({ date: '2026-10-01', opponent: 'Imaginary Owls', opponentAbbr: 'OWL', park: 'Nowhere Field', saved: false, imported: 'v1' });

@@ -36,6 +36,13 @@ test.describe('with Reduce Motion', () => {
     await page.getByRole('button', { name: 'PLAY BALL!' }).click();
     await expect(welcome(page)).toBeVisible();
     await welcome(page).getByRole('button', { name: 'Set Up My Team' }).click();
+    // Someone new answers two questions first (Dec 20).
+    await expect(setup(page).getByRole('heading', { name: 'What Are You Setting Up?' })).toBeVisible();
+    await expect(setup(page).locator('.wl-step-count')).toHaveText('Step 1 of 9');
+    await setup(page).getByRole('radio', { name: /^Your Team/ }).click();
+    await next(page);
+    await setup(page).getByRole('radio', { name: /^I Coach/ }).click();
+    await next(page);
     await expect(setup(page).getByRole('heading', { name: 'Name Your Team' })).toBeVisible();
     await setup(page).getByLabel('Team Name').fill('Thunder');
     await setup(page).getByLabel('Short Name').fill('thu');
@@ -163,10 +170,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await checks(page);
       await page.screenshot({ path: `test-results/welcome-${colorScheme}.png` });
       await welcome(page).getByRole('button', { name: 'Set Up My Team' }).click();
-      for (let step = 0; step < 7; step++) {
+      for (let step = 0; step < 9; step++) {
+        if (step < 2) await setup(page).getByRole('radio').first().click();
         await checks(page);
         if (step === 0) await page.screenshot({ path: `test-results/setup-${colorScheme}.png` });
-        if (step < 6) await next(page);
+        if (step < 8) await next(page);
       }
       await setup(page).getByRole('button', { name: 'Go to My Team' }).click();
       await expect(page.locator('.tr-card')).toBeVisible();
@@ -206,4 +214,106 @@ test.describe('the install steps follow the iPhone’s release (Nov 25)', () => 
       });
     });
   }
+});
+
+// ---- "What are you setting up?" (Dec 20) ---------------------------------------------------------
+
+async function toQuestions(page: Page): Promise<void> {
+  await freshApp(page, { welcome: true });
+  await playBall(page);
+  await welcome(page).getByRole('button', { name: 'Set Up My Team' }).click();
+}
+
+const saved = (page: Page) =>
+  page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('scorekept:data')!) as {
+      defaults: { mode: string; ruleSetId: string };
+      prefs: { bigKeys?: boolean };
+      teams: { name: string; league: { ruleSetId: string }; players: { name: string }[] }[];
+    };
+    return { mode: d.defaults.mode, bigKeys: d.prefs.bigKeys === true, rules: d.teams[0]?.league.ruleSetId, team: d.teams[0]?.name, players: d.teams[0]?.players.map((p) => p.name) };
+  });
+
+test.describe('the first two questions', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  for (const [job, mode, bigKeys] of [
+    ['I Play', 'dugout', true],
+    ['I Coach', 'dugout', false],
+    ['I Keep the Book', 'scorekeeper', false],
+  ] as const) {
+    test(`${job} sets ${mode === 'dugout' ? 'Dugout Mode' : 'Scorekeeper Mode'}${bigKeys ? ' with Larger Keys' : ''}`, async ({ page }) => {
+      await toQuestions(page);
+      await setup(page).getByRole('radio', { name: /^Your Team/ }).click();
+      await next(page);
+      await expect(setup(page).getByRole('heading', { name: 'What’s Your Job on Game Night?' })).toBeVisible();
+      await setup(page).getByRole('radio', { name: new RegExp(`^${job}`) }).click();
+      await expect(setup(page).getByRole('radio', { name: new RegExp(`^${job}`) })).toHaveAttribute('aria-checked', 'true');
+      await next(page);
+      const s = await saved(page);
+      expect(s.mode).toBe(mode);
+      expect(s.bigKeys).toBe(bigKeys);
+      // The How Do You Score? step shows the mode already picked.
+      await next(page);
+      await next(page);
+      await expect(setup(page).getByRole('button', { name: mode === 'dugout' ? /^Dugout Mode/ : /^Scorekeeper Mode/ })).toHaveAttribute('aria-pressed', 'true');
+    });
+  }
+
+  test('A Kids’ Team starts on the closest kid-friendly rules and says so', async ({ page }) => {
+    await toQuestions(page);
+    await setup(page).getByRole('radio', { name: /^A Kids’ Team/ }).click();
+    await next(page);
+    expect((await saved(page)).rules).toBe('basic');
+    for (let i = 0; i < 4; i++) await next(page);
+    await expect(setup(page).getByRole('heading', { name: 'League Rules' })).toBeVisible();
+    await expect(setup(page).getByLabel('Rule Set')).toHaveValue('basic');
+    await expect(setup(page).locator('.wl-kids')).toContainText('Basic Slowpitch');
+  });
+
+  test('A Pickup Game skips the season steps and goes straight to the coin toss', async ({ page }) => {
+    await toQuestions(page);
+    await setup(page).getByRole('radio', { name: /^A Pickup Game/ }).click();
+    // Three steps now: the two questions and who's playing; then the game.
+    await expect(setup(page).locator('.wl-step-count')).toHaveText('Step 1 of 3');
+    await next(page);
+    await setup(page).getByRole('radio', { name: /^I Play/ }).click();
+    await next(page);
+    await expect(setup(page).getByRole('heading', { name: 'Add Your Players' })).toBeVisible();
+    await setup(page).getByLabel('Name', { exact: true }).fill('Sam Ortiz');
+    await setup(page).getByRole('button', { name: 'Start the Game' }).click();
+    await expect(setup(page)).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'New Game' })).toBeVisible();
+    // No tour on the way to a pickup game.
+    await expect(page.locator('.tr-card')).toHaveCount(0);
+    const s = await saved(page);
+    expect(s.team).toBe('Pickup');
+    expect(s.players).toEqual(['Sam Ortiz']);
+  });
+
+  test('Skip Setup still works from the first question', async ({ page }) => {
+    await toQuestions(page);
+    await setup(page).getByRole('button', { name: 'Skip Setup' }).click();
+    await expect(setup(page)).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'My Team' })).toBeVisible();
+  });
+
+  test('someone with a team already never sees the questions', async ({ page }) => {
+    await toQuestions(page);
+    await setup(page).getByRole('button', { name: 'Skip Setup' }).click();
+    await expect(setup(page)).toHaveCount(0);
+    await page.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('scorekept:data')!) as { teams: { players: unknown[] }[] };
+      d.teams[0]!.players.push({ id: 'p1', name: 'Sam Ortiz', number: '7', positions: [6] });
+      localStorage.setItem('scorekept:data', JSON.stringify(d));
+    });
+    await page.reload();
+    await page.getByRole('button', { name: 'Settings' }).click();
+    const all = page.getByRole('dialog').getByRole('button', { name: 'All Settings' });
+    if (await all.count()) await all.click();
+    await page.getByRole('button', { name: 'Run the Welcome Setup Again' }).click();
+    await welcome(page).getByRole('button', { name: 'Set Up My Team' }).click();
+    await expect(setup(page).getByRole('heading', { name: 'Name Your Team' })).toBeVisible();
+    await expect(setup(page).locator('.wl-step-count')).toHaveText('Step 1 of 7');
+  });
 });

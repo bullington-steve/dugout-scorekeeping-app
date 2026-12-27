@@ -449,7 +449,7 @@ test('Settings rows line up like iOS (Nov 24): Your Team’s patch is a row icon
   // A saved channel link reads Connected once the Discord sheet closes.
   await sheet.getByRole('button', { name: /^Discord/ }).click();
   const discord = page.getByRole('dialog', { name: 'Discord' });
-  await discord.getByLabel('Polls Channel').fill('https://discord.com/api/webhooks/123/abc');
+  await discord.getByRole('textbox', { name: 'Polls Channel' }).fill('https://discord.com/api/webhooks/123/abc');
   await discord.getByRole('button', { name: 'Done' }).click();
   await expect(sheet.getByRole('button', { name: /^Discord/ })).toContainText('Connected');
 });

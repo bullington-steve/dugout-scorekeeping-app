@@ -92,6 +92,9 @@ export const MIGRATIONS: Record<number, Migration> = {
     schemaVersion: 6,
     prefs: { ...(isRecord(doc.prefs) ? doc.prefs : {}), weather: isRecord(doc.prefs) && typeof doc.prefs.weather === 'string' ? doc.prefs.weather : 'ask' },
   }),
+  // Schema 7 (Dec 20): Player of the Game and Scorer's Notes on a game, and Larger Keys. All three
+  // start empty (off), so older games simply have none; nothing is filled in for anyone.
+  6: (doc) => ({ ...doc, schemaVersion: 7 }),
 };
 
 /** Bring an older document (saved data or a backup's) up to today's schema, one step at a time. */

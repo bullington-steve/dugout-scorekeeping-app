@@ -864,7 +864,7 @@
    when Out or Walk appears (Master Spec, Nov 15). */
 .gm-key.gm-pitch {
   justify-content: center;
-  min-height: max(44px, calc(min(calc(22 * var(--u)), 6.4cqi) * var(--grow, 1) + min(calc(12 * var(--u)), 3.4cqi) * 1.1 + 12px));
+  min-height: max(44px, calc(min(calc(22 * var(--u)), 6.4cqi) * var(--grow, 1) * var(--keys, 1) + min(calc(12 * var(--u)), 3.4cqi) * 1.1 + 12px));
 }
 
 /* "Out" or "Walk" beside the word when this pitch ends the at-bat, so it never rests on color alone. */
@@ -892,7 +892,7 @@
 .gm-code {
   font-family: var(--font-board);
   font-weight: 700;
-  font-size: calc(min(calc(22 * var(--u)), 6.4cqi) * var(--grow, 1));
+  font-size: calc(min(calc(22 * var(--u)), 6.4cqi) * var(--grow, 1) * var(--keys, 1));
   letter-spacing: 0.01em;
 }
 
@@ -901,7 +901,7 @@
   font-family: var(--font-board);
   font-weight: 600;
   /* The small words grow less than the codes, so Swinging and Grounder never crowd their keys. */
-  font-size: calc(min(calc(14 * var(--u)), 3.9cqi) * min(var(--grow, 1), 1.08) * var(--fit, 1));
+  font-size: calc(min(calc(14 * var(--u)), 3.9cqi) * min(var(--grow, 1), 1.08) * var(--keys, 1) * var(--fit, 1));
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -2293,4 +2293,11 @@ html.gm-tight .gm-last {
 
 .ln-keys .sk-key[hidden] {
   display: none;
+}
+
+/* Larger Keys (Dec 20; "I Play" in setup, or Settings, Games): the codes and words on the scoring
+   keys about 15% bigger, for a scorer who's also in the lineup and glances between pitches. The keys
+   already fill the screen, so the board and the tools keep their size. */
+.gm-screen.gm-big {
+  --keys: 1.15;
 }

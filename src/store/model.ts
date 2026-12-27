@@ -8,7 +8,7 @@ import { DEFAULT_RULE_SET_ID, defaultRules, type RuleSet, type Rules } from '../
 import type { GameRecord, LineupPos } from '../engine/types.ts';
 
 /** Bump when the shape changes, and add a migration in storage.ts. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export type BatsSide = 'R' | 'L' | 'S';
 
@@ -124,6 +124,13 @@ export interface SavedGame extends GameRecord {
   scorer?: string;
   /** The weather at the field, read once the game got going. */
   weather?: GameWeather;
+  /**
+   * Player of the Game (schema 7, Dec 20): the scorer's pick from either lineup, a player id (ours)
+   * or an opponent key. Missing = none; the app never picks one itself.
+   */
+  playerOfGame?: string;
+  /** Scorer's Notes (schema 7, Dec 20): up to 120 characters, shown as plain text. Missing = none. */
+  scorerNotes?: string;
   /** Where this game came from, when imported. */
   imported?: 'v1';
   /** The schedule entry this game was started from. */
@@ -243,6 +250,11 @@ export interface AppData {
      * first real coin toss, then 'on' or 'off' (Settings, Book).
      */
     weather: 'ask' | 'on' | 'off';
+    /**
+     * Larger Keys (schema 7, Dec 20): the Game screen's scoring keys' words about 15% bigger, set by
+     * "I Play" in setup or in Settings, Games. Missing = off.
+     */
+    bigKeys?: boolean;
   };
   /** Anything from a first-version backup the rebuild doesn't use yet, kept so nothing is lost. */
   legacyV1?: Record<string, unknown>;
