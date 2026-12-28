@@ -8,7 +8,7 @@
 ## Questions for Steve (also on the page)
 
 1. **The list:** keep, move, or cut any feat, and add any you're missing? The data check below flags three team feats that Dugout Mode can't always see. Should reaching on an error count for On Base Every Trip? (yes / no)
-2. **Tier shapes:** A (cups of rising size and a diamond crest) or B (a medal, a plaque, a cup, and a diamond crest)?
+2. **Tier shapes:** A (cups of rising size and a diamond crest) or B (a medal, a plaque, a cup, and a diamond crest)? **Steve, Dec 28: Shapes B.**
 3. **The case:** shelves (a) or checklist rows (b)? **Steve, Dec 28: Checklist Rows (b).** (With rows, wood isn't needed, so question 7 is only bronze and silver.)
 4. **A season points leaderboard of players** on the wall? (yes / no)
 5. **Park sign callouts for Gold and Diamond only?** (yes / no)
