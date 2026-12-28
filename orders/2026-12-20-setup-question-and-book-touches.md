@@ -1,6 +1,6 @@
 # Order: "What are you setting up?", Player of the Game, Scorer's Notes, and the Dec 20 answers on record
 
-**Status:** Ready. Steve's answers on the decision desk, Dec 20 (round 2026-12-20):
+**Status:** Done, Dec 27: 2026.12.27-1, commit `2577eb2` on `main`, live, pictures on `mockups` in `mockups/2026-12-27-setup-and-book/` (`d672a84`), [report](../reports/2026-12-20-setup-and-book-touches.md). Was: Ready. Steve's answers on the decision desk, Dec 20 (round 2026-12-20):
 - setup-q: "Before strangers install";
 - potg: "Yes";
 - the bookkeeping answers in part 3.

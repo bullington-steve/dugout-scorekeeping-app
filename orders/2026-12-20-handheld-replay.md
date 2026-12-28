@@ -1,6 +1,6 @@
 # Order: build Game Replay as the handheld (round 3)
 
-**Status:** Ready. Steve's answers on the decision desk, Dec 20 (round 2026-12-20):
+**Status:** Done, Dec 27: 2026.12.27-1, commit `ad21933` on `main`, live, pictures on `mockups` in `mockups/2026-12-27-replay-handheld/` (`d672a84`), [report](../reports/2026-12-20-handheld-replay.md). Was: Ready. Steve's answers on the decision desk, Dec 20 (round 2026-12-20):
 - lights: round 3;
 - score: tick up as runs score;
 - switch: keep;
